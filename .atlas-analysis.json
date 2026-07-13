@@ -1,0 +1,134 @@
+{
+  "projectType": "saas",
+  "projectName": "BigFred",
+  "projectDescription": "BigFred is a modern DCC throttle system that runs on your mobile phone over the local network, supporting multiple command station protocols (Z21, LocoNet, WiThrottle) with a full web-based throttle UI, vehicle roster management, multi-user layouts, interlockings, and a CLI for decoder programming.",
+  "theme": "maple",
+  "primaryColor": "#1A56A0",
+  "lightColor": "#E8F0FC",
+  "darkColor": "#0D2D5C",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "user-guide/introduction",
+              "user-guide/quickstart",
+              "user-guide/concepts"
+            ]
+          },
+          {
+            "group": "Throttle",
+            "pages": [
+              "user-guide/throttle/driving",
+              "user-guide/throttle/gamepad",
+              "user-guide/throttle/functions"
+            ]
+          },
+          {
+            "group": "Roster",
+            "pages": [
+              "user-guide/roster/vehicles",
+              "user-guide/roster/trains",
+              "user-guide/roster/leases"
+            ]
+          },
+          {
+            "group": "Interlockings",
+            "pages": [
+              "user-guide/interlockings/overview",
+              "user-guide/interlockings/signalman"
+            ]
+          },
+          {
+            "group": "Remote Handsets",
+            "pages": [
+              "user-guide/remotes/overview",
+              "user-guide/remotes/z21",
+              "user-guide/remotes/withrottle"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Admin Guide",
+        "groups": [
+          {
+            "group": "Installation",
+            "pages": [
+              "admin-guide/installation",
+              "admin-guide/configuration",
+              "admin-guide/first-login"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "admin-guide/users",
+              "admin-guide/layouts",
+              "admin-guide/command-stations"
+            ]
+          },
+          {
+            "group": "CLI Tools",
+            "pages": [
+              "admin-guide/cli/loco",
+              "admin-guide/cli/loco-server"
+            ]
+          },
+          {
+            "group": "Diagnostics",
+            "pages": [
+              "admin-guide/diagnostics",
+              "admin-guide/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Mobile-friendly web throttle — drive any DCC locomotive from a phone or tablet",
+    "Supports Z21 (Roco/Fleischmann), LocoNet (serial & TCP), and WiThrottle command stations",
+    "Multi-user layouts with per-user vehicle and train rosters",
+    "Vehicle lease system — lend control of your locomotives to other users",
+    "Train consists — couple multiple vehicles and drive them as one unit",
+    "Interlocking sessions with signalman role, radio chat, and train announcements",
+    "Remote handset pairing — accept connections from Z21 app and WiThrottle clients",
+    "Gamepad support for USB/Bluetooth controller throttle input",
+    "loco CLI tool for decoder programming (CVs, address, volume, brightness, factory reset)",
+    "Emergency stop and dead-man safety mechanisms",
+    "Audit log for all significant operator actions",
+    "Grafana / OpenTelemetry metrics export (optional)"
+  ],
+  "publicApiSurface": [
+    "POST /api/v1/auth/login",
+    "POST /api/v1/auth/logout",
+    "GET  /api/v1/auth/me",
+    "PUT  /api/v1/auth/me/pin",
+    "GET  /api/v1/vehicles  — list own vehicles",
+    "POST /api/v1/vehicles  — register a vehicle",
+    "GET  /api/v1/trains    — list own trains",
+    "POST /api/v1/trains    — create a train consist",
+    "GET  /api/v1/leases/received  — leases granted to you",
+    "POST /api/v1/leases           — lend a vehicle/train",
+    "GET  /api/v1/layouts/{id}/vehicles  — layout roster",
+    "GET  /api/v1/interlockings          — available interlockings",
+    "POST /api/v1/interlockings/{id}/join",
+    "GET  /api/v1/ws  — WebSocket for real-time events",
+    "GET  /api/v1/dcc-bus/{commandStationId}/ws  — throttle data-plane WebSocket",
+    "GET  /api/v1/audit-log",
+    "loco cv get / set — read and write decoder CVs",
+    "loco fn set / list — toggle locomotive functions",
+    "loco prog addr get / set — read and program DCC address",
+    "loco prog volume set / get — decoder volume control",
+    "loco prog brightness set / get / list — decoder output brightness",
+    "loco prog factory-reset — reset decoder to defaults",
+    "loco prog detect-decoder — identify decoder (CV7/CV8)",
+    "loco prog mapping set — configure function-to-output mapping",
+    "loco drive — send speed and direction commands",
+    "loco-server — start the BigFred HTTP/WebSocket server"
+  ]
+}

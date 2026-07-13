@@ -1,72 +1,100 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "BigFred",
+  "theme": "maple",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1A56A0",
+    "light": "#E8F0FC",
+    "dark": "#0D2D5C"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "user-guide/introduction",
+              "user-guide/quickstart",
+              "user-guide/concepts"
+            ]
+          },
+          {
+            "group": "Throttle",
+            "pages": [
+              "user-guide/throttle/driving",
+              "user-guide/throttle/gamepad",
+              "user-guide/throttle/functions"
+            ]
+          },
+          {
+            "group": "Roster",
+            "pages": [
+              "user-guide/roster/vehicles",
+              "user-guide/roster/trains",
+              "user-guide/roster/leases"
+            ]
+          },
+          {
+            "group": "Interlockings",
+            "pages": [
+              "user-guide/interlockings/overview",
+              "user-guide/interlockings/signalman"
+            ]
+          },
+          {
+            "group": "Remote Handsets",
+            "pages": [
+              "user-guide/remotes/overview",
+              "user-guide/remotes/z21",
+              "user-guide/remotes/withrottle"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Admin Guide",
+        "groups": [
+          {
+            "group": "Installation",
+            "pages": [
+              "admin-guide/installation",
+              "admin-guide/configuration",
+              "admin-guide/first-login"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "admin-guide/users",
+              "admin-guide/layouts",
+              "admin-guide/command-stations"
+            ]
+          },
+          {
+            "group": "CLI Tools",
+            "pages": [
+              "admin-guide/cli/loco",
+              "admin-guide/cli/loco-server"
+            ]
+          },
+          {
+            "group": "Diagnostics",
+            "pages": [
+              "admin-guide/diagnostics",
+              "admin-guide/troubleshooting"
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/dcc-bigfred/bigfred"
     }
   }
 }
