@@ -1,7 +1,7 @@
 ---
-title: "BigFred Core Concepts: Layouts, Vehicles, and More"
+title: "BigFred Core Concepts: Layouts, Vehicles, Trains, and More"
 sidebarTitle: "Concepts"
-description: "Understand layouts, vehicles, trains, command stations, interlockings, leases, and roles in BigFred before you start driving."
+description: "Understand layouts, vehicles, trains, command stations, interlockings, leases, and user roles in BigFred — everything you need before your first session."
 ---
 
 BigFred organises everything around a small set of concepts that map closely to how real model railroad sessions work. Understanding them upfront will save you time and help you get the most out of the system.
@@ -52,6 +52,8 @@ BigFred organises everything around a small set of concepts that map closely to 
 
   One layout can have multiple command stations attached — for example, a Z21 for one module group and a LocoNet bridge for another. When you open the throttle, you choose which command station to drive through.
 
+  Each command station can also be configured to accept **inbound remote throttle connections**: physical Z21 handsets can connect via UDP, and WiThrottle-compatible apps can connect over TCP. Your admin enables and configures these inbound servers per command station.
+
   Command stations are configured by admins under **Admin → Command Stations**.
 </Accordion>
 
@@ -72,14 +74,14 @@ BigFred organises everything around a small set of concepts that map closely to 
 </Accordion>
 
 <Accordion title="Roles">
-  BigFred has two permanent roles:
+  BigFred has two permanent account roles:
 
   | Role | What they can do |
   |---|---|
   | **Driver** | Register vehicles, drive on layouts, join interlockings, create leases. |
   | **Admin** | Everything a driver can do, plus manage layouts, users, command stations, and interlockings. |
 
-  There is also a layout-scoped **signalman** role. Admins can permanently grant the signalman role to specific users on a layout, or any operator can self-promote to signalman by entering the layout's admin PIN.
+  There is also a layout-scoped **signalman** role. Admins can permanently grant the signalman role to specific users on a layout. Users can also self-promote to signalman within a layout by entering the layout's admin PIN — this is a permanent grant for that layout, not a timed window.
 
   **Temporary admin elevation (sudo)** lets a driver perform a one-off admin action without a permanent role change. You enter the layout's admin PIN, and BigFred elevates you to admin for **2 minutes**. After the window expires your role returns to driver automatically. Use this to, for example, add a command station mid-session without needing a separate admin login.
 </Accordion>

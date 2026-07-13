@@ -1,7 +1,7 @@
 ---
-title: "Signalman Role: Controlling Interlocking Sessions"
+title: "Signalman Role: Managing Interlocking Sessions in BigFred"
 sidebarTitle: "Signalman"
-description: "The signalman manages entry and exit for an interlocking in BigFred. Learn how to claim the role, supervise drivers, and perform throttle takeovers if needed."
+description: "The signalman controls train movements through a BigFred interlocking. Learn how to claim the role, supervise drivers, and perform throttle takeovers."
 ---
 
 The signalman is the operator responsible for controlling train movements through a specific interlocking — a junction, station throat, or any other controlled area of the layout. Unlike drivers, who each work independently with their own locomotive, a signalman focuses on the big picture: who is approaching, who has clearance to move, and whether anything needs to stop immediately. The role is optional; layouts without a signalman simply use the interlocking pages as a coordination aid without gated entry control.
@@ -79,17 +79,17 @@ In exceptional situations — for example, a driver is unresponsive and their lo
     Click the swap/arrows icon (⇄) on that row. BigFred immediately sends a takeover request to the driver's session and opens a **Waiting for Takeover** dialog on your screen showing a countdown.
   </Step>
   <Step title="Driver sees the request overlay">
-    On the driver's screen, a takeover request dialog appears with a countdown timer. The driver can accept the takeover immediately. If they do not respond before the timer reaches zero, the takeover is granted automatically.
+    On the driver's screen, a takeover request dialog appears showing a 15-second countdown. The driver can click **Reject** to immediately refuse the request. If they do not reject before the timer reaches zero, the takeover is granted automatically.
   </Step>
   <Step title="Takeover is granted">
-    Once granted (by driver acceptance or timer expiry), your waiting dialog closes and a full **Throttle Cockpit** overlay opens on your screen. A countdown chip in the overlay header shows the remaining lease time.
+    Once granted (by timer expiry or when the driver does not reject), your waiting dialog closes and a full **Throttle Cockpit** overlay opens on your screen. A countdown chip in the overlay header shows the remaining lease time.
   </Step>
   <Step title="Bring the train to a stop and release">
     Use the cockpit to reduce speed to zero. The **Release** button in the overlay header becomes active only when speed reaches 0. Click it to end the takeover and return control to the driver.
   </Step>
 </Steps>
 
-If the driver actively declines the takeover request, your waiting dialog closes and a brief warning appears: "Takeover was rejected by the driver." In that case, use radio chat to communicate with the driver before trying again.
+If the driver actively rejects the takeover request, your waiting dialog closes and a brief warning appears. In that case, use radio chat to communicate with the driver before trying again.
 
 You can also cancel a pending takeover request yourself (before it is granted) by clicking **Cancel** in your waiting dialog.
 

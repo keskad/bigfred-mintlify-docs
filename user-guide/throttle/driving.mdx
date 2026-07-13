@@ -1,5 +1,5 @@
 ---
-title: "Driving Locomotives with the BigFred Web Throttle"
+title: "Driving Your Locomotives with the BigFred Throttle"
 sidebarTitle: "Driving"
 description: "Use the BigFred throttle UI to control locomotive speed and direction, trigger emergency stops, and switch between vehicles and command stations."
 ---
@@ -59,10 +59,10 @@ The **E-STOP** button is available on every throttle screen as the **Stop** butt
 
 ## Dead-Man Safety
 
-BigFred uses a WebSocket connection to send speed commands to the dcc-bus daemon in real time. If that connection is interrupted — for example, your device loses Wi-Fi or the browser tab is backgrounded for too long — the dcc-bus daemon will automatically issue an **emergency stop** after approximately **6 seconds of silence**.
+BigFred uses a WebSocket connection to send speed commands to the throttle server in real time. If that connection is interrupted — for example, your device loses Wi-Fi or the browser tab is backgrounded for too long — the throttle server will automatically issue an **emergency stop** after approximately **6 seconds of silence**.
 
 <Note>
-  The dead-man timer is enforced by the dcc-bus daemon on the server side, so it applies even if your browser crashes or you close the tab accidentally. Your locomotive will always stop safely if BigFred loses contact.
+  The dead-man timer is enforced by the throttle server, so it applies even if your browser crashes or you close the tab accidentally. Your locomotive will always stop safely if BigFred loses contact.
 </Note>
 
 ## Switching Command Stations
@@ -83,7 +83,7 @@ You can switch to a different command station at any time without leaving the th
 
 ## Navigation Guard
 
-If you try to navigate away from the throttle page while a locomotive is moving, BigFred shows a **confirmation dialog** asking whether you really want to leave. If you confirm, BigFred brings the locomotive to a controlled stop before navigating away, so your train doesn't run away unchecked.
+If you try to navigate away from the throttle page while a locomotive is moving, BigFred shows a **confirmation dialog** asking whether you really want to leave. If you confirm, BigFred sends a stop command to the locomotive before navigating away, so your train doesn't run away unchecked.
 
 <Note>
   The navigation guard only activates when the current speed is greater than zero. If the locomotive is already stationary you can navigate freely without a prompt.

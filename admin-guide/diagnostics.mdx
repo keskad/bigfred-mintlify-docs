@@ -1,5 +1,5 @@
 ---
-title: "BigFred Diagnostics: Logs, Slots, and Audit Log"
+title: "BigFred Diagnostics: Logs, Slots, and the Audit Log"
 sidebarTitle: "Diagnostics"
 description: "Access server logs, DCC slot occupancy, and the audit log from the BigFred admin interface to monitor system health and trace operator activity."
 ---
@@ -113,7 +113,7 @@ Use the audit log to:
 - Verify that a vehicle hand-off or lease revocation was recorded correctly
 
 <Note>
-  Audit entries are stored in a Redis Stream (`bigfred:audit`) and trimmed automatically to the most recent 5,000 entries. If Valkey (Redis) is unavailable when BigFred starts, the audit service is disabled and the log will appear empty. See [Troubleshooting](/admin-guide/troubleshooting) for how to resolve this.
+  Audit entries are stored in an internal message stream and trimmed automatically to the most recent 5,000 entries. If Valkey (Redis) is unavailable when BigFred starts, the audit service is disabled and the log will appear empty. See [Troubleshooting](/admin-guide/troubleshooting) for how to resolve this.
 </Note>
 
 ---

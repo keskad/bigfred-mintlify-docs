@@ -1,7 +1,7 @@
 ---
-title: "Managing User Accounts in BigFred"
+title: "Managing User Accounts in the BigFred Admin Console"
 sidebarTitle: "Users"
-description: "Create, edit, deactivate, and configure user accounts in BigFred. Assign DCC address pools and manage operator access to your layout."
+description: "Create, edit, and deactivate BigFred user accounts. Assign roles, set numeric PINs, and configure DCC address pools for each operator."
 ---
 
 The **Admin → Users** page is your central hub for controlling who can log in to BigFred and what DCC addresses they are permitted to register vehicles at. Every account you see here maps to a single operator — you can create, edit, deactivate, and delete accounts from one table without leaving the page.
@@ -12,7 +12,7 @@ Open **Admin → Users** to see all accounts. Each row shows:
 
 | Column | Meaning |
 |---|---|
-| **Login / Display name** | The login name (used for sign-in) plus the optional display name. Your own row is marked **You**. |
+| **Login / Organization** | The login name (used for sign-in) plus the optional organization name. Your own row is marked **You**. |
 | **Role** | `Driver` for regular operators, `Admin` for administrators. |
 | **DCC pool** | A summary of the address ranges assigned to this user (e.g. `50–99, 3001–3010`). A dash (`—`) means no pool is set and the user cannot register DCC vehicles. |
 | **Status** | `Active` (green) or `Inactive` (amber). |
@@ -26,14 +26,14 @@ Open **Admin → Users** to see all accounts. Each row shows:
   <Step title="Set the login name">
     Enter a **Login** — this is the identifier the operator types when signing in. It must be 1–32 characters and may only contain letters, digits, dots, underscores, and hyphens (`A–Z a–z 0–9 . _ -`).
   </Step>
-  <Step title="Optionally set a display name">
-    The **Display name** (labelled *Organisation* in the form) is a free-text label shown throughout BigFred in place of the login. Useful when login names are short codes but you want the full name on screen. Leave blank to display the login name everywhere.
+  <Step title="Optionally set an organization name">
+    The **Organization** field is an optional club or organization name (128 characters maximum). When set, BigFred displays it alongside the login name throughout the interface. Leave blank if the login name alone is sufficient.
   </Step>
   <Step title="Choose a role">
     Select **Driver** for a regular operator or **Admin** to grant full access to the admin panels. See [Roles](#roles) below for details.
   </Step>
   <Step title="Set an initial PIN">
-    Enter a numeric PIN (4–12 digits). This is the operator's password for logging in. You can communicate this PIN to the operator — they can change it later from **Account → Change PIN**.
+    Enter a numeric PIN (4–12 digits). This is the operator's password for logging in. You can communicate this PIN to the operator — they can change it later from **Account → Change password**.
   </Step>
   <Step title="Configure the DCC address pool">
     Add at least one address range under **DCC Address Pool**. Enter a **From** and **To** address (both inclusive, valid range 1–9999). For example, `50` to `99` grants the operator addresses 50 through 99. You can add multiple ranges with **+ Add range**.
@@ -47,9 +47,9 @@ Open **Admin → Users** to see all accounts. Each row shows:
 
 ## Editing a user
 
-Click the **pencil icon** on any row to open the edit dialog. You can change the login name, display name, role, and DCC pool at any time.
+Click the **pencil icon** on any row to open the edit dialog. You can change the login name, organization name, role, and DCC pool at any time.
 
-**PIN rotation:** The PIN field in the edit dialog is blank by default. Leave it blank to keep the user's current PIN unchanged. Type a new PIN only if you need to reset their credentials — for example, if they are locked out. Remind the operator that only they can change their own PIN via **Account → Change PIN**; you as admin cannot see their current PIN.
+**PIN rotation:** The PIN field in the edit dialog is blank by default. Leave it blank to keep the user's current PIN unchanged. Type a new PIN only if you need to reset their credentials — for example, if they are locked out. Remind the operator that only they can change their own PIN via **Account → Change password**; you as admin cannot see their current PIN.
 
 ## DCC address pools
 

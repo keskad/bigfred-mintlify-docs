@@ -1,7 +1,7 @@
 ---
-title: "Creating and Managing Layouts in BigFred"
+title: "Creating and Managing BigFred Layouts and Sessions"
 sidebarTitle: "Layouts"
-description: "Layouts group command stations, interlockings, and operators in BigFred. Create one layout per session location and assign the right command stations and interlockings."
+description: "Create and manage BigFred layouts. Assign command stations and interlockings, set per-user vehicle caps, and lock layouts between sessions."
 ---
 
 A **layout** is the top-level container that operators select when they log in to BigFred. Each layout has its own roster of vehicles, its own set of command stations, and its own collection of interlockings. Think of a layout as a named running session or physical location — you might have one for the club workbench, one for the exhibition hall, and one for a member's home setup.
@@ -55,9 +55,9 @@ Click the **pencil icon** on any layout row to reopen the edit dialog. You can r
 
 ## Locking and unlocking a layout
 
-Locking a layout prevents operators from adding or removing vehicles from its roster. Use this during an active running session to keep the roster stable and prevent accidental changes mid-session.
+Locking a layout hides it from the operator login dropdown and prevents new logins to that layout. Use this when you want to close a session to new entrants while any operators already logged in continue running normally until their sessions end.
 
-- **To lock:** click the **lock icon** on the layout's row and confirm. The status badge changes to **Locked** (amber). The layout disappears from the unauthenticated login dropdown, but any operators already logged in continue running normally until their sessions end.
+- **To lock:** click the **lock icon** on the layout's row and confirm. The status badge changes to **Locked** (amber). The layout disappears from the login dropdown immediately, but existing sessions are unaffected and continue running until they close on their own.
 - **To unlock:** click the **unlock icon** on a locked layout's row and confirm. The status returns to **Active** (green) and the layout reappears in the login dropdown.
 
 <Note>

@@ -1,5 +1,5 @@
 ---
-title: "Configuring BigFred with loco-server.conf"
+title: "Configuring BigFred with the loco-server.conf File"
 sidebarTitle: "Configuration"
 description: "Set BigFred's HTTP address, JWT secret, Redis settings, log level, and more using the loco-server.conf file or command-line flags."
 ---
@@ -47,10 +47,11 @@ Accepted boolean values for `true`/`false` keys: `true`, `false`, `1`, `0`, `yes
 | `REDIS_BIN` | `valkey-server` | `--redis-bin` | Path or name of the Valkey/Redis binary used by the managed sidecar. |
 | `REDIS_BIND` | `127.0.0.1` | `--redis-bind` | Interface the managed Valkey daemon binds on. Loopback is correct for a local sidecar. |
 | `REDIS_PORT` | `6379` | `--redis-port` | TCP port for the managed Valkey daemon. |
-| `REDIS_DATA_DIR` | *(supervisord config dir)* | `--redis-data-dir` | Working directory for Valkey. Defaults to the supervisord configuration directory. |
+| `REDIS_DATA_DIR` | *(server working directory)* | `--redis-data-dir` | Working directory for the managed Valkey daemon. Leave blank to use the default location chosen by `loco-server`. |
 | `REDIS_ADDR` | *(REDIS_BIND:REDIS_PORT)* | `--redis-addr` | Dial address `loco-server` uses to reach Valkey. Defaults to `REDIS_BIND:REDIS_PORT`. |
 | `REDIS_EXTERNAL` | `false` | `--redis-external` | When `true`, do not spawn a managed Valkey daemon — dial `REDIS_ADDR` instead. Use this when you run your own Redis/Valkey instance. |
 | `REDIS_AUTO_DETECT` | `true` | `--redis-auto-detect` | When `true`, skip spawning the managed Valkey daemon if something is already listening at `REDIS_ADDR`. |
+| `REDIS_RDB_SAVE` | `60:100` | `--redis-rdb-save` | Comma-separated `seconds:changes` pairs that control RDB snapshot frequency (e.g. `60:100` saves if 100 keys changed in 60 seconds). Pass an empty string to disable. |
 | `REDIS_NO_PERSIST` | `false` | `--redis-no-persist` | Disable RDB snapshots for the managed Valkey daemon. Useful for ephemeral/test deployments where persistence is not needed. |
 | `ENABLE_TELEMETRY` | `false` | `--enable-telemetry` | Start Grafana Alloy via supervisord and export OTLP metrics from `loco-server` and the DCC bus daemons. |
 | `TELEMETRY_CONFIG` | *(built-in path)* | `--telemetry-config` | Path to the Grafana Alloy configuration file. Only used when `ENABLE_TELEMETRY=true`. |

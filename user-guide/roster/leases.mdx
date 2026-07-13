@@ -1,5 +1,5 @@
 ---
-title: "Lending Locomotives with the BigFred Lease System"
+title: "Granting Temporary Drive Rights with BigFred Leases"
 sidebarTitle: "Leases"
 description: "Lend control of your vehicle or train to another BigFred user with the lease system. Set an expiry time and optional speed limit, then reclaim at any time."
 ---
@@ -33,7 +33,7 @@ A lease covers exactly one target — either a single vehicle or an entire train
     Start typing a username in the **User** field and select the recipient from the autocomplete list. Only users who are currently participating in the same layout session are shown.
   </Step>
   <Step title="Set a speed limit (optional)">
-    Enter a value in the **Speed limit** field. This is a percentage of the vehicle's full DCC speed range (0–100). A value of `0` means no cap — the lessee can drive at full speed. A value of `80` caps the lessee at 80 % of full speed.
+    Enter a value in the **Speed limit** field. This is a DCC speed step value in the range **0–127**. A value of `0` means no cap — the lessee can drive at full speed. Any value from `1` to `127` caps the lessee at that DCC speed step; for example, `64` limits them to roughly half the decoder's speed range.
 
     <Note>
       The speed limit is enforced in the BigFred server, not just in the app. If the lessee sends a speed command above the cap — for example by using an external DCC controller — the server substitutes the capped value before it reaches the command station.

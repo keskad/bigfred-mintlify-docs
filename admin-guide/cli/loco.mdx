@@ -1,7 +1,7 @@
 ---
-title: "loco CLI: DCC Decoder Programming and Control"
+title: "loco CLI: DCC Decoder Programming and Control Tool"
 sidebarTitle: "loco CLI"
-description: "Use the loco command-line tool to read and write CVs, program addresses, adjust volume and brightness, reset decoders, and send direct function commands."
+description: "Use the loco CLI to read and write CVs, program addresses, adjust volume and brightness, control functions, and reset decoders — all from a terminal."
 ---
 
 The `loco` binary is a standalone command-line tool for working with DCC-equipped locomotives. You use it to read and write configuration variables (CVs), program decoder addresses, adjust sound volume and lighting brightness, map function keys to outputs, and send direct throttle commands — all from a terminal, without the BigFred web UI. Because `loco` writes to stdout and reads from stdin, it fits naturally into scripts and backup workflows.
@@ -185,28 +185,6 @@ loco drive fn set 5 -l 3
 loco drive fn set 5 -l 3 --off
 ```
 
-### Direct function send — Lenz LAN
-
-For situations where you need to toggle a function directly over a **Lenz XpressNet LAN TCP** connection (port 5550) — bypassing the command station layer — use `fn send`. This is useful for command stations that expose the Lenz LAN interface.
-
-```bash
-# Toggle F3 on loco 3 (turn on) — connects to the host in ~/.loco.yaml
-loco fn send -l 3 -f 3 -o
-
-# Turn F3 off
-loco fn send -l 3 -f 3 --on=false
-
-# Target a specific host (port 5550 is fixed)
-loco fn send -H 192.168.0.50 -l 17 -f 0 -o
-```
-
-| Flag | Short | Description |
-|------|-------|-------------|
-| `--host` | `-H` | Lenz command station host (port 5550 is fixed) |
-| `--loco` | `-l` | Locomotive DCC address |
-| `--fn` | `-f` | Function number to toggle (0–28) |
-| `--on` / `--on=false` | `-o` | Turn function on (`-o`) or off (`--on=false`) |
-
 ---
 
 ## Drive commands — `loco drive speed`
@@ -297,8 +275,8 @@ loco prog brightness set O1=50,O2=10
 # Set multiple outputs with space-separated assignments
 loco prog brightness set O1=10 O6=50
 
-# Read the current brightness for output O1
-loco prog brightness get O1
+# Read the current brightness for output 1 (pass the output number)
+loco prog brightness get 1
 ```
 
 #### Identifying which output controls which light — `brightness test`

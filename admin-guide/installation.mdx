@@ -1,5 +1,5 @@
 ---
-title: "Installing BigFred on Your Local Server"
+title: "Install and Run BigFred loco-server on Your Layout"
 sidebarTitle: "Installation"
 description: "Download and run the loco-server binary to install BigFred on a Raspberry Pi, NAS, or any Linux/macOS machine on your layout network."
 ---
@@ -26,7 +26,7 @@ BigFred runs as a single self-contained binary called `loco-server`. It bundles 
 
 ### Download the binary
 
-Download the latest `loco-server` release from the project's GitHub releases page. Releases are tagged `v*` and the CI pipeline automatically attaches pre-built binaries as release assets for each tag.
+Download the latest `loco-server` release from the project's GitHub releases page. Pre-built Linux binaries (x86-64 and ARM) are attached to each tagged release.
 
 Once downloaded, make the binary executable:
 
@@ -47,7 +47,7 @@ On first boot, `loco-server` creates the SQLite database, seeds the bootstrap ad
 
 ```
 time="2025-01-15T10:22:05Z" level=info  msg="database opened, applying migrations"
-time="2025-01-15T10:22:05Z" level=info  msg="redis ready" addr="127.0.0.1:6379" source="managed"
+time="2025-01-15T10:22:05Z" level=info  msg="redis ready" source="managed"
 time="2025-01-15T10:22:05Z" level=warning msg="bootstrap system layout created — CHANGE THE ADMIN PIN AFTER FIRST LOGIN"
 time="2025-01-15T10:22:05Z" level=warning msg="bootstrap admin account created — CHANGE THE PIN AFTER FIRST LOGIN" login=admin pin=123456
 time="2025-01-15T10:22:05Z" level=info  msg="serving embedded frontend bundle at /"

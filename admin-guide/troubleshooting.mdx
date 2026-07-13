@@ -1,5 +1,5 @@
 ---
-title: "Troubleshooting Common BigFred Issues"
+title: "Troubleshooting BigFred: Fix Common Server Problems"
 sidebarTitle: "Troubleshooting"
 description: "Diagnose and fix the most common BigFred problems: connection failures, locomotive not responding, slot exhaustion, session drops, and login issues."
 ---
@@ -181,19 +181,15 @@ The audit log is backed by a Redis Stream in the Valkey sidecar. If Valkey is no
 
 **Goal:** regain admin access when you can't log in.
 
-BigFred does not provide a PIN reset feature in the UI. The admin PIN is stored as a hashed value in the SQLite database (`bigfred.db`).
-
-You have two options:
-
-**Option A — Factory reset (all data is lost):**
+BigFred does not provide a PIN reset feature in the UI. The recovery path is to delete the database file (`bigfred.db`) so that loco-server re-seeds a fresh admin account on the next start. **This erases all data** — users, vehicles, layouts, and command station configuration.
 
 1. Stop loco-server:
    ```bash
    supervisorctl stop loco-server
    ```
-2. Delete the database file (adjust the path to match your installation):
+2. Delete the database file. The default file name is `bigfred.db` in the loco-server working directory; check your `loco-server.conf` for a custom `DB=` path:
    ```bash
-   rm /var/lib/bigfred/bigfred.db
+   rm /path/to/bigfred.db
    ```
 3. Start loco-server again:
    ```bash
@@ -203,26 +199,8 @@ You have two options:
 5. Change the PIN immediately from your account settings.
 
 <Warning>
-  Deleting `bigfred.db` permanently removes all users, vehicles, layouts, and command station configuration. Back up the file first if you want to recover any of this data.
+  Deleting `bigfred.db` permanently removes all users, vehicles, layouts, and command station configuration. Back up the file first if you want to preserve any of this data.
 </Warning>
-
-**Option B — Direct database access (preserves all other data):**
-
-If you have shell access to the server and are comfortable with SQLite:
-
-```bash
-supervisorctl stop loco-server
-sqlite3 /var/lib/bigfred/bigfred.db
-```
-
-Inside the SQLite shell, you can clear the users table to trigger a re-seed on next startup:
-
-```sql
-DELETE FROM users;
-.quit
-```
-
-Then start loco-server and log in with **admin / 123456** as above.
 
 </Accordion>
 
