@@ -1,0 +1,130 @@
+---
+title: "Sterowanie BigFredem za pomocą gamepada lub kontrolera USB"
+sidebarTitle: "Gamepad"
+description: "Podłącz gamepad USB lub Bluetooth do urządzenia i przypisz jego osie oraz przyciski do prędkości sterownika, kierunku, hamowania awaryjnego i funkcji lokomotywy."
+---
+
+BigFred obsługuje dowolny gamepad USB HID lub kontroler Bluetooth, który widzi Twoja przeglądarka poprzez standardowe [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API). Obejmuje to popularne kontrolery Xbox, PlayStation i ogólne gamepady USB, a także dedykowane pulpity ręczne do modelarstwa, które zgłaszają się jako joysticki HID. Po zmapowaniu możesz swobodnie chodzić wokół makiety i prowadzić bez dotykania ekranu.
+
+## Obsługiwany sprzęt
+
+Każdy kontroler rozpoznawany przez Gamepad API przeglądarki będzie działał. Obejmuje to:
+
+- **Gamepady USB HID** — podłączasz i przeglądarka wykrywa je natychmiast,
+- **Kontrolery Bluetooth** — najpierw sparuj na poziomie systemu operacyjnego, potem otwórz stronę sterownika,
+- **Joysticki dwuosiowe** — każde urządzenie z co najmniej jedną osią analogową i kilkoma przyciskami.
+
+<Note>
+  Wsparcie Gamepad API w przeglądarkach jest najlepsze w Chrome i Edge. Firefox również je obsługuje. Wsparcie Safari zależy od wersji — jeśli twój kontroler nie jest wykrywany, spróbuj Chrome.
+</Note>
+
+## Aktywacja obsługi gamepada
+
+<Steps>
+  <Step title="Podłącz kontroler">
+    Podłącz swój gamepad USB lub sparuj kontroler Bluetooth na poziomie systemu operacyjnego przed otwarciem BigFreda. Przeglądarka musi zobaczyć urządzenie zanim strona się załaduje — możesz też podłączyć go, gdy strona sterownika już jest otwarta, i wcisnąć dowolny przycisk, aby go obudzić.
+  </Step>
+  <Step title="Otwórz stronę sterownika">
+    Przejdź do **Sterownik** w głównej nawigacji. BigFred wykrywa podłączone gamepady automatycznie w tle. Nie są potrzebne żadne dodatkowe sterowniki ani wtyczki.
+  </Step>
+  <Step title="Otwórz okno mapowania gamepada">
+    Dotknij ikony **gamepada** (🎮) w pasku nagłówka sterownika. Jeżeli ikona ma kolorową obramowanie, sterowanie gamepadem jest już aktywne w tej sesji.
+  </Step>
+  <Step title="Zaakceptuj ostrzeżenie bezpieczeństwa">
+    Przy pierwszym otwarciu okna BigFred wyświetla ostrzeżenie, przypominając że sterowanie prędkością opartą o oś może spowodować nieoczekiwany ruch. Przeczytaj i dotknij **Akceptuję**, aby kontynuować.
+  </Step>
+  <Step title="Kalibracja pozycji spoczynkowej">
+    BigFred prosi, abyś pozostawił oś prędkości w jej naturalnej pozycji spoczynkowej przez **10 sekund**, podczas gdy uczy się punktu środkowego. Ta kalibracja zapewnia, że sprężynowo powracająca gałka nie spowoduje niezamierzonego ruchu. Kliknij **Naucz pozycji spoczynkowej**, trzymaj gałkę nieruchomo i poczekaj na koniec odliczania.
+  </Step>
+  <Step title="Skonfiguruj mapowanie">
+    Otwiera się ekran **Ustawienia**. Przypisz osie i przyciski do akcji sterownika (patrz niżej), następnie kliknij **Potwierdź**, aby zapisać.
+  </Step>
+</Steps>
+
+## Okno mapowania
+
+Okno mapowania prowadzi Cię kolejno przez cztery ekrany:
+
+| Ekran | Cel |
+| --- | --- |
+| **Ostrzeżenie** | Potwierdzenie bezpieczeństwa — wymagane przed dalszym krokiem |
+| **Wykrywanie** | Pokazywane, gdy nie jest podłączony żaden kontroler; prosi o podłączenie |
+| **Kalibracja spoczynku** | Uczy się pozycji spoczynkowej osi prędkości |
+| **Ustawienia** | Pełny ekran przypisywania osi i przycisków |
+
+Gdy kalibracja jest ukończona, BigFred przechodzi bezpośrednio do **Ustawień** przy kolejnych otwarciach.
+
+## Domyślne mapowanie
+
+Od razu po uruchomieniu BigFred stosuje następujące domyślne wartości przy pierwszym wykryciu nowego kontrolera. Możesz je zmienić w oknie mapowania.
+
+| Sterowanie | Domyślne przypisanie | Uwagi |
+| --- | --- | --- |
+| Oś prędkości | Oś 1 (lewa gałka, pionowa) | Odwrócona domyślnie, tak by pchnięcie w górę zwiększało prędkość |
+| Odwrócenie osi | **Wł.** | Wyłącz, jeśli gałka wydaje się działać odwrotnie |
+| Oś włączona | **Wł.** | Wyłącz, aby korzystać tylko z przycisków |
+| Przycisk tyłu | Nieprzypisany | Musi być ustawiony ręcznie |
+| Przycisk stop (E-STOP) | Nieprzypisany | Musi być ustawiony ręcznie |
+| Przycisk przyspieszania | Nieprzypisany | Dyskretny krok prędkości w górę |
+| Przycisk zwalniania | Nieprzypisany | Dyskretny krok prędkości w dół |
+| Przyciski funkcji | Brak | Przypisz F0–F28 ręcznie |
+| Gamepad włączony | **Wył.** | Musisz go włączyć jawnie po zmapowaniu |
+
+<Note>
+  Numery indeksów osi odpowiadają surowej tablicy osi w Gamepad API przeglądarki. Oś 0 to zwykle lewa gałka poziomo, oś 1 to lewa gałka pionowo, oś 2 to prawa gałka poziomo, a oś 3 to prawa gałka pionowo — ale zależy to od kontrolera. Użyj przycisku **Naucz osi**, aby wykryć właściwą oś poprzez ruch gałką.
+</Note>
+
+## Konfigurowanie mapowania
+
+### Oś prędkości
+
+Oś prędkości przełoży analogową pozycję gałki na prędkość od 0 do bieżącego maksimum. Możesz:
+
+- **Nauczyć osi** — kliknij **Naucz osi** i porusz gałką, której chcesz użyć; BigFred wykrywa oś z największym wychyleniem automatycznie,
+- **Odwrócić** — przełącz **Odwróć oś**, jeśli pchnięcie gałki do przodu zmniejsza prędkość zamiast ją zwiększać,
+- **Wyłączyć oś** — przełącz **Oś włączona** na wył., aby używać wyłącznie przycisków przyspiesz/zwolnij bez wejścia analogowego.
+
+**Czułość prędkości** określa, jaka część zakresu osi mapuje pełną prędkość. Suwak dzielnika obejmuje zakres od ÷1,25 (najbardziej responsywny — niemal cały zakres prowadzi lokomotywę do maksimum) do ÷3 (najprecyzyjniejsza kontrola — gałka musi przejechać znacznie dalej, aby osiągnąć wysokie prędkości). Wybierz niższy dzielnik, jeśli sterownik jest zbyt czuły na drobne ruchy gałki.
+
+**Przycisk przełączania osi** — możesz opcjonalnie przypisać przycisk gamepada, który przełącza oś wł/wył w czasie pracy. Dzięki temu możesz trzymać przycisk czuwaka, aby włączyć oś, i puścić, aby wrócić do sterowania samymi przyciskami.
+
+### Przyciski przyspiesz i zwolnij
+
+Dają dyskretne kroki prędkości jako alternatywę (lub uzupełnienie) osi analogowej. Każde naciśnięcie przypisanego przycisku dodaje lub odejmuje jeden krok prędkości. Pole **Kroki przycisku prędkości** (domyślnie 20) określa liczbę równych kroków w pełnym zakresie prędkości; przy 20 krokach każde naciśnięcie zmienia prędkość o około 5% maksimum.
+
+### Przyciski tył i stop
+
+- **Tył** — przełącza kierunek między przodem a tyłem (odpowiada dotknięciu strzałki wstecz na ekranie),
+- **Stop** — wyzwala natychmiastowe hamowanie awaryjne (odpowiada przyciskowi **Stop** na ekranie).
+
+### Przypisywanie przycisków funkcji
+
+Każda skonfigurowana funkcja DCC aktywnego pojazdu pojawia się w sekcji **Funkcje** okna mapowania. Kliknij **Przypisz** obok funkcji, a następnie naciśnij fizyczny przycisk na kontrolerze. BigFred powiązuje ten przycisk z funkcją. Jeśli przycisk jest już przypisany do innej akcji, BigFred wyświetli błąd konfliktu i odrzuci przypisanie — najpierw wyczyść istniejące przypisanie.
+
+## Zapisywanie mapowania
+
+Gdy klikniesz **Potwierdź**, BigFred zapisuje mapowanie w **localStorage przeglądarki**, kluczowanym po ID sprzętu kontrolera. Mapowanie utrzymuje się między sesjami i restartami przeglądarki. Jeśli podłączysz ten sam kontroler później, BigFred załaduje zapisane mapowanie automatycznie.
+
+<Note>
+  Mapowania są przechowywane osobno dla ID każdego kontrolera. Jeśli używasz kilku kontrolerów (na przykład po jednym na każde stanowisko operatorskie), każdy z nich ma własne, niezależne mapowanie zapisane w tej samej przeglądarce.
+</Note>
+
+## Wskazówki
+
+<CardGroup cols={2}>
+  <Card title="Bezprzewodowa swoboda" icon="bluetooth">
+    Użyj kontrolera Bluetooth, aby swobodnie chodzić po całej długości makiety bez uwiązania do ekranu. Sparuj go na poziomie systemu operacyjnego, otwórz stronę sterownika i naciśnij dowolny przycisk, aby przeglądarka go wykryła.
+  </Card>
+
+  <Card title="Kalibruj każdy nowy kontroler" icon="sliders">
+    Nawet kontrolery tego samego modelu mogą mieć nieco różne punkty środkowe. Zawsze wykonuj kalibrację spoczynku przy pierwszym użyciu nowego fizycznego urządzenia, aby uniknąć niezamierzonego pełzania.
+  </Card>
+
+  <Card title="Wyłącz oś do manewrów" icon="train">
+    Przełącz **Oś włączona** na wył. i używaj wyłącznie przycisków przyspiesz/zwolnij podczas manewrów w ciasnej stacji. Dyskretne kroki dają bardziej przewidywalną kontrolę przy bardzo niskich prędkościach.
+  </Card>
+
+  <Card title="Sprawdzaj ikonę gamepada" icon="gamepad">
+    Ikona gamepada w nagłówku sterownika podświetla się, gdy wejście z gamepada jest aktywne. Jeśli jest przygaszona, otwórz okno mapowania i sprawdź, czy przełącznik **Włącz gamepad** jest włączony.
+  </Card>
+</CardGroup>

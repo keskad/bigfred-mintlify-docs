@@ -1,0 +1,90 @@
+---
+title: "Prowadzenie lokomotyw za pomocą sterownika BigFred"
+sidebarTitle: "Prowadzenie"
+description: "Używaj UI sterownika BigFred do sterowania prędkością i kierunkiem lokomotywy, wyzwalania hamowań awaryjnych oraz przełączania między pojazdami i centralami."
+---
+
+Sterownik BigFred daje Ci pełną kontrolę nad każdą lokomotywą DCC z listy makiety bezpośrednio z przeglądarki. Możesz płynnie zmieniać prędkość pionowym suwakiem, przełączać kierunek, wykonać hamowanie awaryjne jednym dotknięciem i przechodzić między pojazdami lub centralami — bez opuszczania strony.
+
+## Zanim zaczniesz
+
+Twoja lokomotywa musi już być na liście makiety, zanim będziesz mógł ją prowadzić. Jeśli jeszcze jej nie dodałeś, przejdź do **Dostępne pojazdy** w głównej nawigacji, znajdź lub utwórz wpis pojazdu i dodaj go do makiety. Gdy pojawi się na liście z przypisanym adresem DCC, będzie widoczny w wyborze pojazdów sterownika.
+
+## Otwieranie sterownika
+
+Wybierz **Sterownik** z głównego paska nawigacji. BigFred otwiera kokpit sterownika, który składa się z:
+
+- **paska nagłówka** z wyborem pojazdu, przyciskiem gamepada i ikoną ustawień,
+- **siatki funkcji** po lewej, gdzie wyświetlone są funkcje DCC aktywnego pojazdu,
+- **pionowego suwaka prędkości** po prawej,
+- **paska stopki** z przyciskami kierunku i aktualnym odczytem prędkości.
+
+## Konfiguracja sterownika: wybór pojazdu i centrali
+
+Gdy po raz pierwszy trafisz na stronę sterownika lub gdy dotkniesz ikony **Ustawienia** (⚙️) w nagłówku, otwiera się okno **Konfiguracja sterownika**. Użyj go, aby wybrać, który pojazd lub skład chcesz prowadzić i za pomocą której centrali.
+
+<Steps>
+  <Step title="Wybierz centralę">
+    W selektorze **Centrala sterująca** wybierz centralę podłączoną do toru, na którym stoi lokomotywa. Wskaźnik statusu pokazuje, czy płaszczyzna sterująca BigFreda jest **Online**, czy **Offline**. Poczekaj, aż wskaźnik płaszczyzny danych zmieni się na zielony (Online), zanim zaczniesz prowadzić.
+  </Step>
+  <Step title="Wybierz pojazd lub pociąg">
+    Zamknij okno konfiguracji. W selektorze pojazdów na pasku nagłówka (środkowa lista rozwijana) wybierz swoją lokomotywę po nazwie i adresie DCC albo wybierz zapisany skład z sekcji **Pociągi** w tej samej liście.
+  </Step>
+  <Step title="Zacznij prowadzić">
+    Suwak prędkości i przyciski kierunku uaktywniają się zaraz po wybraniu pojazdu i połączeniu z centralą. Przesuń suwak w górę, aby zwiększyć prędkość.
+  </Step>
+</Steps>
+
+## Sterowanie prędkością
+
+**Suwak prędkości** biegnie pionowo wzdłuż prawej strony kokpitu. Przesuń w górę, aby przyspieszyć, w dół, aby zwolnić. Prędkość wyrażana jest wewnętrznie w **trybie 128-krokowym** (wartości 0–127), co jest domyślnym trybem dla wszystkich podłączonych central. Stopka pokazuje bieżącą prędkość jako procent skonfigurowanego maksimum.
+
+Jeżeli prowadzisz **wypożyczony pojazd** — który pożyczył Ci inny członek makiety — suwak jest ograniczony do limitu prędkości ustawionego przez właściciela. Nie możesz przekroczyć tego limitu w czasie wypożyczenia; maksimum sterownika dostosowuje się automatycznie.
+
+## Zmiana kierunku
+
+**Przyciski kierunku** znajdują się na dole po lewej (◀◀ Tył) i na dole po prawej (▶▶ Przód) paska stopki. Aktualnie aktywny kierunek jest podświetlony. Dotknij przeciwnego przycisku, aby odwrócić kierunek.
+
+<Warning>
+  Zmiana kierunku w trakcie jazdy wyśle nowe polecenie kierunku przy bieżącej prędkości. Większość dekoderów krótko się zatrzyma i pojedzie w nowym kierunku — to normalne zachowanie DCC, sterowane ustawieniami bezwładności dekodera, a nie BigFredem.
+</Warning>
+
+## Hamowanie awaryjne
+
+Przycisk **E-STOP** jest dostępny na każdym ekranie sterownika jako przycisk **Stop** na dole panelu prędkości. Jego naciśnięcie wysyła natychmiastowe polecenie zatrzymania do lokomotywy, zatrzymując ją niezależnie od bieżącego ustawienia prędkości.
+
+<Warning>
+  Hamowanie awaryjne omija każdy najścieg (rampa hamowania) skonfigurowany w dekoderze. Lokomotywa zatrzyma się tak nagle, jak pozwala na to dekoder. Używaj go do prawdziwych sytuacji awaryjnych; do normalnego zwolnienia użyj suwaka prędkości.
+</Warning>
+
+## Zabezpieczenie „czuwak” (dead-man)
+
+BigFred używa połączenia WebSocket do wysyłania poleceń prędkości do serwera sterownika w czasie rzeczywistym. Jeśli połączenie zostanie przerwane — na przykład urządzenie straci Wi-Fi lub karta przeglądarki zostanie za długo w tle — serwer sterownika automatycznie wykona **hamowanie awaryjne** po około **6 sekundach ciszy**.
+
+<Note>
+  Zegar czuwaka jest wymuszany przez serwer sterownika, więc działa nawet jeśli Twoja przeglądarka się zawiesi lub przypadkowo zamkniesz kartę. Twoja lokomotywa zawsze zatrzyma się bezpiecznie, gdy BigFred straci z nią kontakt.
+</Note>
+
+## Przełączanie central
+
+Możesz w dowolnym momencie przełączyć się na inną centralę bez opuszczania strony sterownika:
+
+<Steps>
+  <Step title="Otwórz Konfigurację sterownika">
+    Dotknij ikony **Ustawienia** (⚙️) w nagłówku sterownika.
+  </Step>
+  <Step title="Wybierz nową centralę">
+    Wybierz żądaną centralę z selektora **Centrala sterująca**. BigFred zamknie istniejące połączenie płaszczyzny danych i utworzy nowe do wybranej centrali.
+  </Step>
+  <Step title="Poczekaj na połączenie">
+    Podczas ustanawiania nowego połączenia ikona ustawień pokazuje spinner. Gdy wskaźnik płaszczyzny danych zmieni się na zielony, możesz znowu prowadzić.
+  </Step>
+</Steps>
+
+## Zabezpieczenie nawigacji
+
+Jeżeli spróbujesz opuścić stronę sterownika, gdy lokomotywa się porusza, BigFred wyświetli **okno potwierdzenia** pytające, czy na pewno chcesz wyjść. Jeśli potwierdzisz, BigFred wyśle polecenie zatrzymania do lokomotywy przed opuszczeniem strony, aby Twój pociąg nie odjechał bez kontroli.
+
+<Note>
+  Zabezpieczenie nawigacji aktywuje się tylko wtedy, gdy bieżąca prędkość jest większa od zera. Jeżeli lokomotywa już stoi, możesz swobodnie nawigować bez pytań.
+</Note>

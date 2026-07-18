@@ -1,0 +1,71 @@
+---
+title: "BigFred Schnellstart: Anmelden und Ihre erste Lokomotive fahren"
+sidebarTitle: "Schnellstart"
+description: "Melden Sie sich bei BigFred an, registrieren Sie Ihre erste Lokomotive und fahren Sie sie mit dem Web-Fahrpult. Komplette Anleitung von der ersten Anmeldung bis zu fahrenden Zügen."
+---
+
+Diese Anleitung führt Sie durch alles vom ersten Öffnen von BigFred bis zum Steuern Ihrer ersten Lokomotive. Sie benötigen die Adresse des BigFred-Servers in Ihrem lokalen Netzwerk — fragen Sie Ihren Anlagen-Administrator, wenn Sie sie nicht haben.
+
+<Note>
+  **Standard-Admin-Zugangsdaten — sofort ändern.** Bei einer frischen Installation legt BigFred ein Admin-Konto mit dem Benutzernamen `admin` und der PIN `123456` an. Dieses Konto ist weithin bekannt und muss geändert werden, bevor die Anlage in Betrieb geht. Melden Sie sich als `admin` an und gehen Sie sofort zu **Konto → PIN ändern**.
+</Note>
+
+<Steps>
+  <Step title="Öffnen Sie BigFred in Ihrem Browser">
+    Navigieren Sie auf Ihrem Smartphone, Tablet oder Desktop zur BigFred-Serveradresse in Ihrem lokalen Netzwerk. Sie sieht etwa so aus:
+
+    ```text
+    http://192.168.1.50:8080
+    ```
+
+    Sie sollten die BigFred-Anmeldeseite sehen. Wenn Ihr Browser bei einer `https://`-Adresse vor einem nicht vertrauenswürdigen Zertifikat warnt, ist das für einen lokalen Netzwerkserver normal — akzeptieren Sie die Ausnahme und fahren Sie fort.
+  </Step>
+  <Step title="Melden Sie sich mit Benutzername und PIN an">
+    Geben Sie **Benutzername** und **PIN** in die vorgesehenen Felder ein. Ihr Administrator gibt Ihnen diese Zugangsdaten, wenn er Ihr Konto erstellt.
+
+    Das Anmeldeformular enthält auch ein **Anlage**-Dropdown. Wählen Sie die Anlage, der Sie für diese Sitzung beitreten — Ihr Administrator konfiguriert, welche Anlagen hier erscheinen. Wenn es nur eine Anlage gibt, ist sie für Sie vorausgewählt.
+
+    Tippen oder klicken Sie auf **Anmelden**, um fortzufahren.
+  </Step>
+  <Step title="Fügen Sie Ihre Lokomotive Ihrer Fahrzeugliste hinzu">
+    Bevor Sie fahren können, müssen Sie Ihre Lokomotive registrieren. Gehen Sie zu **Meine Fahrzeuge** im Navigationsmenü und wählen Sie **Fahrzeug hinzufügen**.
+
+    Füllen Sie das Formular aus:
+
+    | Feld | Was eingeben |
+    | --- | --- |
+    | **Name** | Ein lesbarer Name, z.B. `ET22-1175` |
+    | **DCC-Adresse** | Die im Dekoder programmierte Adresse (1–9999) |
+    | **Art** | Wählen Sie `Lokomotive`, `Triebwagen`, `Steuerwagen`, `Draisine` oder `Wagen` |
+    | **Dekoder-Vorlage**_(optional)_ | Wählen Sie eine Vorlage, wenn eine zu Ihrem Dekodermodell passt — sie füllt die Funktionstasten-Beschriftungen vor |
+
+    DCC-Adressen 1–127 sind **kurze Adressen**; 128–9999 sind **lange Adressen**. Verwenden Sie die passende für Ihren Dekoder. Ihr Administrator weist Ihnen einen Pool von Adressen zu, unter denen Sie registrieren dürfen — wenn Ihre Adresse abgelehnt wird, wenden Sie sich an Ihren Administrator.
+
+    Speichern Sie das Fahrzeug. Es lebt nun in Ihrer persönlichen Fahrzeugliste.
+  </Step>
+  <Step title="Fügen Sie Ihr Fahrzeug der Anlagenliste hinzu">
+    Ihr Fahrzeug ist registriert, aber noch nicht auf der Anlage sichtbar. Gehen Sie zu **Flotte → Fahrzeuge** (die Anlagenliste) und suchen Sie Ihr Fahrzeug in der Liste **Verfügbare Fahrzeuge**. Klicken Sie auf **Zur Liste hinzufügen**, um es auf der aktuellen Anlage zu aktivieren.
+
+    Sobald hinzugefügt, erscheint Ihre Lokomotive auf der geteilten Anlagenliste und steht Ihnen zur Verfügung — oder um sie einem anderen Bediener über eine Ausleihe zu überlassen.
+  </Step>
+  <Step title="Öffnen Sie das Fahrpult und fahren Sie">
+    Navigieren Sie zu **Fahrpult** im Menü.
+
+    1. Wählen Sie Ihr Fahrzeug aus dem Listen-Dropdown oben auf der Fahrpult-Seite.
+    2. Wählen Sie die **Zentrale**, die Sie verwenden möchten — der Administrator konfiguriert, welche Zentralen auf Ihrer Anlage verfügbar sind.
+    3. Verwenden Sie den Geschwindigkeitsregler zum Beschleunigen, den Richtungsschalter zum Umkehren und die Funktionstasten (F0, F1, …), um Licht und Geräusche zu steuern.
+
+    Das Fahrpult hält auf Mobilgeräten einen **Wake Lock**, sodass Ihr Bildschirm eingeschaltet bleibt, während Sie fahren.
+  </Step>
+  <Step title="Ändern Sie Ihre PIN">
+    Sobald Sie einsatzbereit sind, ändern Sie Ihre PIN in etwas, das nur Sie kennen. Gehen Sie zu **Konto → PIN ändern**, geben Sie Ihre aktuelle PIN ein, wählen und bestätigen Sie dann eine neue.
+
+    Halten Sie Ihre PIN geheim — sie ist die einzige Anmeldeinformation, die Ihr Konto und Ihre Lokomotiven schützt.
+  </Step>
+</Steps>
+
+## Was kommt als Nächstes?
+
+- Lesen Sie [Kernkonzepte](/de/user-guide/concepts), um Anlagen, Verbände, Stellwerke und Ausleihen im Detail zu verstehen.
+- Um mehrere Lokomotiven zu einem Verband zu gruppieren, gehen Sie zu **Meine Züge** und erstellen Sie einen Zug mit Ihren Fahrzeugen als Mitgliedern.
+- Um einem Stellwerk als Stellwerker beizutreten, klicken Sie auf eine beliebige Stellwerkzeile auf der Dashboard-Startseite.

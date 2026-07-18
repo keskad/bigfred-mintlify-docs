@@ -1,0 +1,102 @@
+---
+title: "Konfigurowanie i używanie funkcji lokomotyw w BigFred"
+sidebarTitle: "Funkcje"
+description: "Przypisuj etykiety i ikony do funkcji DCC F0–F28, wyzwalaj je z UI sterownika i konfiguruj zestawy funkcji per pojazd ze strony Moje pojazdy."
+---
+
+Funkcje DCC pozwalają sterować wyjściami dekodera, które są niezależne od prędkości i kierunku — takimi jak reflektory, syrena, dzwon, generatory dymu i dźwięki sprzęgu. BigFred pozwala oznaczyć każdą funkcję, przypisać jej ikonę i wyzwolić ją bezpośrednio ze sterownika jednym dotknięciem. Funkcje konfigurujesz raz na pojazd, a pojawiają się automatycznie na sterowniku za każdym razem, gdy wybierzesz tę lokomotywę.
+
+## Czym są funkcje DCC?
+
+BigFred obsługuje wyjścia funkcji od F0 do F28. Zgodnie z konwencją:
+
+- **F0** to reflektor (przednie i/lub tylne światła),
+- **F1–F28** są przypisane przez producenta dekodera do dźwięków, efektów świetlnych i wyjść fizycznych.
+
+Dokładne zachowanie każdego numeru funkcji zależy od Twojego dekodera. BigFred nie dyktuje, co robi funkcja — po prostu wysyła przełączenie wł/wył do dekodera. Twoje etykiety i ikony mają przypominać, co dany numer kontroluje.
+
+## Siatka funkcji na stronie sterownika
+
+Gdy wybierzesz pojazd na stronie sterownika, BigFred wyświetla wszystkie skonfigurowane funkcje tego pojazdu jako **siatkę przycisków** w lewym panelu. Każdy przycisk pokazuje:
+
+- numer funkcji (F0, F1, F2 …) w rogu,
+- ikonę reprezentującą typ funkcji,
+- krótką etykietę pod ikoną.
+
+Dotknij przycisku, aby przełączyć funkcję wł/wył. Przycisk aktualnie **włączony** wygląda jaśniej i jest podświetlony; **wyłączony** jest przygaszony. BigFred pokazuje aktualny stan z centrali — jeśli inny sterownik (lub skrypt) zmieni funkcję, Twoja siatka aktualizuje się automatycznie.
+
+## Funkcje dla składów pociągów
+
+Gdy wybierzesz **skład pociągowy** zamiast pojedynczego pojazdu, panel funkcji przełącza się z płaskiej siatki na widok **akordeonów funkcji pociągu**. Każda lokomotywa członkowska otrzymuje własną zwijalną sekcję pokazującą jej nazwę, bieżącą prędkość i własną siatkę funkcji.
+
+<Accordion title="Jak działa akordeon">
+  Każdy wiersz akordeonu odpowiada jednemu członkowi składu. Dotknij nagłówka wiersza, aby rozwinąć lub zwinąć przyciski funkcji tego członka. Możesz mieć rozwiniętych wielu członków jednocześnie.
+
+  - **Prowadzący** członkowie są oznaczeni odznaką "Leading" — to lokomotywy, których odczyt prędkości jest używany jako referencja dla całego pociągu.
+  - **Dummy** (pojazdy bez adresu DCC) pojawiają się jako zwykłe wiersze z odznaką "Dummy" i bez przycisków funkcji, ponieważ nie mają dekodera.
+  - Dotknięcie przycisku funkcji w sekcji członka wysyła polecenie tylko do adresu DCC tej konkretnej lokomotywy.
+</Accordion>
+
+## Przypisywanie funkcji do pojazdu
+
+Zestaw funkcji pojazdu konfigurujesz ze strony **Moje pojazdy**. Zmiany wchodzą w życie natychmiast w siatce sterownika.
+
+<Steps>
+  <Step title="Przejdź do Moje pojazdy">
+    Wybierz **Moje pojazdy** z głównej nawigacji. Znajdź pojazd, który chcesz skonfigurować, i otwórz jego widok szczegółów.
+  </Step>
+  <Step title="Otwórz edytor funkcji">
+    Kliknij zakładkę **Funkcje** (lub ikonę strojenia) na stronie szczegółów pojazdu. Zobaczysz listę wszystkich aktualnie skonfigurowanych funkcji dla tego pojazdu.
+  </Step>
+  <Step title="Dodaj lub edytuj funkcję">
+    Kliknij **Dodaj funkcję**, aby utworzyć nowy wpis, lub kliknij istniejącą funkcję, aby ją edytować. Dla każdej funkcji ustawiasz:
+
+    - **Numer funkcji** — indeks funkcji DCC (0–28), którym steruje ten wpis,
+    - **Etykieta** — krótka nazwa wyświetlana na przycisku sterownika (na przykład "Syrena" lub "Reflektor"),
+    - **Ikona** — wybierz z katalogu ikon BigFreda (patrz niżej),
+    - **Typ** — **Przełączana** (funkcja zostaje włączona aż do ponownego naciśnięcia) lub **Chwilowa** (funkcja jest włączona tylko wtedy, gdy przycisk jest trzymany).
+  </Step>
+  <Step title="Zapisz zmiany">
+    Kliknij **Zapisz**. Strona sterownika podchwytuje nowy zestaw funkcji przy następnym wyborze tego pojazdu — lub od razu, jeśli jest to już aktywny pojazd.
+  </Step>
+</Steps>
+
+<Note>
+  Do edytora funkcji możesz również przejść bezpośrednio ze strony sterownika. Gdy pojazd jest wybrany, dotknij **ikony strojenia** (suwaki) w pasku nagłówka sterownika. BigFred przeniesie Cię od razu do edytora funkcji tego pojazdu i powróci do sterownika, gdy skończysz.
+</Note>
+
+## Ikony funkcji
+
+BigFred zawiera katalog ikon obejmujący najczęstsze wyjścia dekodera. Gdy otworzysz wybierak ikon w edytorze funkcji, możesz przeglądać lub przeszukiwać pełny zestaw. Popularne ikony to:
+
+| Kategoria | Przykłady |
+| --- | --- |
+| Światła | Reflektor, oświetlenie kabiny, światła rowowe, mars, stroboskop |
+| Dźwięki | Syrena, dzwon, gwizdek, pisk hamulców, silnik główny |
+| Efekty | Dym, wentylator, pantograf |
+| Mechaniczne | Sprzęg, rozłącznik, podnoszenie/opuszczanie pantografu |
+| Ogólne | Wł/wył, przełącz, gwiazdka |
+
+Jeżeli nie przypiszesz ikony, BigFred wyświetla ogólną zastępczą na przycisku funkcji. Przypisanie rozpoznawalnej ikony znacznie ułatwia szybkie odnalezienie właściwego przycisku podczas prowadzenia.
+
+## Szablony: gotowe zestawy funkcji
+
+Ręczne wprowadzanie definicji funkcji dla każdej lokomotywy byłoby uciążliwe. BigFred zawiera **szablony pojazdów**, które prekonfigurują pełny zestaw funkcji dla popularnych rodzin dekoderów i typów modeli. Zastosowanie szablonu wypełnia wszystkie numery funkcji, etykiety, ikony i typy w jednym kroku.
+
+<Note>
+  Szablony to punkt wyjścia — możesz zastosować jeden, a następnie zmodyfikować poszczególne funkcje, aby odpowiadały programowaniu Twojego dekodera. Zmiany wprowadzone po zastosowaniu szablonu nie wpływają na sam szablon.
+</Note>
+
+### Zastosowanie szablonu
+
+<Steps>
+  <Step title="Utwórz lub edytuj pojazd">
+    Na stronie **Moje pojazdy** kliknij **Dodaj pojazd**, aby utworzyć nowy wpis, lub otwórz istniejący pojazd.
+  </Step>
+  <Step title="Wybierz szablon">
+    W formularzu pojazdu znajdź pole **Szablon** i wybierz szablon najlepiej pasujący do rodziny dekodera lub typu lokomotywy. BigFred wypełnia pola funkcji automatycznie.
+  </Step>
+  <Step title="Przejrzyj i zapisz">
+    Sprawdź wypełnione funkcje z dokumentacją swojego dekodera i dostosuj te, które się różnią. Następnie zapisz pojazd. Wszystkie skonfigurowane funkcje pojawią się natychmiast w siatce sterownika po wybraniu tej lokomotywy.
+  </Step>
+</Steps>

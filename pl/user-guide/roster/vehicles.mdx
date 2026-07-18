@@ -1,0 +1,114 @@
+---
+title: "Skonfiguruj i zarządzaj listą pojazdów DCC w BigFred"
+sidebarTitle: "Pojazdy"
+description: "Dodawaj, edytuj i organizuj lokomotywy DCC w BigFred. Ustawiaj adresy krótkie lub długie, konfiguruj funkcje dekodera i umieszczaj pojazdy na aktywnej makiecie."
+---
+
+Twoja lista pojazdów to osobisty katalog każdego posiadanego przez Ciebie w BigFredzie pojazdu szynowego. Stąd rejestrujesz adresy DCC, oznaczasz funkcje dekodera i decydujesz, które pojazdy pojawiają się na aktywnej makiecie — tak, aby Ty i inni operatorzy mogli je zobaczyć i prowadzić.
+
+## Moje pojazdy
+
+Przejdź do **Moje pojazdy** z głównego menu, aby zobaczyć każdy zarejestrowany pojazd. Każda karta pokazuje nazwę pojazdu, numer szynowy, rodzaj i adres DCC. Pojazdy bez adresu DCC są wyświetlane jako wpisy _dummy_ — pojawiają się w katalogu i mogą dołączyć do składu, ale sterownik nigdy nie wysyła do nich poleceń DCC.
+
+<Note>
+  Pojazdy, które **otrzymałeś w wypożyczeniu** od innego operatora, również pojawiają się w Twojej liście prowadzonych pojazdów na stronie sterownika, choć nie są wyświetlane w Moje pojazdy. Zobacz [Wypożyczenia](/pl/user-guide/roster/leases), aby uzyskać szczegóły.
+</Note>
+
+## Rodzaje pojazdów
+
+BigFred rozpoznaje pięć rodzajów pojazdów. Rodzaj wpływa na ikonę wyświetlaną na liście i sterowniku, ale nie ma wpływu na adresowanie DCC — każdy rodzaj może mieć opcjonalny adres DCC.
+
+| Rodzaj | Opis |
+| --- | --- |
+| `loco` | Konwencjonalna lokomotywa |
+| `emu` | Elektryczny lub spalinowy zespół trakcyjny |
+| `driving_wagon` | Wagon sterujący / wagon czołowy |
+| `trolley` | Drezyna serwisowa lub inspekcyjna |
+| `wagon` | Wagon bez napędu (zwykle rejestrowany jako dummy) |
+
+## Dodawanie pojazdu
+
+<Steps>
+  <Step title="Otwórz okno Nowy pojazd">
+    Na stronie **Moje pojazdy** kliknij przycisk **Dodaj pojazd** w prawym górnym rogu. Okno otwiera się w trybie tworzenia.
+  </Step>
+  <Step title="Wprowadź nazwę">
+    Wpisz czytelnną nazwę pojazdu, na przykład `Class 66 – 66001`. Nazwa jest wymagana i pod nią pojazd pojawia się w całym sterowniku.
+  </Step>
+  <Step title="Wybierz rodzaj">
+    Wybierz rodzaj pojazdu z listy rozwijanej. Jeśli pojazd to wagon bez napędu, który chcesz śledzić wizualnie, wybierz **Wagon** i wyłącz przełącznik adresu DCC w następnym kroku.
+  </Step>
+  <Step title="Dodaj numer szynowy (opcjonalnie)">
+    Pole **Numer** jest dla numeru prototypowego lub etykiety inwentarzowej namalowanej na pojazdzie — na przykład `ET22-1175` lub `92510`. Wyświetla się jako mniejszy podpis obok nazwy i jest całkowicie opcjonalne.
+  </Step>
+  <Step title="Ustaw adres DCC">
+    Przełącz **Adres DCC** na włączony (domyślnie) i wpisz adres, który chcesz przypisać:
+
+    - **Adres krótki:** 1–127
+    - **Adres długi:** 128–9999
+
+    Podpowiedź pod polem pokazuje przydzieloną Ci pulę adresów DCC, na przykład _Twoja pula: 100..199, 3001..3010_. Jeśli wprowadzisz adres spoza każdego zakresu Twojej puli, serwer odrzuci rejestrację błędem walidacji. Skontaktuj się z administratorem makiety, jeśli potrzebujesz innego zakresu adresów.
+
+    Jeśli pojazd nie ma dekodera — na przykład wagon z samym dźwiękiem lub wypełniacz wizualny — wyłącz przełącznik. Pojazd zostanie zarejestrowany jako dummy.
+  </Step>
+  <Step title="Skonfiguruj funkcje dekodera">
+    Ustaw dwa specjalne numery funkcji, które BigFred wykorzystuje do funkcji bezpieczeństwa:
+
+    - **Funkcja RP1** — funkcja, którą BigFred aktywuje, aby zachować zgodność z protokołem czuwaka RP-1 (domyślnie F2).
+    - **Funkcja świateł awaryjnych** — funkcja aktywowana, gdy zadziała czuwak i wybrano opcję _Stop \+ syrena \+ światła awaryjne_ (domyślnie F0).
+
+    Obie listy rozwijane obejmują F0 do F31. Zostaw je na wartościach domyślnych, jeśli nie jesteś pewien.
+  </Step>
+  <Step title="Wybierz zachowanie czuwaka">
+    Wybierz, co BigFred ma zrobić, gdy zadziała czuwak podczas prowadzenia tego pojazdu:
+
+    | Opcja | Efekt |
+    | --- | --- |
+    | Stop | Natychmiast ustaw prędkość na 0 |
+    | Stop \+ syrena | Ustaw prędkość na 0 i wyzwol funkcję RP1 |
+    | Stop \+ syrena \+ światła awaryjne | Ustaw prędkość na 0, wyzwol funkcję RP1 i aktywuj funkcję świateł awaryjnych |
+  </Step>
+  <Step title="Zapisz">
+    Kliknij **Utwórz**. Pojazd pojawi się natychmiast na Twojej liście Moje pojazdy. Nie jest jeszcze na liście makiety — zobacz [Dodawanie do makiety](#dodawanie-do-makiety) poniżej.
+  </Step>
+</Steps>
+
+## Edytowanie pojazdu
+
+Kliknij ikonę **edytuj** (ołówek) na dowolnej karcie pojazdu, aby ponownie otworzyć okno w trybie edycji. Możesz zmienić nazwę, numer szynowy, rodzaj, adres DCC, przypisania funkcji i opcję czuwaka. Wszystkie zmiany są stosowane natychmiast.
+
+<Warning>
+  Zmiana adresu DCC pojazdu, gdy jest on na makiecie, zaktualizuje adres, którego używa sterownik od tego momentu. Jeśli inny operator właśnie prowadzi ten pojazd, jego sesja podchwyci nowy adres automatycznie przy następnym poleceniu prędkości lub funkcji.
+</Warning>
+
+## Usuwanie pojazdu
+
+Kliknij ikonę **usuń** (kosz) na karcie pojazdu i potwierdź. Usunięcie pojazdu:
+
+- Usuwa go z osobistej listy na stałe.
+- Usuwa go automatycznie z listy aktywnej makiety — inni operatorzy nie będą go już widzieć na kokpicie.
+- Anuluje każde aktywne wypożyczenie, które dawało innemu użytkownikowi prawo do jego prowadzenia.
+
+Nie możesz cofnąć usunięcia. Jeśli chcesz tylko zdjąć pojazd z bieżącej sesji makiety bez utraty rejestracji, użyj akcji **Usuń z makiety**.
+
+## Lista makiety (Dostępne pojazdy)
+
+Strona **Dostępne pojazdy** pokazuje każdy pojazd umieszczony na aktywnej makiecie przez dowolnego operatora — traktuj to jako wspólny tabor widoczny na torze w danym momencie. Dodanie pojazdu do tej listy jest tym, co czyni go możliwym do prowadzenia ze sterownika.
+
+### Dodawanie do makiety
+
+1. Przejdź do **Moje pojazdy**.
+2. Znajdź pojazd, który chcesz umieścić, i kliknij **Dodaj do makiety** (ikona toru/strzałki).
+3. Pojazd pojawia się teraz w **Dostępne pojazdy** dla wszystkich operatorów i jest wybieralny w oknie konfiguracji sterownika.
+
+### Usuwanie z makiety
+
+Aby zdjąć pojazd z aktywnej makiety bez usuwania go z listy:
+
+1. Przejdź do **Dostępne pojazdy** (lub **Moje pojazdy** — przycisk usuń jest dostępny w obu miejscach, gdy pojazd jest na makiecie).
+2. Kliknij **Usuń z makiety** przy pojazdźe.
+3. Pojazd znika ze wspólnego kokpitu, ale pozostaje zarejestrowany w Moje pojazdy do przyszłych sesji.
+
+<Note>
+  Tylko właściciel pojazdu może go usunąć z makiety. Jeśli prowadzisz wypożyczony pojazd, poproś właściciela o usunięcie lub poczekaj aż wypożyczenie wygaśnie.
+</Note>

@@ -1,0 +1,93 @@
+---
+title: "Konfiguracja central DCC w BigFred"
+sidebarTitle: "Centrale sterujące"
+description: "Dodawaj i konfiguruj centrale Roco Z21, symulator w pamięci oraz serwery Z21/WiThrottle dla przychodzących pulpitów w BigFred."
+---
+
+**Centrala sterująca** to sprzętowa (lub programowa) centrala DCC, która przekłada polecenia BigFreda na sygnały magistrali toru. BigFred wspiera centrale Roco Z21 (przez UDP), symulator w pamięci (dla testów) oraz zewnętrzne pulpity, które łączą się przychodząco (Z21 UDP i WiThrottle TCP).
+
+## Katalog central
+
+Otwórz **Admin → Centrale sterujące**, aby zobaczyć wszystkie skonfigurowane centrale. Każdy wiersz pokazuje nazwę, typ, aktualny status połączenia i linię podsumowania z parametrami połączenia.
+
+## Wspierane typy central
+
+<CardGroup cols={2}>
+  <Card title="Roco Z21 (UDP)" icon="microchip">
+    Sprzętowa lub programowa centrala Roco Z21 osiągalna po Twojej sieci. BigFred używa protokołu Z21 LAN po UDP.
+  </Card>
+
+  <Card title="Symulator" icon="vial">
+    Wbudowany symulator w pamięci. Żadnego sprzętu nie potrzeba. Użyj tego do wypróbowania BigFreda lub szkolenia bez ryzykowania rzeczywistych lokomotyw.
+  </Card>
+
+  <Card title="Serwer Z21" icon="radio">
+    Wystawia własny serwer BigFreda jako centrala Z21 UDP dla przychodzących pulpitów (multi-mysz Roco Z21, WLANmaus itp.).
+  </Card>
+
+  <Card title="Serwer WiThrottle" icon="mobile-screen">
+    Wystawia serwer BigFreda jako serwer WiThrottle TCP dla przychodzących aplikacji sterownikowych (WiThrottle, Engine Driver itp.).
+  </Card>
+</CardGroup>
+
+<Note>
+  „Serwer Z21” i „Serwer WiThrottle” są wpisami _przychodzącymi_ — nie łączą się z centralką zewnętrzną. Zamiast tego pozwalają fizycznym pulpitom i aplikacjom telefonowym połączyć się z BigFredem. Zobacz przewodniki [Pulpity Z21](/pl/user-guide/remotes/z21) i [WiThrottle](/pl/user-guide/remotes/withrottle) po stronie użytkownika.
+</Note>
+
+## Dodawanie centrali
+
+<Steps>
+  <Step title="Otwórz okno tworzenia">
+    Przejdź do **Admin → Centrale sterujące** i kliknij **Nowa centrala**.
+  </Step>
+  <Step title="Nazwij centralę">
+    Wprowadź opisową **Nazwę**, na przykład `Z21 główna` lub `Symulator warsztat`. Nazwa pojawia się w oknach makiet i w kokpicie sterownika.
+  </Step>
+  <Step title="Wybierz typ">
+    Wybierz jeden z: **Roco Z21**, **Symulator**, **Serwer Z21** lub **Serwer WiThrottle**. Reszta formularza dostosowuje się do wybranego typu.
+  </Step>
+  <Step title="Wprowadź parametry połączenia">
+    Wypełnij pola specyficzne dla typu. Zobacz [Konfiguracja per typ](#konfiguracja-per-typ) poniżej.
+  </Step>
+  <Step title="Zapisz">
+    Kliknij **Utwórz**. BigFred natychmiast próbuje się połączyć (dla centrali odchodzącej) lub zaczyna nasłuchiwać (dla wpisów przychodzących). Status połączenia pojawia się w tabeli.
+  </Step>
+</Steps>
+
+## Konfiguracja per typ
+
+### Roco Z21 (UDP)
+
+- **Host** — nazwa DNS lub adres IP Twojej centrali Z21.
+- **Port** — UDP, domyślnie `21105`.
+
+Z21 ogłasza się przez mDNS w wielu sieciach, ale ustawienie statycznego adresu IP na Z21 zapobiega problemom z odkrywaniem.
+
+### Symulator
+
+Symulator nie ma parametrów połączenia — działa wewnątrz `loco-server`. Jest doskonałym wyborem dla testów BigFreda przed podłączeniem prawdziwej centrali.
+
+### Serwer Z21 (przychodzący)
+
+- **Adres nasłuchu** — IP/adres na Twoim serwerze BigFred, na którym nasłuchuje. Zwykle `0.0.0.0` (wszystkie interfejsy).
+- **Port** — UDP, domyślnie `21105`.
+- **Przyklejanie IP** — opcjonalne, gdy włączone, BigFred pamięta ostatnie parowanie z danego adresu IP i pomija okno parowania przy następnych połączeniach z tego samego IP.
+
+### Serwer WiThrottle (przychodzący)
+
+- **Adres nasłuchu** — zwykle `0.0.0.0`.
+- **Port** — TCP, domyślnie `12090`.
+- **Adres DCC strego parowania** — adres DCC (`1–27`) pokazywany aplikacjom jako lokomotywa-strego „Par z BigFred”. Domyślnie `3`. Zmień tylko wtedy, gdy koliduje z rzeczywistym adresem używanym na Twojej makiecie.
+- **Interwał pulsu** — sekundy między pulsami, domyślnie `10`. Większość aplikacji wysyła puls automatycznie.
+
+## Edycja i usuwanie
+
+Kliknij **ikonę ołówka** w wierszu, aby ponownie otworzyć okno edycji. Zapisanie zmian rekonfiguruje centrale w miejscu — sesje operatorów podejmują nowe ustawienia automatycznie.
+
+Kliknij **czerwoną ikonę kosza**, aby usunąć centralę. BigFred odmówi usunięcia, jeżeli centrala jest wciąż przypisana do co najmniej jednej makiety — najpierw usuń ją z tych makiet w **Admin → Makiety**.
+
+## Testowanie centrali
+
+- **Symulator** — utwórz makietę przypisaną tylko do symulatora, dodaj testową lokomotywę pod dowolnym adresem i przejdź do strony sterownika. Powinieneś zobaczyć zmiany prędkości odzwierciedlone w kokpicie diagnostyki.
+- **Roco Z21** — po połączeniu w tabeli pojawia się zielona odznaka **Połączony**. Jeśli status pozostaje **Rozerwany**, sprawdź IP, sieć i zaporę.
+- **Serwery przychodzące** — zainicjuj połączenie z pulpitu lub aplikacji, a następnie sprawdź tabelę klientów na stronie [Zdalne pulpity](/pl/user-guide/remotes/overview).

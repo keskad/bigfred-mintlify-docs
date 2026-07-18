@@ -1,0 +1,95 @@
+---
+title: "Kluczowe pojęcia BigFred: makiety, pojazdy, składy i więcej"
+sidebarTitle: "Pojęcia"
+description: "Poznaj makiety, pojazdy, składy, centrale, nastawnie, wypożyczenia i role użytkowników w BigFred — wszystko, co musisz wiedzieć przed pierwszą sesją."
+---
+
+BigFred organizuje wszystko wokół zestawu pojęć, które ściśle odpowiadają temu, jak wyglądają realne sesje modelarstwa kolejowego. Ich zrozumienie od początku zaoszczędzi Ci czasu i pozwoli w pełni wykorzystać system.
+
+<Accordion title="Makiety">
+  **Makieta** to najwyższy poziom kontenera dla sesji modelarskiej. Grupuje ona centrale sterujące, nastawnie i operatorów, którzy są obecnie aktywni. Wybierasz makietę w formularzu logowania, a Twoja sesja jest z nią związana aż do wylogowania.
+
+  Administratorzy tworzą i zarządzają makietami. Makietę można **zablokować**, aby ukryć ją z listy logowania — przydatne, gdy makieta jest w trakcie ustawiania lub składania. Zawsze istnieje specjalna **makieta systemowa** jako opcja awaryjna, której nie można usunąć.
+
+  Jeśli prowadzisz jednorazową sesję w domu, prawie zawsze będziesz używać jednej makiety. Podczas wydarzeń klubowych administrator zwykle tworzy jedną makietę na fizyczne pomieszczenie lub grupę modułów.
+</Accordion>
+
+<Accordion title="Pojazdy">
+  **Pojazd** to pojedyncza lokomotywa, EZT, zmotoryzowany wagon, wagon sterujący lub drezyna, które rejestrujesz w BigFredzie. Każdy pojazd należy do Twojego konta i posiada **adres DCC** — numer, którego centrala używa do wysyłania poleceń prędkości i funkcji do dekodera.
+
+  - **Adresy krótkie** to zakres 1–127.
+  - **Adresy długie** to zakres 128–9999.
+
+  Użyj zakresu odpowiadającego programowaniu dekodera.
+
+  Pojazdy bez adresu DCC nazywane są **dummy** — można je dodawać do składów i do listy makiety w celach wizualnych, ale sterownik nigdy nie wysyła do nich pakietów DCC. Dummy jest przydatny dla wagonów bez napędu wchodzących w skład razem z lokomotywą.
+
+  Twoje pojazdy są w **Moje pojazdy**. Aby prowadzić pojazd na makiecie, najpierw dodajesz go do listy makiety ze strony **Flota → Pojazdy**.
+</Accordion>
+
+<Accordion title="Pociągi (składy)">
+  **Pociąg** to uporządkowana grupa dwóch lub więcej pojazdów prowadzonych jako jedna jednostka — to, co DCC nazywa składem. Gdy przesuwasz suwak prędkości w pociągu, BigFred rozprowadza polecenie prędkości do każdego pojazdu członkowskiego.
+
+  Każdy członek składu można skonfigurować indywidualnie:
+
+  | Ustawienie | Efekt |
+  | --- | --- |
+  | **Mnożnik prędkości** | Skaluje docelową prędkość tego członka, kompensując różnice między dekoderami. |
+  | **Odwrócony** | Prowadzi tego członka w przeciwnym kierunku DCC, dla połączenia tył-do-tyłu. |
+  | **Opóźnienie startu** | Rozłoży polecenie prędkości w czasie, dzięki czemu długie składy ruszą płynnie. |
+
+  Twórz i zarządzaj pociągami w **Moje pociągi**. Podobnie jak pojedyncze pojazdy, pociągi muszą być dodane do listy makiety, zanim będziesz mógł je prowadzić.
+</Accordion>
+
+<Accordion title="Centrale sterujące">
+  **Centrala sterująca** to fizyczny sprzęt DCC, który umieszcza pakiety na torze. BigFred obsługuje trzy rodziny:
+
+  | Typ | Jak się łączy |
+  | --- | --- |
+  | **Roco / Fleischmann Z21** | UDP przez Wi-Fi lub przewodowo LAN |
+  | **LocoNet (szeregowo)** | Konwerter USB-serial (np. Digitrax PR3, MS100) |
+  | **LocoNet (TCP)** | Brama sieciowa, np. JMRI lub most lbserver |
+
+  Jedna makieta może mieć podłączonych kilka central — na przykład Z21 dla jednej grupy modułów i most LocoNet dla innej. Otwierając sterownik, wybierasz, przez którą centralę sterować.
+
+  Każdą centralę można też skonfigurować do przyjmowania **przychodzących połączeń zdalnych sterowników**: fizyczne pulpity Z21 mogą łączyć się przez UDP, a aplikacje zgodne z WiThrottle mogą łączyć się przez TCP. Administrator włącza i konfiguruje te serwery przychodzące dla każdej centrali.
+
+  Centrale konfigurują administratorzy w **Admin → Centrale sterujące**.
+</Accordion>
+
+<Accordion title="Nastawnie">
+  **Nastawnia** reprezentuje logiczną nastawnię — głowicę stacji, węzeł lub dowolne miejsce wjazdu, gdzie ruch pociągów musi być koordynowany. W danym momencie nastawnię obsługuje najwyżej jeden operator.
+
+  Gdy **dołączasz** do nastawni, stajesz się jej nastawniczym na czas tej sesji. Prowadzący, którzy chcą wjechać na Twój odcinek, zgłaszają się przez kanał czatu nastawni, a Ty nadzorujesz ich ruchy. Opuszczenie nastawni zwalnia zajęcie, aby inny operator mógł przejąć stanowisko.
+
+  Wszystkie nastawnie i ich obecnych obsługujących zobaczysz na **stronie głównej kokpitu**. Kliknij dowolny wiersz nastawni, aby wejść.
+</Accordion>
+
+<Accordion title="Wypożyczenia">
+  **Wypożyczenie** pozwala tymczasowo przekazać prawa jazdy do jednego z Twoich pojazdów lub pociągów innemu operatorowi — pożyczającemu. Pojazd nadal pozostaje Twoją własnością, ale sterownik drugiego operatora może go kontrolować przez czas trwania wypożyczenia.
+
+  Tworząc wypożyczenie możesz opcjonalnie ustawić **limit prędkości** (jako procent maksymalnej prędkości), aby pożyczający nie rozpędził Twojego modelu.
+
+  Wypożyczenia pojawiają się w **Wypożyczenia** w menu. Możesz je odwołać w dowolnym momencie.
+</Accordion>
+
+<Accordion title="Role">
+  BigFred ma dwie stałe role kont:
+
+  | Rola | Co może robić |
+  | --- | --- |
+  | **Prowadzący** | Rejestrować pojazdy, prowadzić na makietach, dołączać do nastawni, tworzyć wypożyczenia. |
+  | **Administrator** | Wszystko, co może prowadzący, plus zarządzanie makietami, użytkownikami, centralami i nastawniami. |
+
+  Istnieje też ograniczona do makiety rola **nastawniczego**. Administratorzy mogą trwale nadać rolę nastawniczego wybranym użytkownikom na makiecie. Użytkownicy mogą także sami awansować się na nastawniczego w danej makiecie, wprowadzając PIN administratora makiety — to jest trwałe nadanie na tej makiecie, a nie okno czasowe.
+
+  **Tymczasowe podniesienie uprawnień administratora (sudo)** pozwala prowadzącemu wykonać jednorazową akcję administratora bez trwałej zmiany roli. Wprowadzasz PIN administratora makiety, a BigFred podnosi Cię do administratora na **2 minuty**. Po upływie okna rola wraca automatycznie do prowadzącego. Użyj tego np. do dodania centrali w środku sesji bez potrzeby oddzielnego logowania administratora.
+</Accordion>
+
+<Accordion title="Pula adresów DCC">
+  Każde konto użytkownika ma **pulę adresów DCC** — jeden lub więcej zakresów adresów przydzielonych przez administratora. Rejestrując pojazd, BigFred sprawdza, czy podany adres DCC mieści się w Twojej puli. Jeśli nie, rejestracja jest odrzucana.
+
+  Zapobiega to konfliktom adresów między operatorami na wspólnych makietach. Administratorzy ustawiają i modyfikują pule na ekranie zarządzania użytkownikami (**Admin → Użytkownicy**). Swój przydział zobaczysz w **Konto → Profil**.
+
+  Pojazdy dummy (bez adresu DCC) omijają kontrolę puli.
+</Accordion>

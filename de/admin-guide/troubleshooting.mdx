@@ -1,0 +1,172 @@
+---
+title: "Fehlerbehebung BigFred: Beheben häufiger Serverprobleme"
+sidebarTitle: "Fehlerbehebung"
+description: "Diagnostizieren und beheben Sie die häufigsten BigFred-Probleme: Verbindungsausfälle, nicht reagierende Lokomotiven, Slot-Erschöpfung, Sitzungsabbrüche und Anmeldeprobleme."
+---
+
+Die meisten BigFred-Probleme fallen in eine kleine Anzahl von Kategorien: der Server ist nicht erreichbar, eine Zentrale kommuniziert nicht, Sitzungen bleiben über Neustarts nicht bestehen, oder die feste LocoNet-Slot-Tabelle ist voll. Arbeiten Sie sich durch die Akkordeon-Elemente unten für schrittweise Anleitung. Für mehr Details zu Logs und Diagnosewerkzeugen siehe [Diagnose](/de/admin-guide/diagnostics).
+
+<AccordionGroup>
+  <Accordion title="Kann nicht mit BigFred im Browser verbinden">
+    **Ziel:** Erreichen Sie die BigFred-Web-UI von Ihrem Gerät.
+
+    1. **Bestätigen Sie, dass loco-server läuft.** Auf dem Host-Rechner führen Sie aus:
+       ```bash
+       supervisorctl status loco-server
+       ```
+       Der Status sollte `RUNNING` zeigen. Wenn er `FATAL` oder `STOPPED` zeigt, prüfen Sie das Start-Log:
+       ```bash
+       supervisorctl tail loco-server stderr
+       ```
+    2. **Verifizieren Sie Serveradresse und Port.** Standardmäßig hört BigFred auf Port **8080**. Öffnen Sie:
+       ```text
+       http://<server-ip>:8080
+       ```
+    3. **Prüfen Sie Firewall- und Router-Regeln.** Port 8080 muss von Ihrem Gerät erreichbar sein.
+    4. **Testen Sie den Health-Endpunkt** von einem anderen Gerät:
+       ```bash
+       curl http://<server-ip>:8080/healthz
+       # Erwartet: ok
+       ```
+  </Accordion>
+
+  <Accordion title="Lokomotive reagiert nicht / Geschwindigkeitsbefehle ignoriert">
+    **Ziel:** Senden Sie Geschwindigkeits- und Richtungsbefehle, die die Lokomotive tatsächlich bewegen.
+
+    1. **Prüfen Sie den Zentralen-Status.** Öffnen Sie **Admin → Zentralen** und bestätigen Sie, dass die Station als online angezeigt wird.
+    2. **Prüfen Sie die dcc-bus-Logs.** Öffnen Sie **Admin → Logs**, wählen Sie den dcc-bus-Daemon und suchen Sie nach Verbindungsfehlern.
+    3. **Für Z21-Zentralen:** verifizieren Sie, dass die Z21-IP-Adresse korrekt ist und UDP-Port **21105** erreichbar ist:
+       ```bash
+       nc -zu <z21-ip> 21105 && echo "erreichbar"
+       ```
+    4. **Für LocoNet-Serielle Verbindungen:** verifizieren Sie den Gerätepfad und die Baudrate:
+       ```text
+       serial://autodetect:57600
+       ```
+    5. **Verifizieren Sie die DCC-Adresse.** Die in der BigFred-Fahrzeugliste konfigurierte Adresse muss mit der in den Dekoder programmierten Adresse übereinstimmen.
+    6. **Bestätigen Sie, dass das Fahrzeug in der Anlagenliste ist.**
+  </Accordion>
+
+  <Accordion title="Sitzungen laufen sofort bei Server-Neustart ab">
+    **Ziel:** Nach BigFred-Neustart angemeldet bleiben.
+
+    Dies wird fast immer durch ein fehlendes `JWT_SECRET` verursacht. Ohne konfiguriertes Secret generiert BigFred bei jedem Start ein zufälliges.
+
+    **Lösung:** Setzen Sie einen stabilen Wert in `loco-server.conf`:
+
+    ```ini
+    JWT_SECRET=<ihr-langes-zufaelliges-secret>
+    ```
+
+    Generieren Sie ein starkes Secret mit:
+
+    ```bash
+    openssl rand -base64 32
+    ```
+
+    Starten Sie loco-server nach dem Speichern neu:
+
+    ```bash
+    supervisorctl restart loco-server
+    ```
+
+    <Warning>
+      Teilen oder committen Sie Ihr `JWT_SECRET` nicht in die Versionskontrolle.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="LocoNet-Slot-Erschöpfung — kann keine weiteren Lokomotiven aktivieren">
+    **Ziel:** LocoNet-Slots freigeben, damit neue Lokomotiven aktiviert werden können.
+
+    LocoNet-Zentralen haben eine feste Slot-Tabelle. BigFred reserviert standardmäßig bis zu **80 Slots**.
+
+    1. Öffnen Sie **Admin → DCC-Bus-Slots** und wählen Sie Ihre LocoNet-Zentrale.
+    2. Prüfen Sie den **Slot-Budget-Balken** oben. Wenn er `80 / 80` liest, ist die Tabelle voll.
+    3. Scannen Sie die Ausleihtabelle nach **veralteten Slots**.
+    4. Klicken Sie neben jedem veralteten Eintrag auf **Freigeben** und bestätigen Sie den Dialog.
+
+    <Tip>
+      Wenn Sie regelmäßig auf Slot-Erschöpfung stoßen, halten Sie die Slot-Diagnoseseite während Betriebssitzungen offen.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Physischer Handregler (Z21-App / WiThrottle) kann nicht verbinden">
+    **Ziel:** Ein Hardware- oder App-basiertes Fahrpult mit BigFred koppeln.
+
+    1. **Bestätigen Sie, dass der Protokoll-Server aktiviert ist.** Öffnen Sie **Admin → Zentralen** und verifizieren Sie, dass der Z21- oder WiThrottle-Server eingeschaltet ist.
+    2. **Prüfen Sie die erwarteten Ports:**
+       | Protokoll | Transport | Standardport |
+       | --- | --- | --- |
+       | Z21 | UDP | 21105 |
+       | WiThrottle | TCP | 12090 |
+    3. **Für WiThrottle-Apps:** bestätigen Sie, dass die Kopplungs-Wachposten-Adresse mit dem übereinstimmt, was die App sieht. Die Standard-Wachposten-Adresse ist **3**.
+    4. **Prüfen Sie dcc-bus-Logs auf Kopplungsfehler.**
+    5. **Verifizieren Sie, dass der Handregler im gleichen Netzwerksegment ist** wie der BigFred-Server.
+  </Accordion>
+
+  <Accordion title="Audit-Log ist leer">
+    **Ziel:** Aktuelle Aktivität im Audit-Log sehen.
+
+    Das Audit-Log wird durch einen Redis-Stream im Valkey-Sidecar unterstützt. Wenn Valkey beim Start von BigFred nicht läuft, ist der Audit-Dienst deaktiviert.
+
+    1. **Prüfen Sie Valkey-Logs.**
+    2. **Prüfen Sie den supervisord-Status** für den Valkey-Prozess:
+       ```bash
+       supervisorctl status valkey
+       ```
+       Falls gestoppt, starten Sie ihn:
+       ```bash
+       supervisorctl start valkey
+       supervisorctl restart loco-server
+       ```
+    3. **Stellen Sie sicher, dass Sie unter supervisord laufen.** Wenn Sie loco-server mit `--no-supervisor` gestartet haben, wird der Valkey-Sidecar nicht automatisch verwaltet.
+  </Accordion>
+
+  <Accordion title="Admin-PIN vergessen">
+    **Ziel:** Admin-Zugriff wiedererlangen, wenn Sie sich nicht anmelden können.
+
+    BigFred bietet keine PIN-Zurücksetzungsfunktion in der UI. Der Wiederherstellungspfad besteht darin, die Datenbankdatei (`bigfred.db`) zu löschen. **Dies löscht alle Daten**.
+
+    1. Stoppen Sie loco-server:
+       ```bash
+       supervisorctl stop loco-server
+       ```
+    2. Löschen Sie die Datenbankdatei:
+       ```bash
+       rm /pfad/zu/bigfred.db
+       ```
+    3. Starten Sie loco-server erneut:
+       ```bash
+       supervisorctl start loco-server
+       ```
+    4. Melden Sie sich mit den Standardanmeldedaten an: **admin / 123456**.
+    5. Ändern Sie die PIN sofort.
+
+    <Warning>
+      Das Löschen von `bigfred.db` entfernt dauerhaft alle Benutzer, Fahrzeuge, Anlagen und Zentralen-Konfigurationen.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Totmann-Bremse wird unerwartet aktiviert">
+    **Ziel:** Unbeabsichtigte Nothalts während einer Betriebssitzung verhindern.
+
+    Die dcc-bus-Totmann-Sicherheitsfunktion wendet einen Nothalt auf alle aktiven Lokomotiven an, wenn der Server keine WebSocket-Puls-Nachrichten mehr vom Fahrpult-Client erhält. Der Schwellenwert beträgt etwa **6 Sekunden** ohne Puls.
+
+    **Häufige Ursachen:**
+
+    - **WLAN-Abbruch**
+    - **Browser-Tab im Hintergrund** — auf mobilen Geräten
+    - **Netzwerküberlastung**
+
+    **Wie zu verhindern:**
+
+    1. **Halten Sie den BigFred-Fahrpult-Tab aktiv und sichtbar.**
+    2. **Verhindern Sie Bildschirmsperre auf Ihrem Fahrpult-Gerät.**
+    3. **Sorgen Sie für ein starkes WLAN-Signal nahe der Anlage.**
+    4. **Verwenden Sie eine kabelgebundene Verbindung für den BigFred-Server.**
+
+    <Tip>
+      Die Totmann-Bremse ist eine Sicherheitsfunktion, kein Bug.
+    </Tip>
+  </Accordion>
+</AccordionGroup>

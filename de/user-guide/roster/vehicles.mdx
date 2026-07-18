@@ -1,0 +1,114 @@
+---
+title: "Einrichten und Verwalten Ihrer DCC-Fahrzeugliste in BigFred"
+sidebarTitle: "Fahrzeuge"
+description: "Fügen Sie DCC-Lokomotiven in BigFred hinzu, bearbeiten und organisieren Sie sie. Setzen Sie kurze oder lange Adressen, konfigurieren Sie Dekoderfunktionen und platzieren Sie Fahrzeuge auf der aktiven Anlage."
+---
+
+Ihre Fahrzeugliste ist der persönliche Katalog aller Schienenfahrzeuge, die Sie in BigFred besitzen. Von hier aus registrieren Sie DCC-Adressen, beschriften Dekoderfunktionen und steuern, welche Fahrzeuge auf der aktiven Anlage erscheinen, damit Sie — und Ihre Mitbediener — sie sehen und fahren können.
+
+## Meine Fahrzeuge
+
+Navigieren Sie zu **Meine Fahrzeuge** aus dem Hauptmenü, um jedes von Ihnen registrierte Fahrzeug zu sehen. Jede Karte zeigt Name, Betriebsnummer, Art und DCC-Adresse des Fahrzeugs. Fahrzeuge ohne DCC-Adresse werden als _Dummy_-Einträge aufgelistet — sie erscheinen im Katalog und können einem Zugverband beitreten, aber das Fahrpult sendet ihnen niemals DCC-Befehle.
+
+<Note>
+  Fahrzeuge, die Sie **als Ausleihe** von einem anderen Bediener erhalten haben, erscheinen ebenfalls in Ihrer fahrbaren Liste auf der Fahrpultseite, obwohl sie nicht unter Meine Fahrzeuge gelistet sind. Siehe [Ausleihen](/de/user-guide/roster/leases) für Details.
+</Note>
+
+## Fahrzeugarten
+
+BigFred erkennt fünf Fahrzeugarten. Die Art bestimmt das Symbol, das in der Liste und auf dem Fahrpult angezeigt wird, hat aber keinen Einfluss auf die DCC-Adressierung — jede Art kann eine optionale DCC-Adresse tragen.
+
+| Art | Beschreibung |
+| --- | --- |
+| `loco` | Konventionelle Lokomotive |
+| `emu` | Elektro- oder Diesel-Triebwagen |
+| `driving_wagon` | Steuerwagen |
+| `trolley` | Wartungs- oder Inspektionsdraisine |
+| `wagon` | Antriebsloser Wagen (häufig als Dummy registriert) |
+
+## Fahrzeug hinzufügen
+
+<Steps>
+  <Step title="Öffnen Sie den Dialog Neues Fahrzeug">
+    Klicken Sie auf der Seite **Meine Fahrzeuge** oben rechts auf die Schaltfläche **Fahrzeug hinzufügen**. Der Dialog öffnet sich im Erstellungsmodus.
+  </Step>
+  <Step title="Geben Sie einen Namen ein">
+    Geben Sie einen lesbaren Namen für das Fahrzeug ein, zum Beispiel `Baureihe 66 – 66001`. Der Name ist erforderlich und ist die Art, wie das Fahrzeug im gesamten Fahrpult erscheint.
+  </Step>
+  <Step title="Wählen Sie eine Art">
+    Wählen Sie die Fahrzeugart aus dem Dropdown. Wenn Ihr Fahrzeug ein antriebsloser Wagen ist, den Sie visuell verfolgen möchten, wählen Sie **Wagen** und deaktivieren Sie den DCC-Adressen-Umschalter im nächsten Schritt.
+  </Step>
+  <Step title="Fügen Sie eine Betriebsnummer hinzu (optional)">
+    Das Feld **Nummer** ist für die aufgemalte Betriebsnummer oder Inventarkennzeichnung — zum Beispiel `ET22-1175` oder `92510`. Sie wird als kleine Beschriftung neben dem Namen angezeigt und ist völlig optional.
+  </Step>
+  <Step title="Setzen Sie die DCC-Adresse">
+    Schalten Sie **DCC-Adresse** ein (Standard) und geben Sie die Adresse ein, die Sie zuweisen möchten:
+
+    - **Kurze Adresse:** 1–127
+    - **Lange Adresse:** 128–9999
+
+    Ein Hinweis unter dem Feld zeigt Ihren zugewiesenen DCC-Adresspool, zum Beispiel _Ihr Pool: 100..199, 3001..3010_. Wenn Sie eine Adresse eingeben, die außerhalb jedes Bereichs in Ihrem Pool liegt, lehnt der Server die Registrierung mit einem Validierungsfehler ab. Kontaktieren Sie Ihren Anlagenadministrator, wenn Sie einen anderen Adressbereich benötigen.
+
+    Wenn das Fahrzeug keinen Dekoder hat — zum Beispiel ein reines Geräuschauto oder ein visueller Füller — schalten Sie den Umschalter aus. Das Fahrzeug wird als Dummy registriert.
+  </Step>
+  <Step title="Konfigurieren Sie Dekoderfunktionen">
+    Legen Sie die beiden speziellen Funktionsnummern fest, die BigFred für Sicherheitsfunktionen verwendet:
+
+    - **RP1-Funktion** — die Funktion, die BigFred zur Einhaltung des RP-1-Totmann-Protokolls aktiviert (Standard F2).
+    - **Notlichter-Funktion** — die Funktion, die aktiviert wird, wenn der Totmann auslöst und die Option _Stopp \+ Horn \+ Notlichter_ ausgewählt ist (Standard F0).
+
+    Beide Dropdowns listen F0 bis F31. Lassen Sie sie auf ihren Standardwerten, wenn Sie unsicher sind.
+  </Step>
+  <Step title="Wählen Sie ein Totmann-Verhalten">
+    Wählen Sie, was BigFred tun soll, wenn der Totmann auslöst, während Sie dieses Fahrzeug fahren:
+
+    | Option | Effekt |
+    | --- | --- |
+    | Stopp | Sofort Geschwindigkeit auf 0 setzen |
+    | Stopp \+ Horn | Geschwindigkeit auf 0 setzen und RP1-Funktion auslösen |
+    | Stopp \+ Horn \+ Notlichter | Geschwindigkeit auf 0 setzen, RP1-Funktion auslösen und Notlichter-Funktion aktivieren |
+  </Step>
+  <Step title="Speichern">
+    Klicken Sie auf **Erstellen**. Das Fahrzeug erscheint sofort in Ihrer Liste Meine Fahrzeuge. Es ist noch nicht auf der Anlagenliste — siehe [Zur Anlage hinzufügen](#zur-anlage-hinzufugen) unten.
+  </Step>
+</Steps>
+
+## Fahrzeug bearbeiten
+
+Klicken Sie auf das **Bearbeiten**-Symbol (Bleistift) auf einer beliebigen Fahrzeugkarte, um den Dialog im Bearbeitungsmodus wieder zu öffnen. Sie können Name, Betriebsnummer, Art, DCC-Adresse, Funktionszuweisungen und Totmann-Option ändern. Alle Änderungen werden sofort angewendet.
+
+<Warning>
+  Das Ändern der DCC-Adresse eines Fahrzeugs, während es auf der Anlage ist, aktualisiert die Adresse, die das Fahrpult von da an verwendet. Wenn ein anderer Bediener das Fahrzeug gerade fährt, übernimmt seine Sitzung die neue Adresse automatisch beim nächsten Geschwindigkeits- oder Funktionsbefehl.
+</Warning>
+
+## Fahrzeug löschen
+
+Klicken Sie auf das **Löschen**-Symbol (Papierkorb) auf einer Fahrzeugkarte und bestätigen Sie die Abfrage. Das Löschen eines Fahrzeugs:
+
+- Entfernt es dauerhaft aus Ihrer persönlichen Liste.
+- Entfernt es automatisch aus der aktiven Anlagenliste — andere Bediener werden es nicht mehr auf dem Dashboard sehen.
+- Storniert jede aktive Ausleihe, die einem anderen Benutzer das Recht gab, es zu fahren.
+
+Sie können eine Löschung nicht rückgängig machen. Wenn Sie das Fahrzeug nur von der aktuellen Anlagensitzung nehmen wollen, ohne die Registrierung zu verlieren, verwenden Sie stattdessen die Aktion **Von Anlage entfernen**.
+
+## Die Anlagenliste (Verfügbare Fahrzeuge)
+
+Die Seite **Verfügbare Fahrzeuge** zeigt jedes Fahrzeug, das von irgendeinem Bediener auf der aktiven Anlage platziert wurde — sehen Sie es als das gemeinsame rollende Material, das gerade auf dem Gleis sichtbar ist. Das Hinzufügen Ihres Fahrzeugs zu dieser Liste macht es vom Fahrpult aus fahrbar.
+
+### Zur Anlage hinzufügen
+
+1. Gehen Sie zu **Meine Fahrzeuge**.
+2. Suchen Sie das Fahrzeug, das Sie platzieren möchten, und klicken Sie auf **Zur Anlage hinzufügen** (das Gleis/Pfeil-Symbol).
+3. Das Fahrzeug erscheint nun auf **Verfügbare Fahrzeuge** für alle Bediener und ist im Fahrpult-Setup-Dialog auswählbar.
+
+### Von der Anlage entfernen
+
+Um ein Fahrzeug von der aktiven Anlage zu entfernen, ohne es aus Ihrer Liste zu löschen:
+
+1. Gehen Sie zu **Verfügbare Fahrzeuge** (oder **Meine Fahrzeuge** — die Entfernen-Taste ist an beiden Orten verfügbar, sobald das Fahrzeug auf der Anlage ist).
+2. Klicken Sie auf **Von Anlage entfernen** auf dem Fahrzeug.
+3. Das Fahrzeug verschwindet vom geteilten Dashboard, bleibt aber unter Meine Fahrzeuge für zukünftige Sitzungen registriert.
+
+<Note>
+  Nur der Eigentümer des Fahrzeugs kann es von der Anlage entfernen. Wenn Sie ein ausgeliehenes Fahrzeug fahren, bitten Sie den Eigentümer, es zu entfernen, oder warten Sie, bis die Ausleihe abläuft.
+</Note>

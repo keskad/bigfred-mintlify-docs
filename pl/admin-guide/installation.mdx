@@ -1,0 +1,36 @@
+---
+title: "Instalacja i uruchamianie BigFred loco-server na Twojej makiecie"
+sidebarTitle: "Instalacja"
+description: "Pobierz i uruchom plik binarny loco-server, aby zainstalować BigFreda na Raspberry Pi, NAS-ie lub dowolnej maszynie Linux/macOS w sieci makiety."
+---
+
+BigFred działa jako pojedynczy samowystarczalny plik binarny o nazwie `loco-server`. Pakuje wszystko, czego potrzebuje Twoja makieta, w jeden proces: API HTTP, wbudowany frontend webowy, zarządzanie demonami magistrali DCC oraz sidecar Valkey (zgodny z Redisem) do stanu w czasie rzeczywistym. Nie ma nic dodatkowego do instalowania obok niego — upuść plik binarny na dowolnej maszynie Linux lub macOS, uruchom go i otwórz przeglądarkę.
+
+## Wymagania systemowe
+
+<CardGroup cols={3}>
+  <Card title="System operacyjny" icon="linux">
+    Linux (x86-64 lub ARM) lub macOS. Raspberry Pi 4 lub nowszy dobrze się sprawdza jako dedykowany serwer makiety.
+  </Card>
+
+  <Card title="Sieć" icon="network-wired">
+    Serwer musi być osiągalny przez urządzenia używane przez Twoich operatorów oraz mieć dostęp sieciowy do Twojej centrali DCC.
+  </Card>
+
+  <Card title="Klient" icon="browser">
+    Dowolna nowoczesna przeglądarka w tej samej sieci — komputer, tablet lub telefon.
+  </Card>
+</CardGroup>
+
+## Kroki instalacji
+
+<Steps>
+</Steps>
+
+## Wskazówki dla Raspberry Pi
+
+<Tip>
+  Przypisz Raspberry Pi **statyczny adres IP** w sieci makiety i zanotuj go w dokumentacji makiety. Twoi operatorzy muszą wiedzieć, gdzie kierować swoje przeglądarki, a adres nie powinien się zmieniać między sesjami. Większość domowych routerów pozwala przypisać statyczny lease DHCP po adresie MAC — nie są potrzebne żadne zmiany na samym Pi.
+</Tip>
+
+Po zainstalowaniu kontynuuj [Konfigurację BigFreda](/pl/admin-guide/configuration), aby ustawić trwały sekret JWT i dostroić inne opcje, a następnie ukończ kroki [Pierwsze logowanie](/pl/admin-guide/first-login).

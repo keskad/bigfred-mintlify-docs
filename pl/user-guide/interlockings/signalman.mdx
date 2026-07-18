@@ -1,0 +1,103 @@
+---
+title: "Rola nastawniczego: zarządzanie sesjami nastawni w BigFred"
+sidebarTitle: "Nastawniczy"
+description: "Nastawniczy kontroluje ruch pociągów przez nastawnię BigFred. Dowiedz się, jak przejąć rolę, nadzorować prowadzących i wykonywać przejęcia sterownika."
+---
+
+Nastawniczy to operator odpowiedzialny za sterowanie ruchem pociągów przez konkretną nastawnię — węzeł, głowicę stacji lub inny kontrolowany obszar makiety. W przeciwieństwie do prowadzących, którzy pracują niezależnie z własną lokomotywą, nastawniczy koncentruje się na całości: kto się zbliża, kto ma zezwolenie na ruch i czy coś wymaga natychmiastowego zatrzymania. Rola jest opcjonalna; makiety bez nastawniczego po prostu używają stron nastawni jako pomocy koordynacyjnej bez bramkowanego wjazdu.
+
+## Rola nastawniczego w BigFred
+
+Każda nastawnia może mieć najwyżej jednego obsługującego jednocześnie, a zająć ją może tylko operator posiadający rolę **nastawniczego**. Rola jest właściwością Twojego konta na danej makiecie — nie jest per nastawnia. Oznacza to, że gdy otrzymasz rolę nastawniczego, możesz zająć dowolną nastawnię na tej makiecie, ale możesz obsadzać tylko jedną na raz.
+
+Prowadzący bez roli nastawniczego nadal mogą przeglądać dowolną stronę nastawni, aby zobaczyć, kto ją obsadza, i obserwować status zajęcia, ale przycisk **Zajmij** się dla nich nie pojawi.
+
+## Zostawanie nastawniczym
+
+Są dwa sposoby przypisania Ci roli nastawniczego:
+
+- **Administrator promuje Cię z kokpitu** — operator z uprawnieniami administratora może kliknąć ikonę promocji na nastawniczego obok Twojego imienia w tabeli Użytkownicy online na kokpicie strony głównej. Nadaje to rolę nastawniczego trwale dla tej makiety (do jawnego cofnięcia).
+- **Żądasz roli sam z kokpitu** — jeśli jeszcze nie jesteś administratorem, możesz kliknąć tę samą ikonę promocji obok imienia innego prowadzącego, ale zostaniesz poproszony o PIN administratora makiety, aby autoryzować zmianę.
+
+<Steps>
+  <Step title="Otwórz kokpit">
+    Przejdź do strony **Kokpit**. Tabela Użytkownicy online na górze pokazuje wszystkich obecnie połączonych z makietą.
+  </Step>
+  <Step title="Zlokalizuj docelowego operatora">
+    Znajdź wiersz prowadzącego, którego chcesz promować (lub swojego konta, jeśli robi to administrator). Tylko użytkownicy aktualnie posiadający rolę **prowadzącego** pokażą przycisk promocji na nastawniczego.
+  </Step>
+  <Step title="Kliknij ikonę promocji">
+    Kliknij ikonę inżyniera / kasku w kolumnie Akcje dla tego użytkownika. Jeśli jesteś administratorem, zmiana roli następuje natychmiast. Jeśli nie jesteś, otwiera się okno PIN.
+  </Step>
+  <Step title="Wprowadź PIN administratora (jeśli wymagany)">
+    Wpisz PIN administratora makiety i potwierdź. BigFred żąda tymczasowego dwuminutowego podniesienia uprawnień (sudo) w Twoim imieniu, a następnie stosuje nadanie roli. Podniesienie uprawnień wygasa automatycznie — nie zostajesz administratorem po tej akcji.
+  </Step>
+  <Step title="Zajmij nastawnię">
+    Z aktywną rolą nastawniczego otwórz dowolną nastawnię z kokpitu i kliknij **Zajmij**, aby zacząć ją obsadzać.
+  </Step>
+</Steps>
+
+## Zrzeczenie się roli
+
+Aby zrezygnować z roli nastawniczego, administrator (lub inny operator używając podniesienia uprawnień PIN) klika ikonę degradacji — ikonę pociągu — obok Twojego imienia w tabeli Użytkownicy online. To zwraca Twoje konto do roli prowadzącego. Jeżeli obecnie zajmujesz nastawnię, najpierw ją opuść — usunięcie roli nie kończy automatycznie aktywnej sesji.
+
+## Co może nastawniczy
+
+Gdy zajmujesz nastawnię, masz pełny dostęp do wszystkich trzech paneli roboczych. Twoje kluczowe możliwości to:
+
+<Accordion title="Wysyłanie fraz radiowych do prowadzących">
+  Z panelu **Czat** kliknij przycisk odpowiedzi na dowolnej przychodzącej wiadomości, aby otworzyć wybór frazy. Wybierz odpowiednią frazę radiową — taką jak **Wjazd dozwolony**, **Wyjazd zezwolony**, **Droga przebiegu przygotowana** lub **Zatrzymać natychmiast** — i opcjonalnie dodaj krótką notatkę. Wiadomość jest wysyłana bezpośrednio do tego prowadzącego, a także zapisywana w czacie nastawni dla wszystkich obsługujących.
+
+  Możesz również zainicjować wiadomość do dowolnego operatora bezpośrednio z panelu **Lista pojazdów**: kliknij ikonę anteny radiowej w wierszu pojazdu lub pociągu, do którego chcesz zaadresować wiadomość. Otwiera to ten sam wybór frazy zaadresowany wstępnie do właściciela tego pojazdu.
+</Accordion>
+
+<Accordion title="Monitorowanie listy pojazdów">
+  Panel **Lista pojazdów** wyświetla każdy pojazd i pociąg zarejestrowany na makiecie. Znaczek **W ruchu** pojawia się obok każdego składu aktualnie się poruszającego (niezerowa prędkość na magistrali DCC). Użyj pola wyszukiwania, aby filtrować po nazwie operatora lub nazwie pojazdu. Daje to widok w czasie rzeczywistym tego, co dzieje się na makiecie, nawet gdy operatorzy się nie zgłaszają.
+</Accordion>
+
+<Accordion title="Wykonywanie hamowania awaryjnego dla konkretnego pojazdu">
+  W panelu **Lista pojazdów** kliknij ikonę stop (🛑) w wierszu dowolnego pojazdu lub pociągu, aby wykonać hamowanie awaryjne skierowane do tego składu. BigFred prosi o potwierdzenie przed wysłaniem polecenia. Użyj tego tylko, gdy pojazd musi natychmiast się zatrzymać, a prowadzący nie odpowiada na wywołania radiowe.
+</Accordion>
+
+<Accordion title="Odtwarzanie komunikatów stacyjnych">
+  Otwórz panel **Komunikaty** i kliknij dowolny wpis, aby odtworzyć nagrany klip PA na swoim urządzeniu. Zobacz [przegląd nastawni](/pl/user-guide/interlockings/overview#odtwarzanie-komunikatu-pociagowego), aby uzyskać pełne szczegóły.
+</Accordion>
+
+## Przejęcie sterownika
+
+W wyjątkowych sytuacjach — na przykład, gdy prowadzący nie odpowiada, a jego lokomotywa jedzie w stronę kolizji — możesz zażądać krótkiego przejęcia jego sterownika, aby bezpiecznie zatrzymać pociąg.
+
+<Warning>
+  Przejęcie sterownika to narzędzie awaryjne. Przerywa sesję prowadzącego i przejmuje kontrolę nad jego lokomotywą bez jego wcześniejszej zgody. Użyj tego tylko, gdy wywołania radiowe pozostały bez odpowiedzi, a bezpieczeństwo tego wymaga. Nastawniczy musi doprowadzić lokomotywę do pełnego zatrzymania (prędkość 0) zanim przejęcie może zostać zwolnione; okno przejęcia jest ograniczone czasowo i kontrola wraca do prowadzącego automatycznie, gdy wypożyczenie wygasa.
+</Warning>
+
+<Steps>
+  <Step title="Zlokalizuj pojazd w panelu Lista pojazdów">
+    Znajdź pojazd lub pociąg operatora w panelu **Lista pojazdów**. Pojazdy aktualnie w ruchu pokazują znaczek **W ruchu**.
+  </Step>
+  <Step title="Kliknij ikonę przejęcia">
+    Kliknij ikonę wymiany/strzałek (⇄) w tym wierszu. BigFred natychmiast wysyła żądanie przejęcia do sesji prowadzącego i otwiera na Twoim ekranie okno **Oczekiwanie na przejęcie** pokazujące odliczanie.
+  </Step>
+  <Step title="Prowadzący widzi nakładkę żądania">
+    Na ekranie prowadzącego pojawia się okno żądania przejęcia pokazujące 15-sekundowe odliczanie. Prowadzący może kliknąć **Odrzuć**, aby natychmiast odmówić żądaniu. Jeśli nie odrzuci przed osiągnięciem zera przez zegar, przejęcie jest udzielane automatycznie.
+  </Step>
+  <Step title="Przejęcie zostało udzielone">
+    Gdy jest udzielone (przez wygaśnięcie zegara lub gdy prowadzący nie odrzuca), Twoje okno oczekiwania się zamyka i na Twoim ekranie otwiera się pełna nakładka **Kokpit sterownika**. Znacznik odliczania w nagłówku nakładki pokazuje pozostały czas wypożyczenia.
+  </Step>
+  <Step title="Doprowadź pociąg do zatrzymania i zwolnij">
+    Użyj kokpitu, aby zmniejszyć prędkość do zera. Przycisk **Zwolnij** w nagłówku nakładki staje się aktywny dopiero, gdy prędkość osiągnie 0. Kliknij go, aby zakończyć przejęcie i zwrócić kontrolę prowadzącemu.
+  </Step>
+</Steps>
+
+Jeżeli prowadzący aktywnie odrzuca żądanie przejęcia, Twoje okno oczekiwania się zamyka i pojawia się krótkie ostrzeżenie. W takim przypadku użyj czatu radiowego, aby porozumieć się z prowadzącym przed kolejną próbą.
+
+Możesz również anulować oczekujące żądanie przejęcia sam (przed udzieleniem), klikając **Anuluj** w swoim oknie oczekiwania.
+
+## Podniesienie uprawnień (sudo) i prośby o PIN
+
+Niektóre akcje w BigFredzie wpływające na role innych użytkowników wymagają tymczasowych uprawnień administratora. Gdy nie jesteś jeszcze administratorem i spróbujesz promować lub degradować innego operatora, BigFred wyświetla okno PIN i żąda **dwuminutowego podniesienia uprawnień sudo** z użyciem PIN-u administratora makiety.
+
+- Podniesienie uprawnień trwa dokładnie dwie minuty od chwili udzielenia.
+- Jest ograniczone do konkretnej akcji — nadania lub cofnięcia roli nastawniczego — i wygasa automatycznie.
+- Nie zachowujesz dostępu administratora po zamknięciu okna podniesienia uprawnień.
+- Administrator makiety ustawia PIN administratora w ustawieniach makiety. Zapytaj administratora, jeśli nie znasz PIN-u dla swojej makiety.

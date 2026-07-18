@@ -1,0 +1,71 @@
+---
+title: "Verwendung von Z21-Handreglern und WiThrottle-Apps mit BigFred"
+sidebarTitle: "Übersicht"
+description: "BigFred unterstützt physische Z21-Handregler und WiThrottle-Apps und koppelt sie mit Fahrzeugen in der Liste, damit Sie mit vertrauter Hardware auf Ihrer Anlage fahren können."
+---
+
+Manche Bediener bevorzugen einen physischen Regler und Tasten in der Hand gegenüber einem Touchscreen — und BigFred kommt dem gerne entgegen. Sie können eine Roco Z21 Multi-Maus, eine WLANmaus oder jede WiThrottle-kompatible Smartphone-App mit BigFred verbinden und sie mit einer Lokomotive in Ihrer Liste koppeln. Nach der Kopplung steuert der Handregler diese Lokomotive über den DCC-Bus genauso wie das eingebaute Web-Fahrpult.
+
+## Die Seite Externe Handregler
+
+Navigieren Sie zu **Externe Handregler** im oberen Menü, um Handregler-Verbindungen zu verwalten. Die Seite ist um Ihre Zentralen organisiert: Wählen Sie die gewünschte Zentrale aus dem Dropdown und BigFred zeigt die Kopplungssteuerung und die Liste der derzeit verbundenen Clients für diese Zentrale an.
+
+<Note>
+  Nur Zentralen, die den Z21- oder WiThrottle-Server aktiviert haben, erscheinen im Dropdown. Wenn keine Zentrale erscheint, bitten Sie Ihren Administrator, den Fernzugriff auf der relevanten Zentrale unter **Admin → Zentralen** zu aktivieren.
+</Note>
+
+## Unterstützte Protokolle
+
+BigFred unterstützt zwei eingehende Handregler-Protokolle. Beide laufen über Ihr lokales WLAN-Netzwerk und erfordern keine zusätzliche Software auf Ihrer Seite der Verbindung.
+
+| Protokoll | Transport | Standardport | Typische Clients |
+| --- | --- | --- | --- |
+| **Z21** | UDP | 21105 | Roco Z21 Multi-Maus, WLANmaus, Z21 Start-Handregler |
+| **WiThrottle** | TCP | 12090 | WiThrottle (iOS), Engine Driver (Android) und kompatible Apps |
+
+Wenn Ihre Zentrale beide Protokolle aktiviert hat, zeigt BigFred einen Protokoll-Tab-Wechsler an, damit Sie unabhängig auf einem koppeln können.
+
+## Kopplungsübersicht
+
+Das Verbinden eines Handreglers mit BigFred ist ein zweistufiger Prozess:
+
+1. **Kopplung starten** — In BigFred klicken Sie auf **Kopplung generieren** (für das relevante Protokoll). BigFred tritt in ein kurzes Kopplungsfenster ein und zeigt Ihnen die Informationen, die Sie auf dem Handregler eingeben müssen (ein CV-Code für Z21 oder eine Wachposten-Lokomotivadresse für WiThrottle).
+2. **Auf dem Handregler verbinden** — Sie geben die IP-Adresse des BigFred-Servers auf dem Handregler ein und folgen den protokollspezifischen Schritten, um die Kopplung abzuschließen.
+
+Siehe die einzelnen Protokollseiten für schrittweise Anweisungen.
+
+## Liste verbundener Clients
+
+Unter dem Kopplungspanel finden Sie die Tabelle **Verbundene Clients**. Sie zeigt jeden Handregler, der derzeit in Echtzeit mit der ausgewählten Zentrale verbunden ist, einschließlich:
+
+- **Protokoll** — Z21 oder WiThrottle
+- **Endpunkt** — die IP-Adresse und der Port des Handreglers
+- **Gekoppelt** — ob die Sitzung mit einem BigFred-Konto verknüpft ist
+- **Benutzer** — das Konto, mit dem die Sitzung gekoppelt ist
+- **Zuletzt gesehen** — das letzte Mal, dass BigFred ein Paket von diesem Handregler erhalten hat
+- **Verbunden seit** — wie lange der Handregler verbunden war
+- **Status** — ob die Sitzung Leerlauf-gebremst ist (siehe unten)
+
+Sie können Ihre eigene gekoppelte Sitzung aus dieser Tabelle entfernen, indem Sie auf die Taste **Entkoppeln** neben Ihrem Eintrag klicken.
+
+## Leerlaufbremse
+
+Wenn ein Handregler aufhört, seinen Puls zu senden — zum Beispiel weil er außer Reichweite gerät, WLAN verliert oder die App im Hintergrund ist — kann BigFred nicht wissen, ob der Bediener noch die Kontrolle hat. Nach dem konfigurierten Leerlauf-Timeout (zwischen 6 und 60 Sekunden, Standard 6) bremst BigFred die Lokomotive und gibt den Fahrpult-Slot frei. Der Eintrag in der Client-Tabelle zeigt das Abzeichen **Leerlauf-gebremst**.
+
+<Warning>
+  Eine Leerlauf-gebremste Lokomotive wird zu einem kontrollierten Halt gebracht. Um das Fahren fortzusetzen, verbinden Sie den Handregler erneut und koppeln Sie ihn neu.
+</Warning>
+
+Sie können den Leerlauf-Timeout beim Starten einer neuen Kopplungssitzung mit dem Feld **Handregler-Bremssekunden** auf der Seite Externe Handregler anpassen.
+
+## Protokoll-Anleitungen
+
+<CardGroup cols={2}>
+  <Card title="Z21-Handregler" icon="radio" href="/de/user-guide/remotes/z21">
+    Verbinden Sie eine Roco Z21 Multi-Maus, WLANmaus oder kompatiblen Z21-UDP-Client mit BigFred
+  </Card>
+
+  <Card title="WiThrottle-Apps" icon="mobile-screen" href="/de/user-guide/remotes/withrottle">
+    Verbinden Sie WiThrottle, Engine Driver oder jede WiThrottle-kompatible App über TCP
+  </Card>
+</CardGroup>

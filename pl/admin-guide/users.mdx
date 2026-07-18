@@ -1,0 +1,96 @@
+---
+title: "Zarządzanie kontami użytkowników w konsoli administratora BigFred"
+sidebarTitle: "Użytkownicy"
+description: "Twórz, edytuj i dezaktywuj konta użytkowników BigFred. Przydzielaj role, ustawiaj numeryczne PIN-y i konfiguruj pule adresów DCC dla każdego operatora."
+---
+
+Strona **Admin → Użytkownicy** to centralny hub do kontrolowania, kto może zalogować się do BigFreda i pod jakimi adresami DCC może rejestrować pojazdy. Każde konto, które tu widzisz, odpowiada jednemu operatorowi — możesz tworzyć, edytować, dezaktywować i usuwać konta z jednej tabeli, nie opuszczając strony.
+
+## Tabela użytkowników
+
+Otwórz **Admin → Użytkownicy**, aby zobaczyć wszystkie konta. Każdy wiersz pokazuje:
+
+| Kolumna | Znaczenie |
+| --- | --- |
+| **Login / Organizacja** | Nazwa loginu (używana do logowania) plus opcjonalna nazwa organizacji. Twój wiersz jest oznaczony **Ty**. |
+| **Rola** | `Prowadzący` dla zwykłych operatorów, `Administrator` dla administratorów. |
+| **Pula DCC** | Podsumowanie zakresów adresów przypisanych temu użytkownikowi (np. `50–99, 3001–3010`). Myślnik (`—`) oznacza brak puli — użytkownik nie może rejestrować pojazdów DCC. |
+| **Status** | `Aktywny` (zielony) lub `Nieaktywny` (bursztynowy). |
+
+## Tworzenie użytkownika
+
+<Steps>
+  <Step title="Otwórz okno tworzenia">
+    Kliknij **Nowy użytkownik** (niebieski przycisk w prawym górnym rogu strony Użytkownicy).
+  </Step>
+  <Step title="Ustaw nazwę loginu">
+    Wprowadź **Login** — to identyfikator, który operator wpisuje przy logowaniu. Musi mieć 1–32 znaki i może zawierać tylko litery, cyfry, kropki, podkreślenia i myślniki (`A–Z a–z 0–9 . _ -`).
+  </Step>
+  <Step title="Opcjonalnie ustaw nazwę organizacji">
+    Pole **Organizacja** to opcjonalna nazwa klubu lub organizacji (maksymalnie 128 znaków). Gdy ustawiona, BigFred wyświetla ją obok nazwy loginu w całym interfejsie. Pozostaw puste, jeśli sama nazwa loginu wystarcza.
+  </Step>
+  <Step title="Wybierz rolę">
+    Wybierz **Prowadzący** dla zwykłego operatora lub **Administrator**, aby przyznać pełny dostęp do paneli administratora. Zobacz [Role](#role) poniżej po szczegóły.
+  </Step>
+  <Step title="Ustaw początkowy PIN">
+    Wprowadź numeryczny PIN (4–12 cyfr). To hasło operatora do logowania. Możesz przekazać ten PIN operatorowi — może go później zmienić w **Konto → Zmień hasło**.
+  </Step>
+  <Step title="Skonfiguruj pulę adresów DCC">
+    Dodaj co najmniej jeden zakres adresów pod **Pula adresów DCC**. Wprowadź adres **Od** i **Do** (oba włącznie, prawidłowy zakres 1–9999). Na przykład `50` do `99` przyznaje operatorowi adresy 50–99. Możesz dodać wiele zakresów za pomocą **\+ Dodaj zakres**.
+
+    Użytkownik bez skonfigurowanej puli może się zalogować, ale nie może rejestrować żadnych pojazdów z adresem DCC.
+  </Step>
+  <Step title="Zapisz">
+    Kliknij **Utwórz**. Nowe konto pojawi się natychmiast w tabeli.
+  </Step>
+</Steps>
+
+## Edytowanie użytkownika
+
+Kliknij **ikonę ołówka** w dowolnym wierszu, aby otworzyć okno edycji. W każdej chwili możesz zmienić nazwę loginu, nazwę organizacji, rolę i pulę DCC.
+
+**Rotacja PIN-u:** Pole PIN w oknie edycji jest domyślnie puste. Pozostaw je puste, aby zachować obecny PIN użytkownika bez zmian. Wpisz nowy PIN tylko, jeśli musisz zresetować jego dane — na przykład, gdy jest zablokowany. Przypomnij operatorowi, że tylko on może zmienić swój PIN przez **Konto → Zmień hasło**; Ty jako administrator nie widzisz jego bieżącego PIN-u.
+
+## Pule adresów DCC
+
+Każdy użytkownik potrzebuje jednego lub więcej zakresów adresów, które określają, pod jakimi adresami DCC może rejestrować pojazdy. Zakresy ustawia się w oknie tworzenia lub edycji pod **Pula adresów DCC**.
+
+- Zakresy są włączne: `Od 100, Do 199` pokrywa adresy 100, 101, …, 199.
+- Możesz przyznać jednemu użytkownikowi wiele nieciągłych zakresów (np. `50–99` i `3001–3010`).
+- Prawidłowa przestrzeń adresów to 1–9999.
+- Pojazdy bez adresu DCC (dummy) są zwolnione z kontroli puli.
+
+Jeśli pula użytkownika nie pokrywa adresu, który próbuje zarejestrować, BigFred odrzuci rejestrację.
+
+## Dezaktywacja i reaktywacja użytkownika
+
+Dezaktywacja to zalecany sposób tymczasowego zawieszenia dostępu bez utraty pojazdów i pociągów użytkownika.
+
+- Kliknij **ikonę kłódki** w wierszu aktywnego użytkownika i potwierdź. Status zmienia się na **Nieaktywny** (bursztynowy).
+- Dezaktywowane konto nie może się zalogować. Istniejące sesje, które były już w toku, będą kontynuować aż wygasną naturalnie.
+- Aby przywrócić dostęp, kliknij **ikonę odblokowanej kłódki** w wierszu nieaktywnego użytkownika i potwierdź. Konto wraca do **Aktywne** natychmiast.
+
+<Note>
+  Nie możesz dezaktywować ani usunąć własnego konta, gdy jesteś zalogowany. BigFred zapobiega samo-zablokowaniu — odpowiednie przyciski są wyłączone w Twoim własnym wierszu.
+</Note>
+
+## Usuwanie użytkownika
+
+<Warning>
+  **Usunięcie jest trwałe.** Usunięcie użytkownika usuwa jego konto i wszystkie zarejestrowane pojazdy i pociągi. Nie można tego cofnąć. Jeśli nie masz pewności, że operator i jego dane nie są już potrzebne, **dezaktywuj konto zamiast tego**.
+
+  BigFred odmówi usunięcia, jeśli użytkownik nadal posiada pojazdy lub pociągi w aktywnym użyciu — błąd pojawi się w oknie potwierdzenia.
+</Warning>
+
+Aby usunąć użytkownika, kliknij **czerwoną ikonę kosza** w jego wierszu i potwierdź. Przycisk usuń w Twoim własnym wierszu jest wyłączony, aby zapobiec przypadkowemu samousunięciu.
+
+## Role
+
+BigFred ma dwie przypisywalne role:
+
+| Rola | Dostęp |
+| --- | --- |
+| **Prowadzący** | Zwykły operator. Może się logować, wybrać makietę i prowadzić lokomotywy z puli DCC. Brak dostępu do stron Admin. |
+| **Administrator** | Pełny dostęp do wszystkich stron Admin — użytkownicy, makiety, centrale, nastawnie. Może tworzyć i zarządzać wszystkimi kontami. |
+
+Rolę Administratora przydzielaj tylko osobom, które powinny zarządzać instalacją. Możesz zdegradować administratora do Prowadzącego, edytując jego konto i wybierając rolę Prowadzący, o ile nie edytujesz swojego własnego konta.

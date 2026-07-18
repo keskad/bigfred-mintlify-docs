@@ -1,0 +1,36 @@
+---
+title: "Installieren und Ausführen von BigFred loco-server auf Ihrer Anlage"
+sidebarTitle: "Installation"
+description: "Laden Sie die loco-server-Binärdatei herunter und führen Sie sie aus, um BigFred auf einem Raspberry Pi, NAS oder einer beliebigen Linux/macOS-Maschine in Ihrem Anlagennetzwerk zu installieren."
+---
+
+BigFred läuft als eine einzige eigenständige Binärdatei namens `loco-server`. Sie bündelt alles, was Ihre Anlage benötigt, in einem Prozess: die HTTP-API, das eingebettete Web-Frontend, die DCC-Bus-Daemon-Verwaltung und einen Valkey-Sidecar (Redis-kompatibel) für den Echtzeitstand. Es gibt nichts Zusätzliches zu installieren — legen Sie die Binärdatei auf eine beliebige Linux- oder macOS-Maschine, führen Sie sie aus und öffnen Sie einen Browser.
+
+## Systemanforderungen
+
+<CardGroup cols={3}>
+  <Card title="Betriebssystem" icon="linux">
+    Linux (x86-64 oder ARM) oder macOS. Ein Raspberry Pi 4 oder neuer funktioniert gut für einen dedizierten Anlagenserver.
+  </Card>
+
+  <Card title="Netzwerk" icon="network-wired">
+    Der Server muss von den Geräten Ihrer Bediener erreichbar sein und Netzwerkzugriff auf Ihre DCC-Zentrale haben.
+  </Card>
+
+  <Card title="Client" icon="browser">
+    Jeder moderne Browser im gleichen Netzwerk — Desktop, Tablet oder Telefon.
+  </Card>
+</CardGroup>
+
+## Installationsschritte
+
+<Steps>
+</Steps>
+
+## Raspberry Pi Tipps
+
+<Tip>
+  Weisen Sie Ihrem Raspberry Pi eine **statische IP-Adresse** in Ihrem Anlagennetzwerk zu und notieren Sie sie in Ihrer Anlagendokumentation. Ihre Bediener müssen wissen, wohin sie ihre Browser richten sollen, und die Adresse sollte sich zwischen Betriebssitzungen nicht ändern. Die meisten Heimrouter erlauben Ihnen, eine statische DHCP-Lease per MAC-Adresse zuzuweisen — keine Änderungen am Pi selbst erforderlich.
+</Tip>
+
+Nach der Installation fahren Sie mit [BigFred konfigurieren](/de/admin-guide/configuration) fort, um ein persistentes JWT-Secret zu setzen und andere Optionen anzupassen, und schließen dann die Einrichtungsschritte [Erste Anmeldung](/de/admin-guide/first-login) ab.

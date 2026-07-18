@@ -1,0 +1,136 @@
+---
+title: "BigFred-Diagnose: Logs, Slots und das Audit-Log"
+sidebarTitle: "Diagnose"
+description: "Zugriff auf Server-Logs, DCC-Slot-Belegung und das Audit-Log über die BigFred-Admin-Oberfläche zur Überwachung des Systemzustands und Verfolgung der Bediener-Aktivität."
+---
+
+BigFred bietet Ihnen mehrere eingebaute Werkzeuge zur Überwachung des Systemzustands, Inspektion des Zustands der DCC-Zentrale und Überprüfung der Bediener-Aktivität — alles ohne den Browser zu verlassen. Diese Seite behandelt die Seite **Logs** (nur Admin), die Seite **DCC-Bus-Slots** (nur Admin), die Seite **Audit-Log** (verfügbar für alle authentifizierten Benutzer) und den leichten `/healthz`-Gesundheitsprüfungs-Endpunkt.
+
+---
+
+## Server-Logs
+
+**Admin → Logs**
+
+Die Logs-Seite streamt die Enden jedes von supervisord verwalteten Prozess-Logs direkt in Ihren Browser — kein SSH-Zugriff erforderlich. Log-Quellen umfassen:
+
+- **loco-server** — der Hauptanwendungsserver
+- **dcc-bus-Daemons** — einer pro konfigurierte Zentrale
+- **Valkey (Redis)** — der Sidecar, der für Audit-Log und Sitzungsspeicherung verwendet wird
+
+### Verwendung
+
+1. Öffnen Sie **Admin → Logs** in der linken Seitenleiste.
+2. Wählen Sie eine **Quellgruppe** (Prozessname) aus dem ersten Dropdown.
+3. Wählen Sie eine **Log-Datei** aus dem zweiten Dropdown (jeder Prozess kann ein aktuelles Log und rotierte Archive haben).
+4. Setzen Sie das Feld **Tail-Zeilen**, um zu kontrollieren, wie viele der jüngsten Zeilen geladen werden (Standard: 500; Maximum: 10.000).
+5. Klicken Sie jederzeit auf **Aktualisieren**, um den neuesten Inhalt neu zu laden.
+
+Der Log-Viewer zeigt den Dateinamen, die Größe und einen Kürzungshinweis, wenn die Datei zu groß zur vollständigen Anzeige ist.
+
+<Tip>
+  Erhöhen Sie die Log-Ausführlichkeit auf `debug`, indem Sie `LOG_LEVEL=debug` in Ihrer `loco-server.conf` setzen (oder `--log-level=debug` in der Kommandozeile übergeben) und neu starten. Denken Sie daran, sie nach dem Fertig-Sein wieder auf `info` zu setzen — Debug-Logging ist ausführlich.
+</Tip>
+
+<Note>
+  Logs können in der UI gelesen, aber nicht direkt heruntergeladen werden. Für Offline-Analyse oder Log-Versand greifen Sie direkt auf die Log-Dateien auf dem Server zu.
+</Note>
+
+---
+
+## DCC-Bus-Slots
+
+**Admin → DCC-Bus-Slots**
+
+### Was Slots sind
+
+Eine DCC-Zentrale unterhält eine interne Tabelle aktiver Lokomotiven namens **Slot-Tabelle**. Jeder Slot enthält eine DCC-Adresse und verfolgt ihre Geschwindigkeit, Richtung und welcher Benutzer sie fährt. Die Anzahl verfügbarer Slots hängt vom Zentralentyp ab:
+
+| Zentrale | Slot-Limit |
+| --- | --- |
+| LocoNet (z.B. DCS52, DCS240) | Fest — standardmäßig 80 Slots in BigFred |
+| Z21 | Kein festes Slot-Limit |
+
+Die feste Größe der LocoNet-Slot-Tabelle ist eine erhebliche betriebliche Einschränkung. Wenn alle 80 Slots besetzt sind, können keine neuen Lokomotiven aktiviert werden, bis ein bestehender Slot freigegeben wird.
+
+### Was diese Seite zeigt
+
+Die Seite DCC-Bus-Slots verbindet sich mit der ausgewählten Zentrale über ein Live-WebSocket und zeigt einen Echtzeit-Snapshot der Slot-Tabelle an. Für jede aktive Ausleihe können Sie sehen:
+
+| Spalte | Bedeutung |
+| --- | --- |
+| **Adresse** | DCC-Adresse der Lokomotive |
+| **Art** | Ob dies eine Einzeladress-Ausleihe oder ein Zugverband ist |
+| **Halter** | Benutzer-ID, Sitzungskennung, Verbindungsquelle (`ws`, `z21`, `WiFred`) und Zeit seit dem letzten Fahrbefehl |
+| **Erworben** | Wie lange ist es her, dass dieser Slot zuerst genommen wurde |
+| **Flags** | Ausstehende Zustände, wie eine bereits laufende Freigabe |
+
+Ein **Slot-Budget-Balken** oben auf der Seite zeigt insgesamt genutzt vs. maximale Slots und verbleibenden Puffer. Eine separate Pro-Benutzer-Tabelle zeigt, wie viele Slots jeder Benutzer relativ zu seiner Pro-Benutzer-Obergrenze (`maxPerUser`) derzeit hält.
+
+Eine bernsteinfarben hervorgehobene Slot-Zeile bedeutet, dass der Halter ein Remote-Client ist (Z21- oder WiThrottle-Handregler), der kürzlich keinen Fahrbefehl gesendet hat und sich dem Leerlauf-Timeout nähert.
+
+<Warning>
+  Das Freigeben eines Slots sendet einen sofortigen Freigabebefehl an die Zentrale. Wenn die Lokomotive aktiv fährt, wird sie stoppen und der Fahrpult-Fahrer verliert die Kontrolle. Geben Sie nur Slots frei, die wirklich veraltet sind.
+</Warning>
+
+### Freigabe eines veralteten Slots
+
+1. Öffnen Sie **Admin → DCC-Bus-Slots**.
+2. Wählen Sie die Zentrale aus dem Dropdown.
+3. Finden Sie den Slot, den Sie freigeben möchten.
+4. Klicken Sie in der Aktionen-Spalte auf **Freigeben**.
+5. Bestätigen Sie die Freigabe im angezeigten Dialog.
+
+Die Slot-Tabelle aktualisiert sich in Echtzeit.
+
+---
+
+## Audit-Log
+
+Das Audit-Log ist von der Hauptnavigation aus für **alle authentifizierten Benutzer** verfügbar — es ist nicht auf Admins beschränkt.
+
+Das Log zeigt eine chronologische Tabelle bedeutender Aktionen, die in BigFred vorgenommen wurden, mit einem Zeitstempel und einer einfachen Beschreibung jedes Ereignisses. Aufgezeichnete Ereignisse umfassen:
+
+- Benutzeranmeldungen und -abmeldungen
+- Fahrzeugregistrierungen und -änderungen
+- Ausleihgewährungen und -widerrufe
+- Zentralen-Konfigurationsänderungen
+- Admin-Aktionen
+
+### Verwendung
+
+Navigieren Sie in der Hauptseitenleiste zu **Audit-Log**. Die Seite lädt standardmäßig die **letzten 200 Einträge**. Sie können bis zu 500 Einträge direkt über die API anfordern (`/api/v1/audit-log?limit=500`).
+
+Klicken Sie jederzeit auf **Aktualisieren**, um die neuesten Einträge abzurufen.
+
+Jede Zeile zeigt:
+
+- **Zeit** — das lokale Datum und die Uhrzeit, zu der das Ereignis auftrat
+- **Ereignis** — eine menschenlesbare Beschreibung
+
+<Note>
+  Audit-Einträge werden in einem internen Nachrichtenstream gespeichert und automatisch auf die jüngsten 5.000 Einträge zugeschnitten. Wenn Valkey (Redis) nicht verfügbar ist, wenn BigFred startet, wird der Audit-Dienst deaktiviert. Siehe [Fehlerbehebung](/de/admin-guide/troubleshooting) zur Behebung.
+</Note>
+
+---
+
+## Gesundheitsprüfung
+
+BigFred stellt einen leichten Lebendigkeits-Endpunkt bereit, den Sie von einem Router, Uptime-Monitor oder Shell-Skript abfragen können:
+
+```text
+GET /healthz
+```
+
+Ein gesunder Server antwortet mit HTTP `200 OK` und dem Klartext-Body `ok`.
+
+**Beispiel:**
+
+```bash
+curl http://192.168.0.10:8080/healthz
+# → ok
+```
+
+<Tip>
+  Wenn `/healthz` etwas anderes als `ok` zurückgibt oder eine Zeitüberschreitung hat, prüfen Sie den loco-server-Prozess mit `supervisorctl status` auf dem Host und überprüfen Sie Admin → Logs auf Startfehler.
+</Tip>

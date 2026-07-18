@@ -1,0 +1,44 @@
+---
+title: "BigFred: browserbasiertes DCC-Fahrpult für Modelleisenbahnen"
+sidebarTitle: "Einführung"
+description: "BigFred ist ein browserbasiertes DCC-Fahrpultsystem für Modelleisenbahnen. Öffnen Sie es auf jedem Smartphone, Tablet oder Desktop — keine App-Installation erforderlich."
+---
+
+BigFred ist ein webbasiertes DCC-Fahrpultsystem für Modelleisenbahnen. Sie öffnen es in einem beliebigen Browser — auf Ihrem Smartphone, Tablet oder Desktop — und steuern Lokomotiven direkt über das lokale Netzwerk, ohne etwas installieren zu müssen. Ob Sie Züge an einem Clubabend, einer Heimanlage oder einer FREMO/FREDI-Veranstaltung fahren, BigFred gibt jedem Bediener ein vollwertiges Fahrpult in die Hand.
+
+## Für wen ist BigFred?
+
+BigFred eignet sich gleichermaßen für Solo-Heimmodellbauer und große Mehr-Bediener-Clubanlagen. Bei einer Clubsitzung meldet sich jeder Fahrer mit seinem eigenen Konto an, wählt die aktive Anlage und erhält seine eigene Fahrzeugliste zum Fahren. Bei FREMO- oder FREDI-Modul-Veranstaltungen übernimmt BigFred die Koordinationsschicht — Stellwerke, Ausleihen, Funkchat — sodass über eine lange Anlage verteilte Bediener zusammenarbeiten können, ohne durch den Raum zu rufen.
+
+## Unterstützte Zentralen
+
+BigFred kommuniziert mit der Hardware, die Sie bereits besitzen:
+
+| Zentrale | Verbindung |
+| --- | --- |
+| Roco / Fleischmann Z21 | UDP (WLAN oder kabelgebunden) |
+| LocoNet (Digitrax, JMRI usw.) | Seriell / USB-Anschluss |
+| LocoNet über TCP (lbserver / JMRI) | TCP-Netzwerk |
+
+Eine Anlage kann mehrere Zentralen gleichzeitig angeschlossen haben. Z21- und WiThrottle-kompatible Handregler-Apps können sich auch _eingehend_ mit BigFred als externe Fahrpulte verbinden — dies wird pro Zentrale von Ihrem Administrator konfiguriert.
+
+## Wichtige Fähigkeiten
+
+- **Mehrbenutzer-Anlagensitzungen** — jeder Bediener meldet sich unabhängig an; das Dashboard zeigt, wer online ist und was gerade gefahren wird.
+- **Fahrzeugliste** — registrieren Sie Ihre Lokomotiven und motorisierten Wagen über die DCC-Adresse; Ihre Liste begleitet Ihr Konto über Sitzungen hinweg.
+- **Zugverbände** — gruppieren Sie mehrere Fahrzeuge zu einem Verband und fahren Sie sie als eine Einheit, mit Geschwindigkeits-Multiplikatoren pro Mitglied, um Dekoderunterschiede auszugleichen.
+- **Stellwerke** — virtuelle Stellwerke, in denen Bediener sich einreihen, Bewegungen koordinieren und mit dem Stellwerker chatten.
+- **Leihsystem** — leihen Sie einem anderen Bediener vorübergehend Fahrrechte für ein Fahrzeug oder einen Zug, mit optionaler Geschwindigkeitsbegrenzung.
+- **Handregler-Kopplung** — koppeln Sie einen physischen Z21-Handregler oder eine WiThrottle-App direkt über BigFred mit einer Zentrale.
+
+## Bereit anzufangen?
+
+<CardGroup cols={2}>
+  <Card title="Schnellstart" icon="play" href="/de/user-guide/quickstart">
+    Melden Sie sich an, fügen Sie Ihre erste Lokomotive hinzu und fahren Sie sie in fünf Minuten.
+  </Card>
+
+  <Card title="Kernkonzepte" icon="book-open" href="/de/user-guide/concepts">
+    Verstehen Sie Anlagen, Fahrzeuge, Züge, Stellwerke und mehr, bevor Sie beginnen.
+  </Card>
+</CardGroup>

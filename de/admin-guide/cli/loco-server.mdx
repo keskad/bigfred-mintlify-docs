@@ -1,0 +1,99 @@
+---
+title: "loco-server CLI: BigFred-Backend-Befehlsreferenz"
+sidebarTitle: "loco-server"
+description: "Referenz für den loco-server-Befehl, der das BigFred-Backend startet. Wichtige Flags für HTTP-Adresse, Datenbankpfad, JWT-Secret, Redis und Logging."
+---
+
+`loco-server` ist die Binärdatei, die das BigFred-Backend ausführt. Wenn Sie es starten, bringt es den HTTP- und WebSocket-Server hoch, mit dem sich die Web-UI verbindet, verwaltet einen Redis/Valkey-Sidecar über supervisord für Echtzeit-Zustand und startet einen `dcc-bus`-Daemon für jede konfigurierte Zentrale. Für die meisten Bereitstellungen führen Sie es einmal auf Ihrem Hub aus und lassen es laufen.
+
+## Grundlegende Verwendung
+
+```bash
+# Mit allen Standards starten (hört auf 0.0.0.0:8080)
+./loco-server
+
+# Auf einer anderen Adresse oder Port hören
+./loco-server --http 0.0.0.0:9090
+
+# Ein persistentes JWT-Secret setzen, damit Sitzungen Neustarts überdauern
+./loco-server --jwt-secret "$(openssl rand -hex 32)"
+```
+
+<Note>
+  Wenn Sie kein JWT-Secret setzen, generiert `loco-server` beim Start ein zufälliges und protokolliert eine Warnung. Alle angemeldeten Sitzungen werden ungültig, wann immer der Server neu startet. Setzen Sie `--jwt-secret` (oder die Umgebungsvariable `BIGFRED_JWT_SECRET`) in jeder Umgebung, in der Sitzungspersistenz wichtig ist.
+</Note>
+
+---
+
+## Flag-Referenz
+
+| Flag | Standard | Beschreibung |
+| --- | --- | --- |
+| `--http` | `0.0.0.0:8080` | HTTP-Listen-Adresse und -Port |
+| `--db` | `bigfred.db` | Pfad zur SQLite-Datenbankdatei |
+| `--jwt-secret` | _(zufällig)_ | Hex- oder Base64-Secret zum Signieren von Sitzungs-JWTs. Fällt auf `BIGFRED_JWT_SECRET` zurück, dann generiert einen zufälligen Pro-Run-Wert |
+| `--secure-cookie` | `false` | Setzt das `Secure`-Flag auf Sitzungs-Cookies. Aktivieren Sie dies, wann immer der Server über HTTPS zugegriffen wird |
+| `--log-level` | `info` | Log-Ausführlichkeit: `debug`, `info`, `warn` oder `error` |
+| `--redis-external` | `false` | Verbindet sich mit einer bestehenden Redis/Valkey-Instanz statt mit dem verwalteten Sidecar |
+| `--redis-addr` | _(redis-bind:redis-port)_ | Redis-Verbindungsadresse (`host:port`) |
+| `--redis-no-persist` | `false` | Deaktiviert RDB-Snapshots für den verwalteten Redis-Daemon |
+| `--enable-telemetry` | `false` | Startet Grafana Alloy über supervisord und exportiert OTLP-Metriken für `loco-server` und `dcc-bus` |
+| `--no-supervisor` | `false` | Umgeht supervisord vollständig. Deaktiviert den Redis-Sidecar und die `dcc-bus`-Prozessverwaltung. Nur für lokale Entwicklung gedacht |
+
+<Warning>
+  Verwenden Sie `--no-supervisor` nicht in der Produktion. Ohne supervisord werden der Redis-Sidecar und die `dcc-bus`-Daemons nicht gestartet, was Echtzeit-Fahrpultbefehle, Fahrausleihen und Übernahmeanfragen deaktiviert.
+</Warning>
+
+---
+
+## Umgebungsvariablen
+
+| Variable | Beschreibung |
+| --- | --- |
+| `BIGFRED_JWT_SECRET` | Setzt das JWT-Signierungs-Secret, ohne es auf die Kommandozeile zu setzen. Hat Vorrang vor `--jwt-secret` |
+| `BIGFRED_LOG_LEVEL` | Überschreibt das `--log-level`-Flag. Akzeptiert die gleichen Werte |
+
+Das Setzen des JWT-Secrets über die Umgebung ist der empfohlene Ansatz für Produktionsbereitstellungen:
+
+```bash
+export BIGFRED_JWT_SECRET="$(openssl rand -hex 32)"
+./loco-server
+```
+
+---
+
+## Konfigurationsdatei
+
+Auf Hub-Images liest `loco-server` beim Start Einstellungen aus `/data/etc/loco-server.conf`. Die Datei verwendet ein einfaches `KEY=VALUE`-Format (dotenv-Stil); Kommentare beginnen mit `#` und Leerzeilen werden ignoriert. CLI-Flags überschreiben immer Werte in der Datei.
+
+```text /data/etc/loco-server.conf
+HTTP=0.0.0.0:8080
+DB=/data/bigfred.db
+# JWT_SECRET=          # leer = BIGFRED_JWT_SECRET env oder zufälliges Pro-Run-Secret
+SECURE_COOKIE=true
+LOG_LEVEL=info
+
+REDIS_EXTERNAL=false
+REDIS_NO_PERSIST=false
+
+ENABLE_TELEMETRY=false
+```
+
+Bei jedem Start schreibt `loco-server` auch eine vollständig kommentierte Referenzvorlage nach `/data/etc/loco-server.conf.defaults`. Diese Datei dokumentiert jeden unterstützten Schlüssel mit seinem eingebauten Standard.
+
+Für die vollständige Konfigurationsschlüssel-Referenz siehe die Seite [Konfiguration](/de/admin-guide/configuration).
+
+---
+
+## Der `dcc-bus`-Unterbefehl
+
+`loco-server` enthält einen `dcc-bus`-Unterbefehl, der automatisch von supervisord gestartet wird — eine Instanz pro in der Datenbank konfigurierter Zentrale. Jeder `dcc-bus`-Prozess besitzt die Low-Level-DCC-Kommunikation für eine Station und tauscht Fahr-, Funktions- und CV-Nachrichten mit `loco-server` über Redis aus.
+
+```bash
+# Dies wird automatisch ausgeführt — Sie müssen es nicht manuell aufrufen
+loco-server dcc-bus ...
+```
+
+<Note>
+  Sie sollten `loco-server dcc-bus` nicht direkt ausführen müssen. Wenn ein `dcc-bus`-Daemon nicht startet oder unerwartet neu startet, prüfen Sie die supervisord-Log-Dateien und erhöhen Sie `--log-level` auf `debug` für mehr Details.
+</Note>

@@ -1,0 +1,148 @@
+---
+title: "Diagnostyka BigFred: logi, sloty i dziennik audytu"
+sidebarTitle: "Diagnostyka"
+description: "Dostęp do logów serwera, zajętości slotów DCC i dziennika audytu z panelu administratora BigFred, aby monitorować stan systemu i śledzić aktywność operatorów."
+---
+
+BigFred daje kilka wbudowanych narzędzi do monitorowania stanu systemu, inspekcji stanu centrali DCC i przeglądu aktywności operatorów — wszystko bez opuszczania przeglądarki. Ta strona omawia stronę **Logi** (tylko administrator), stronę **Sloty magistrali DCC** (tylko administrator), stronę **Dziennik audytu** (dostępną dla wszystkich uwierzytelnionych użytkowników) i lekki endpoint sprawdzania stanu `/healthz`.
+
+---
+
+## Logi serwera
+
+**Admin → Logi**
+
+Strona Logi strumieniuje ogon każdego logu procesu zarządzanego przez supervisord bezpośrednio do Twojej przeglądarki — nie potrzeba dostępu SSH. Źródła logów obejmują:
+
+- **loco-server** — główny serwer aplikacji
+- **demony dcc-bus** — po jednym na skonfigurowaną centralę
+- **Valkey (Redis)** — sidecar używany do przechowywania dziennika audytu i sesji
+
+### Jak używać
+
+1. Otwórz **Admin → Logi** w lewym pasku bocznym.
+2. Wybierz **grupę źródeł** (nazwę procesu) z pierwszej listy rozwijanej.
+3. Wybierz **plik logu** z drugiej listy rozwijanej (każdy proces może mieć bieżący log i rotowane archiwa).
+4. Ustaw pole **linie ogona**, aby kontrolować, ile ostatnich linii jest ładowanych (domyślnie: 500; maksymalnie: 10 000).
+5. Kliknij **Odśwież**, aby przeładować najnowszą treść w dowolnej chwili.
+
+Przeglądarka logów pokazuje nazwę pliku, rozmiar i powiadomienie o obcięciu, gdy plik jest za duży, aby go w całości wyświetlić.
+
+<Tip>
+  Zwiększ szczegółowość logu do `debug`, ustawiając `LOG_LEVEL=debug` w `loco-server.conf` (lub przekazując `--log-level=debug` w wierszu poleceń) i restartując. Jest to szczególnie pomocne przy diagnozowaniu problemów z połączeniem centrali. Pamiętaj, aby wrócić do `info`, gdy skończysz — logowanie debug jest szczegółowe.
+</Tip>
+
+<Note>
+  Logi można czytać w UI, ale nie można ich bezpośrednio pobrać. Do analizy offline lub przesyłania logów otwórz pliki logów na serwerze bezpośrednio — to standardowe pliki tekstowe zarządzane przez supervisord i zapisywane w skonfigurowanym katalogu logów.
+</Note>
+
+---
+
+## Sloty magistrali DCC
+
+**Admin → Sloty magistrali DCC**
+
+### Czym są sloty
+
+Centrala DCC utrzymuje wewnętrzną tabelę aktywnych lokomotyw zwaną **tabelą slotów**. Każdy slot przechowuje jeden adres DCC i śledzi jego prędkość, kierunek i to, który użytkownik go prowadzi. Liczba dostępnych slotów zależy od typu centrali:
+
+| Centrala | Limit slotów |
+| --- | --- |
+| LocoNet (np. DCS52, DCS240) | Stały — domyślnie 80 slotów w BigFred |
+| Z21 | Brak stałego limitu slotów |
+
+Stały rozmiar tabeli slotów LocoNet to znaczące ograniczenie operacyjne. Jeżeli wszystkie 80 slotów jest zajętych, nowe lokomotywy nie mogą zostać aktywowane, dopóki istniejący slot nie zostanie zwolniony.
+
+### Co pokazuje ta strona
+
+Strona Sloty magistrali DCC łączy się z wybraną centralą przez WebSocket na żywo i wyświetla migawkę tabeli slotów w czasie rzeczywistym. Dla każdego aktywnego wypożyczenia możesz zobaczyć:
+
+| Kolumna | Znaczenie |
+| --- | --- |
+| **Adres** | Adres DCC lokomotywy |
+| **Rodzaj** | Czy to wypożyczenie pojedynczego adresu, czy skład pociągowy |
+| **Trzymający** | ID użytkownika, identyfikator sesji, źródło połączenia (`ws`, `z21`, `WiFred`) i czas od ostatniego polecenia jazdy |
+| **Zajęty** | Jak dawno ten slot został pierwotnie zajęty |
+| **Flagi** | Każdy stan oczekujący, na przykład zwolnienie już w toku |
+
+**Pasek budżetu slotów** na górze strony pokazuje całkowitą liczbę używanych vs. maksimum slotów i pozostały zapas. Oddzielna tabela per użytkownik pokazuje, ile slotów każdy użytkownik obecnie trzyma w stosunku do swojego limitu per użytkownik (`maxPerUser`).
+
+Wiersz slotu wyróżniony na bursztynowo oznacza, że trzymający to zdalny klient (Z21 lub pulpit WiThrottle), który nie wysłał ostatnio polecenia jazdy i zbliża się do limitu bezczynności.
+
+<Warning>
+  Zwolnienie slotu wysyła natychmiastowe polecenie zwolnienia do centrali. Jeżeli lokomotywa aktywnie jedzie, zatrzyma się, a prowadzący sterownika straci kontrolę. Zwalniaj tylko sloty, które są naprawdę nieaktywne.
+</Warning>
+
+### Zwalnianie nieaktywnego slotu
+
+1. Otwórz **Admin → Sloty magistrali DCC**.
+2. Wybierz centralę z listy rozwijanej.
+3. Znajdź slot, który chcesz zwolnić — szukaj wpisów z trzymającym, który już nie jest połączony, lub adresem DCC, który nie jest w użyciu.
+4. Kliknij **Zwolnij** w kolumnie Akcje.
+5. Potwierdź zwolnienie w oknie, które się pojawi.
+
+Tabela slotów aktualizuje się w czasie rzeczywistym, więc slot zniknie w ciągu sekundy lub dwóch od zwolnienia.
+
+---
+
+## Dziennik audytu
+
+Dziennik audytu jest dostępny dla **wszystkich uwierzytelnionych użytkowników** z głównej nawigacji — nie jest ograniczony do administratorów.
+
+Dziennik pokazuje chronologiczną tabelę istotnych akcji podjętych w BigFred, ze znacznikiem czasu i opisem każdego zdarzenia w naturalnym języku. Rejestrowane zdarzenia obejmują:
+
+- Logowania i wylogowania użytkowników
+- Rejestracje pojazdów i modyfikacje
+- Udzielenia i odwołania wypożyczeń (kto przejął lub zwolnił kontrolę nad lokomotywą)
+- Zmiany konfiguracji centrali
+- Akcje administratora (zarządzanie użytkownikami, zmiany makiety itp.)
+
+### Jak używać
+
+Przejdź do **Dziennik audytu** w głównym pasku bocznym. Strona ładuje **ostatnie 200 wpisów** domyślnie. Możesz zażądać do 500 wpisów bezpośrednio przez API (`/api/v1/audit-log?limit=500`).
+
+Kliknij **Odśwież** w dowolnej chwili, aby pobrać najnowsze wpisy.
+
+Każdy wiersz pokazuje:
+
+- **Czas** — lokalna data i godzina wystąpienia zdarzenia
+- **Zdarzenie** — opis w naturalnym języku zawierający nazwę loginu aktora i istotne szczegóły
+
+Użyj dziennika audytu, aby:
+
+- Śledzić, kto wykonał konkretną zmianę i kiedy
+- Przeglądać historię sesji po nieoczekiwanej zmianie stanu
+- Zweryfikować, że przekazanie pojazdu lub odwołanie wypożyczenia zostały poprawnie zarejestrowane
+
+<Note>
+  Wpisy audytu są przechowywane w wewnętrznym strumieniu wiadomości i przycinane automatycznie do najnowszych 5 000 wpisów. Jeśli Valkey (Redis) jest niedostępny przy starcie BigFred, usługa audytu jest wyłączona, a dziennik będzie wyglądał na pusty. Zobacz [Rozwiązywanie problemów](/pl/admin-guide/troubleshooting), jak to rozwiązać.
+</Note>
+
+---
+
+## Sprawdzanie stanu
+
+BigFred wystawia lekki endpoint żywotności, który możesz odpytywać z routera, monitora dostępności lub skryptu powłoki:
+
+```text
+GET /healthz
+```
+
+Zdrowy serwer odpowiada HTTP `200 OK` i ciałem tekstowym `ok`.
+
+**Przykład:**
+
+```bash
+curl http://192.168.0.10:8080/healthz
+# → ok
+```
+
+Użyj tego endpointu, aby:
+
+- Potwierdzić, że BigFred uruchomił się pomyślnie po restarcie
+- Skonfigurować monitor dostępności (UptimeRobot, Healthchecks.io, watchdog routera itp.)
+- Zeskryptować sprawdzenie gotowości przed uruchomieniem testów automatycznych przeciwko API
+
+<Tip>
+  Jeżeli `/healthz` zwraca cokolwiek innego niż `ok` lub przekracza limit czasu, sprawdź proces loco-server komendą `supervisorctl status` na hoste i przejrzyj Admin → Logi pod kątem błędów startowych.
+</Tip>

@@ -1,0 +1,122 @@
+---
+title: "Konfigurowanie BigFreda plikiem loco-server.conf"
+sidebarTitle: "Konfiguracja"
+description: "Ustaw adres HTTP BigFreda, sekret JWT, ustawienia Redis, poziom logów i więcej za pomocą pliku loco-server.conf lub flag wiersza poleceń."
+---
+
+`loco-server` czyta swoje ustawienia z prostego pliku konfiguracyjnego `KEY=VALUE`. Na obrazach hubów ten plik znajduje się w `/data/etc/loco-server.conf`. W przypadku instalacji ręcznych możesz go tam umieścić lub przekazać wszystkie ustawienia jako flagi wiersza poleceń. Każde ustawienie ma wbudowaną wartość domyślną, więc serwer działa bez żadnej konfiguracji — ale w przypadku wdrożenia produkcyjnego będziesz chcieć ustawić przynajmniej trwały sekret JWT.
+
+## Plik konfiguracyjny
+
+### Lokalizacja
+
+| Ścieżka | Cel |
+| --- | --- |
+| `/data/etc/loco-server.conf` | **Aktywna konfiguracja** — odczytywana przy starcie, edytuj, aby trwale zmienić |
+| `/data/etc/loco-server.conf.defaults` | Plik referencyjny — nadpisywany wartościami domyślnymi przy każdym starcie, **nie jest odczytywany w czasie działania** |
+
+Przy świeżej instalacji, jeśli `loco-server.conf` nie istnieje, `loco-server` tworzy go ze wszystkimi wartościami domyślnymi, abyś miał działający punkt startu. Użyj `loco-server.conf.defaults` jako referencji dla wszystkich obsługiwanych kluczy i ich domyślnych wartości.
+
+### Format
+
+Plik używa prostego formatu `KEY=VALUE` (dotenv):
+
+```ini /data/etc/loco-server.conf
+# Linie zaczynające się od # to komentarze
+# Puste linie są ignorowane
+# Cudzysłowy wokół wartości są automatycznie usuwane
+
+HTTP=0.0.0.0:8080
+JWT_SECRET=my-secret-here
+LOG_LEVEL=info
+```
+
+Akceptowane wartości boolean dla kluczy `true`/`false`: `true`, `false`, `1`, `0`, `yes`, `no`, `on`, `off`.
+
+## Pełne odniesienie konfiguracji
+
+| Klucz | Domyślnie | Flaga CLI | Opis |
+| --- | --- | --- | --- |
+| `HTTP` | `0.0.0.0:8080` | `--http` | Adres nasłuchu HTTP. Zmień port lub zwiąż z konkretnym interfejsem. |
+| `DB` | `bigfred.db` | `--db` | Ścieżka do pliku bazy SQLite. Użyj ścieżki bezwzględnej przy instalacji jako usługa. |
+| `JWT_SECRET` | _(losowy per uruchomienie)_ | `--jwt-secret` | Sekret używany do podpisywania tokenów sesji. **Ustaw dla produkcji** — patrz notatka niżej. |
+| `CORS_ORIGIN` | `http://localhost:5173, http://127.0.0.1:5173` | `--cors-origin` | Rozdzielona przecinkami lista dozwolonych originów CORS. Wartości domyślne pokrywają tylko serwer deweloperski Vite. |
+| `SECURE_COOKIE` | `false` | `--secure-cookie` | Ustawia flagę `Secure` na ciasteczkach sesji. **Wymagane przy serwowaniu przez HTTPS** — patrz ostrzeżenie niżej. |
+| `NO_SUPERVISOR` | `false` | `--no-supervisor` | Pomiń wbudowany menedżer procesów supervisord. Wyłącza automatyczne zarządzanie Valkey i demonami magistrali DCC. Używaj tylko w developmencie. |
+| `LOG_LEVEL` | `info` | `--log-level` | Poziom szczegółowości logowania. Akceptowane: `debug`, `info`, `warn`, `error`. |
+| `REDIS_BIN` | `valkey-server` | `--redis-bin` | Ścieżka lub nazwa pliku binarnego Valkey/Redis używanego przez zarządzany sidecar. |
+| `REDIS_BIND` | `127.0.0.1` | `--redis-bind` | Interfejs, do którego wiąże się zarządzany demon Valkey. Loopback jest właściwy dla lokalnego sidecara. |
+| `REDIS_PORT` | `6379` | `--redis-port` | Port TCP dla zarządzanego demona Valkey. |
+| `REDIS_DATA_DIR` | _(katalog roboczy serwera)_ | `--redis-data-dir` | Katalog roboczy dla zarządzanego demona Valkey. Pozostaw pusty, aby użyć domyślnej lokalizacji wybranej przez `loco-server`. |
+| `REDIS_ADDR` | _(REDIS\_BIND:REDIS\_PORT)_ | `--redis-addr` | Adres, który `loco-server` używa, aby połączyć się z Valkey. Domyślnie `REDIS_BIND:REDIS_PORT`. |
+| `REDIS_EXTERNAL` | `false` | `--redis-external` | Gdy `true`, nie uruchamiaj zarządzanego demona Valkey — zamiast tego łącz z `REDIS_ADDR`. Używaj, gdy prowadzisz własną instancję Redis/Valkey. |
+| `REDIS_AUTO_DETECT` | `true` | `--redis-auto-detect` | Gdy `true`, pomiń uruchamianie zarządzanego demona Valkey, jeśli coś już nasłuchuje na `REDIS_ADDR`. |
+| `REDIS_RDB_SAVE` | `60:100` | `--redis-rdb-save` | Rozdzielone przecinkami pary `sekundy:zmiany` kontrolujące częstotliwość snapshotów RDB (np. `60:100` zapisuje, jeśli zmieniono 100 kluczy w 60 sekundach). Przekaż pusty ciąg, aby wyłączyć. |
+| `REDIS_NO_PERSIST` | `false` | `--redis-no-persist` | Wyłącz snapshoty RDB dla zarządzanego demona Valkey. Przydatne dla efemerycznych/testowych wdrożeń, gdzie trwałość nie jest potrzebna. |
+| `ENABLE_TELEMETRY` | `false` | `--enable-telemetry` | Uruchamia Grafana Alloy przez supervisord i eksportuje metryki OTLP z `loco-server` i demonów magistrali DCC. |
+| `TELEMETRY_CONFIG` | _(wbudowana ścieżka)_ | `--telemetry-config` | Ścieżka do pliku konfiguracji Grafana Alloy. Używane tylko gdy `ENABLE_TELEMETRY=true`. |
+
+## Wyjaśnienia kluczowych ustawień
+
+### JWT\_SECRET — sesje przetrwające restarty
+
+<Note>
+  `JWT_SECRET` to najważniejsze ustawienie, które należy skonfigurować przed wejściem do regularnej pracy. Bez niego `loco-server` generuje nowy losowy sekret przy każdym starcie, co natychmiast unieważnia wszystkie aktywne sesje. Każdy operator jest wylogowywany przy każdym restarcie serwera.
+
+  Wygeneruj silny sekret raz i ustaw go w `loco-server.conf` (lub przez zmienną środowiskową — patrz niżej):
+
+  ```bash
+  # Wygeneruj 64-znakowy sekret hex
+  openssl rand -hex 32
+  ```
+</Note>
+
+### SECURE\_COOKIE — wymagane dla wdrożeń HTTPS
+
+<Warning>
+  Jeśli serwujesz BigFreda przez HTTPS (zalecane dla wdrożenia poza siecią domową), **musisz** ustawić `SECURE_COOKIE=true`. Bez tego przeglądarki odrzucą ciasteczka sesji na originach HTTPS i nikt nie będzie mógł się zalogować.
+
+  I odwrotnie, **nie** ustawiaj `SECURE_COOKIE=true` na wdrożeniu `http://` — przeglądarki nie wyślą ciasteczka przez połączenia niebezpieczne i logowanie po cichu się nie powiedzie.
+</Warning>
+
+## Minimalna konfiguracja produkcyjna
+
+Życzliwym punktem startu dla stałej instalacji jest:
+
+```ini /data/etc/loco-server.conf
+HTTP=0.0.0.0:8080
+DB=/opt/bigfred/bigfred.db
+
+# Wygeneruj przez: openssl rand -hex 32
+JWT_SECRET=change-me-to-a-random-64-char-hex-string
+
+# Ustaw na true tylko przy serwowaniu przez HTTPS
+SECURE_COOKIE=false
+
+LOG_LEVEL=info
+```
+
+## Nadpisywanie zmienną środowiskową
+
+Jedno ustawienie może być również dostarczone przez zmienną środowiskową, co jest przydatne dla zarządzania sekretami we wdrożeniach kontenerowych lub zarządzanych przez systemd:
+
+| Zmienna środowiskowa | Nadpisuje | Uwagi |
+| --- | --- | --- |
+| `BIGFRED_JWT_SECRET` | `JWT_SECRET` | Ma pierwszeństwo przed plikiem konfiguracji i flagą `--jwt-secret` |
+| `BIGFRED_LOG_LEVEL` | `LOG_LEVEL` | Ma pierwszeństwo przed plikiem konfiguracji i flagą `--log-level` |
+
+Przykład w jednostce systemd:
+
+```ini /etc/systemd/system/bigfred.service (fragment)
+[Service]
+Environment="BIGFRED_JWT_SECRET=your-64-char-hex-secret-here"
+```
+
+## Kolejność priorytetów
+
+Gdy to samo ustawienie jest dostarczone w wielu miejscach, `loco-server` stosuje je w tej kolejności (od najwyższego do najniższego priorytetu):
+
+1. **Flaga CLI** (np. `--jwt-secret`)
+2. **Zmienna środowiskowa** (np. `BIGFRED_JWT_SECRET`)
+3. **Plik konfiguracji** (`/data/etc/loco-server.conf`)
+4. **Wbudowana wartość domyślna**

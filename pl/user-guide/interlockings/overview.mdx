@@ -1,0 +1,88 @@
+---
+title: "Używanie nastawni do koordynacji ruchu na gęstym torze"
+sidebarTitle: "Wprowadzenie"
+description: "Zajmij nastawnię BigFred, aby koordynować prowadzących, używać czatu radiowego, odtwarzać komunikaty i bezpiecznie zarządzać ruchem przez ruchliwe węzły."
+---
+
+Nastawnia w BigFredzie to wirtualna strefa koordynacji reprezentująca rzeczywisty odcinek kontrolowanego toru — głowicę stacji, węzeł, skrzyżowanie lub dowolny obszar, w którym trzeba bezpiecznie zarządzać wieloma ruchami. Administrator makiety tworzy i nadaje nazwy poszczególnym nastawniom; po ich skonfigurowaniu każdy operator na makiecie widzi je z kokpitu strony głównej i, jeśli posiada rolę nastawniczego, może zająć jedną z nich, aby zarządzać ruchem.
+
+## Po co używać nastawni?
+
+Ruchliwe skrzyżowania i tory dojściowe stacji to miejsca, w których na makiecie kolejowej dochodzi do kolizji. Nastawnia daje operatorowi kontrolującemu ten obszar — nastawniczemu — jedno miejsce, w którym widzi, kto się zbliża, może rozmawiać z prowadzącymi przez czat radiowy, wysyłać uporządkowane komunikaty (wjazd dozwolony, wyjazd zezwolony, zatrzymać natychmiast) i koordynować ruchy zanim cokolwiek przejedzie przez niebezpieczną strefę.
+
+## Dołączanie do nastawni
+
+Tylko operatorzy z rolą **nastawniczego** mogą zająć nastawnię. Jeśli administrator nadał Ci tę rolę, na stronie nastawni zobaczysz przycisk **Zajmij**. Jeśli jeszcze nie masz tej roli, skontaktuj się z administratorem makiety.
+
+<Steps>
+  <Step title="Znajdź nastawnię na kokpicie">
+    Otwórz BigFreda i przejdź do strony **Kokpit**. Dolna sekcja kokpitu pokazuje tabelę wszystkich nastawni skonfigurowanych dla Twojej makiety, wraz z ich lokalizacją i aktualnym obsługującym (jeśli jest).
+  </Step>
+  <Step title="Otwórz stronę nastawni">
+    Kliknij dowolny wiersz w tabeli nastawni, aby otworzyć stronę danej nastawni. Nagłówek strony pokazuje nazwę nastawni, jej opcjonalną lokalizację torową i odznakę informującą, czy jest obecnie wolna, czy zajęta.
+  </Step>
+  <Step title="Kliknij Zajmij">
+    Jeśli nastawnia jest wolna, a Ty masz rolę nastawniczego, kliknij przycisk **Zajmij**. Jesteś teraz obsługującym — odznaka aktualizuje się, pokazując Twoją nazwę, a pod nagłówkiem pojawiają się trzy robocze panele.
+  </Step>
+  <Step title="Pracuj z nastawnią">
+    Użyj paneli czatu, listy pojazdów i komunikatów, aby koordynować ruchy. Szczegóły każdego panelu znajdziesz poniżej.
+  </Step>
+  <Step title="Kliknij Opuść, gdy skończysz">
+    Gdy ruch w obszarze jest oczyszczony i jesteś gotowy przekazać stanowisko, kliknij przycisk **Opuść**. Nastawnia wraca do stanu wolnego i inni nastawniczy mogą ją zająć.
+  </Step>
+</Steps>
+
+<Note>
+  Jeżeli spróbujesz opuścić stronę nastawni, gdy nadal ją zajmujesz, BigFred przechwyci nawigację i poprosi o potwierdzenie. Potwierdzenie automatycznie wywoła Opuść przed kontynuacją. Zapobiega to przypadkowemu zostawieniu nastawni „otwartej” bez obsługującego.
+</Note>
+
+Jeśli inny nastawniczy już zajmuje nastawnię, gdy klikniesz Zajmij, BigFred poprosi o potwierdzenie przed jego wyparciem. Zrób to tylko wtedy, gdy uzgodniłeś to wcześniej z tym operatorem — wypchnięcie kogoś w środku sesji przerwie jego pracę.
+
+## Trzy robocze panele
+
+Gdy zajmiesz nastawnię, na stronie pojawią się trzy panele. Na szerokim ekranie wyświetlają się obok siebie; na wąskim ekranie (telefon) są rozmieszczone jako zakładki, między którymi możesz się przełączać.
+
+<CardGroup cols={3}>
+  <Card title="Czat" icon="radio">
+    **Czat radiowy** — przewijalny dziennik wszystkich wiadomości radiowych wysyłanych między prowadzącymi a nastawnią. Nowe wiadomości wyzwalają sygnał dźwiękowy i baner alertu, tak byś nic nie przeoczył, nawet gdy panel jest poza polem widzenia. Odznaka liczby nieprzeczytanych pojawia się na zakładce Czat, gdy nowe wiadomości przychodzą, a Ty patrzysz na inny panel.
+  </Card>
+
+  <Card title="Lista pojazdów" icon="list">
+    **Lista pojazdów** — aktualna tabela wszystkich pojazdów i pociągów zarejestrowanych na makiecie, pokazująca ich właściciela i czy są w ruchu. Użyj pola wyszukiwania, aby filtrować po nazwie lub operatorze. Z każdego wiersza możesz otworzyć czat radiowy skierowany do operatora tego pojazdu, wykonać hamowanie awaryjne lub zażądać przejęcia sterownika.
+  </Card>
+
+  <Card title="Komunikaty" icon="volume-high">
+    **Komunikaty pociągowe** — zestaw nagranych zapowiedzi typu PA. Kliknij dowolny wpis, aby odtworzyć dźwięk lokalnie na swoim urządzeniu. Ikona głośnika zapala się obok aktualnie odtwarzanego klipu.
+  </Card>
+</CardGroup>
+
+## Odtwarzanie komunikatu pociągowego
+
+Komunikaty pociągowe są czymś innym niż czat radiowy: to nagrane wcześniej klipy odtwarzane lokalnie na Twoim urządzeniu, symulujące zapowiedzi PA na stacji. Dostępne klipy są wbudowane w BigFreda i obejmują między innymi zapowiedzi odjazdu takie jak **Tor 1 Towarowy**, **Odjazd Głuszyca**, **Odjazd Wrocław** i **Odjazd Warszawa Centralna**. Aby odtworzyć komunikat:
+
+1. Otwórz panel **Komunikaty** (lub zakładkę na wąskim ekranie).
+2. Kliknij komunikat, który chcesz odtworzyć. BigFred natychmiast odtwarza klip dźwiękowy na Twoim urządzeniu.
+3. Kliknięcie tego samego wpisu w trakcie odtwarzania zatrzymuje i uruchamia klip ponownie. Kliknięcie innego wpisu zatrzymuje bieżący klip i rozpoczyna nowy.
+
+## Korzystanie z czatu radiowego
+
+Panel **Czat** pokazuje historię wiadomości radiowych fraz wysłanych do lub z tej nastawni. Wiadomości nieco blakną z czasem, co pomaga skupić się na aktualnym ruchu.
+
+Aby wysłać wiadomość, kliknij przycisk **Odpowiedz** (↩) w dowolnej linii wiadomości od innego operatora. Otwiera się okno wyboru frazy — wybierz odpowiednią frazę radiową, opcjonalnie dodaj krótką notatkę tekstową i wyślij. Twoja odpowiedź jest skierowana bezpośrednio do tego operatora, a także widoczna dla wszystkich w czacie nastawni.
+
+BigFred odtwarza sygnał radiowy zawsze, gdy nadchodzi nowa wiadomość do Twojej nastawni. Jeśli panel Czat nie jest widoczny (jesteś na innej zakładce), odznaka liczby nieprzeczytanych narasta, dopóki nie przełączysz się z powrotem.
+
+## Powiadomienia dźwiękowe
+
+BigFred odtwarza dźwiękowe informacje zwrotne dla zdarzeń nastawni:
+
+| Zdarzenie | Dźwięk |
+| --- | --- |
+| Otrzymano przychodzącą wiadomość radiową | Sygnał radiowy |
+| Odtwarzanie klipu komunikatu pociągowego | Sam klip |
+
+Twoja przeglądarka musi zezwalać na odtwarzanie audio na stronie BigFred, aby dźwięki działały. Jeśli nic nie słyszysz, sprawdź, czy przeglądarka nie zablokowała autoodtwarzania dla tej strony.
+
+## Opuszczanie nastawni
+
+Kliknij **Opuść** w nagłówku nastawni w dowolnym momencie, aby zwolnić zajęcie. Jeśli opuszczasz stronę bez kliknięcia Opuść — naciskając przycisk wstecz, zamykając kartę lub klikając link nawigacyjny — zabezpieczenie nawigacji BigFred wyświetli okno z prośbą o potwierdzenie. Potwierdzenie wywołuje Opuść i następnie kończy nawigację. Anulowanie zwraca Cię do strony nastawni z sesją zachowaną.

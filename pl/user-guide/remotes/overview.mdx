@@ -1,0 +1,71 @@
+---
+title: "Używanie pulpitów Z21 i aplikacji WiThrottle z BigFred"
+sidebarTitle: "Wprowadzenie"
+description: "BigFred obsługuje fizyczne pulpity Z21 i aplikacje WiThrottle, parując je z pojazdami z listy, abyś mógł prowadzić znanym sprzętem na swojej makiecie."
+---
+
+Niektórzy operatorzy wolą fizyczne pokrętło i przyciski w ręku niż ekran dotykowy — a BigFred chętnie to umożliwia. Możesz podłączyć do BigFreda multi-mysz Roco Z21, WLANmaus lub dowolną aplikację smartfonową zgodną z WiThrottle i sparować ją z lokomotywą na swojej liście. Po sparowaniu pulpit steruje tą lokomotywą przez magistralę DCC dokładnie tak, jak wbudowany sterownik webowy.
+
+## Strona Zdalne pulpity
+
+Przejdź do **Zdalne pulpity** w górnym menu, aby zarządzać połączeniami pulpitów. Strona jest zorganizowana wokół Twoich central: wybierz żądaną centralę z listy rozwijanej, a BigFred pokazuje kontrolki parowania i listę aktualnie połączonych klientów dla tej centrali.
+
+<Note>
+  Na liście rozwijanej pojawiają się tylko centrale, które mają włączony serwer Z21 lub WiThrottle. Jeśli żadna centrala się nie pojawia, poproś administratora o włączenie dostępu zdalnego na odpowiedniej centrali w **Admin → Centrale sterujące**.
+</Note>
+
+## Wspierane protokoły
+
+BigFred obsługuje dwa przychodzące protokoły pulpitów. Oba działają przez Twoją lokalną sieć Wi-Fi i nie wymagają dodatkowego oprogramowania po Twojej stronie połączenia.
+
+| Protokół | Transport | Domyślny port | Typowi klienci |
+| --- | --- | --- | --- |
+| **Z21** | UDP | 21105 | Roco Z21 multi-mouse, WLANmaus, pulpit Z21 start |
+| **WiThrottle** | TCP | 12090 | WiThrottle (iOS), Engine Driver (Android) i zgodne aplikacje |
+
+Jeśli Twoja centrala ma włączone oba protokoły, BigFred wyświetla przełącznik zakładek protokołów, abyś mógł sparować się na dowolnym z nich niezależnie.
+
+## Przegląd parowania
+
+Podłączenie pulpitu do BigFreda to proces dwuetapowy:
+
+1. **Rozpocznij parowanie** — w BigFredzie klikasz **Generuj parowanie** (dla odpowiedniego protokołu). BigFred wchodzi w krótkie okno parowania i pokazuje informacje, które musisz wprowadzić na pulpicie (kod CV dla Z21 lub adres lokomotywy-strego dla WiThrottle).
+2. **Połącz na pulpicie** — wprowadzasz adres IP serwera BigFred na pulpicie i postępujesz zgodnie z krokami specyficznymi dla protokołu, aby ukończyć parowanie.
+
+Zobacz strony poszczególnych protokołów po instrukcje krok po kroku.
+
+## Lista połączonych klientów
+
+Pod panelem parowania znajdziesz tabelę **Połączeni klienci**. Pokazuje każdy pulpit aktualnie połączony z wybraną centralą w czasie rzeczywistym, w tym:
+
+- **Protokół** — Z21 lub WiThrottle
+- **Punkt końcowy** — adres IP i port pulpitu
+- **Sparowany** — czy sesja jest powiązana z kontem BigFred
+- **Użytkownik** — konto, z którym sesja jest sparowana
+- **Ostatnio widziany** — ostatni moment, gdy BigFred otrzymał pakiet od tego pulpitu
+- **Połączony od** — jak długo pulpit jest połączony
+- **Status** — czy sesja jest zahamowana z powodu bezczynności (patrz niżej)
+
+Możesz usunąć swoją sparowaną sesję z tej tabeli, klikając przycisk **Rozpar** obok swojego wpisu.
+
+## Hamulec bezczynności
+
+Jeżeli pulpit przestaje wysyłać swoje pulsowanie (heartbeat) — na przykład z powodu wyjścia poza zasięg, utraty Wi-Fi lub przejścia aplikacji w tło — BigFred nie może wiedzieć, czy operator nadal panuje nad sytuacją. Po skonfigurowanym limicie bezczynności (między 6 a 60 sekundami, domyślnie 6), BigFred hamuje lokomotywę i zwalnia slot sterownika. Wpis w tabeli klientów będzie miał odznakę **Bezczynność — zahamowany**.
+
+<Warning>
+  Lokomotywa zahamowana z powodu bezczynności jest doprowadzana do kontrolowanego zatrzymania. Aby wznowić jazdę, połącz ponownie i sparuj pulpit.
+</Warning>
+
+Możesz dostosować limit bezczynności przy rozpoczynaniu nowej sesji parowania, używając pola **Sekundy hamowania pulpitu** na stronie Zdalne pulpity.
+
+## Przewodniki protokołów
+
+<CardGroup cols={2}>
+  <Card title="Pulpity Z21" icon="radio" href="/pl/user-guide/remotes/z21">
+    Podłącz multi-mysz Roco Z21, WLANmaus lub zgodnego klienta Z21 UDP do BigFreda
+  </Card>
+
+  <Card title="Aplikacje WiThrottle" icon="mobile-screen" href="/pl/user-guide/remotes/withrottle">
+    Podłącz WiThrottle, Engine Driver lub dowolną aplikację zgodną z WiThrottle po TCP
+  </Card>
+</CardGroup>

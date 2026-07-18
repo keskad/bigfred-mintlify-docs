@@ -1,0 +1,244 @@
+---
+title: "loco CLI: DCC-Dekoder-Programmier- und Steuerwerkzeug"
+sidebarTitle: "loco CLI"
+description: "Verwenden Sie die loco CLI zum Lesen und Schreiben von CVs, Programmieren von Adressen, Anpassen von Lautstärke und Helligkeit, Steuern von Funktionen und Zurücksetzen von Dekodern — alles vom Terminal aus."
+---
+
+Die `loco`-Binärdatei ist ein eigenständiges Kommandozeilen-Werkzeug zur Arbeit mit DCC-ausgestatteten Lokomotiven. Sie verwenden es zum Lesen und Schreiben von Konfigurationsvariablen (CVs), Programmieren von Dekoder-Adressen, Anpassen von Sound-Lautstärke und Beleuchtungshelligkeit, Zuordnen von Funktionstasten zu Ausgängen und Senden direkter Fahrpultbefehle — alles vom Terminal aus, ohne die BigFred-Web-UI. Weil `loco` auf stdout schreibt und von stdin liest, passt es natürlich in Skripte und Backup-Workflows.
+
+## Einrichtung
+
+Bevor Sie einen `loco`-Befehl ausführen, erstellen Sie eine Konfigurationsdatei unter `~/.loco.yaml`, die dem Werkzeug sagt, wie es Ihre Zentrale erreichen soll.
+
+<Steps>
+</Steps>
+
+<Note>
+  Die Konfigurationsdatei wird aus `~/.loco.yaml` oder aus einer `.loco.yaml` im aktuellen Arbeitsverzeichnis gelesen, je nachdem, was zuerst gefunden wird. CLI-Flags haben immer Vorrang vor der Datei.
+</Note>
+
+---
+
+## CV-Befehle — `loco prog cv`
+
+Konfigurationsvariablen (CVs) speichern alle Dekoder-Einstellungen — Adresse, Geschwindigkeitskurven, Motorsteuerung, Beleuchtungsverhalten und mehr. Die Befehlsgruppe `loco prog cv` lässt Sie sie einzeln, in kommagetrennten Listen oder als Bereiche lesen und schreiben.
+
+### CVs lesen
+
+```bash
+# Eine einzelne CV lesen — Ausgabe ist der Rohwert (z.B. "17")
+loco prog cv get cv1
+
+# Mehrere CVs nach Namen lesen
+loco prog cv get cv1,cv2,cv5
+
+# Einen zusammenhängenden Bereich lesen
+loco prog cv get cv1-cv10
+
+# Mit Standard-Fallback-Wert lesen, wenn die CV nicht lesbar ist
+loco prog cv get cv52-53=0,cv1,cv5
+```
+
+Standardmäßig verwendet `loco` das **Programmiergleis**, wenn keine Lokomotivadresse angegeben ist. Um CVs von einer Lokomotive auf dem **Hauptgleis** zu lesen (Programming on Main, PoM), übergeben Sie `-t pom` und geben Sie die DCC-Adresse mit `-l` an:
+
+```bash
+# PoM-Lesen — Lokomotive muss auf dem Hauptgleis sein, Adresse 17
+loco prog cv get cv2 -t pom -l 17
+```
+
+<Note>
+  PoM-Lesevorgänge werden nicht von allen Dekodern bestätigt. Wenn `cv get` auf dem Hauptgleis `ERROR` zurückgibt, greifen Sie auf das Programmiergleis zurück.
+</Note>
+
+### CVs schreiben
+
+```bash
+# Eine einzelne CV schreiben
+loco prog cv set cv29=5
+
+# Mehrere CVs in einem Befehl schreiben
+loco prog cv set cv1=17,cv29=5
+
+# Schreiben und zurückliesen zur Überprüfung des Ergebnisses
+loco prog cv set cv29=5 --verify
+```
+
+Das Flag `--settle` (Standard `300` ms) kontrolliert die Pause zwischen aufeinanderfolgenden Schreibvorgängen.
+
+### Bit-Ebenen-Schreiben — `cv set-bit`
+
+Wenn Sie nur ein oder zwei Bits innerhalb einer CV umschalten müssen, ohne den Rest zu stören, verwenden Sie `set-bit`.
+
+```bash
+# Bit 5 von CV29 setzen (lange Adresse aktivieren), ohne andere Bits zu berühren
+loco prog cv set-bit cv29b5=1
+```
+
+### Backup und Wiederherstellung
+
+```bash
+# CVs 1 bis 10 in eine Datei sichern
+loco prog cv get cv1-cv10 > backup.txt
+
+# Diese CVs aus der Sicherungsdatei wiederherstellen
+cat backup.txt | loco prog cv set -- -
+```
+
+<Tip>
+  Bewahren Sie eine Sicherungsdatei auf, bevor Sie mit Sound- oder Motor-Tuning-Einstellungen experimentieren.
+</Tip>
+
+### CV-Ausführlichkeit und Timeouts
+
+Alle `cv`-Unterbefehle akzeptieren `-v` / `--debug`, um rohe Paketbytes an stderr zu drucken:
+
+```bash
+loco prog cv get -v cv1,cv5
+```
+
+Sie können auch das Antwort-Timeout erhöhen oder senken:
+
+```bash
+loco prog cv get cv1-cv10 --timeout 30
+```
+
+<Note>
+  `--timeout 0` bedeutet **null Sekunden**, nicht „kein Timeout“. Jeder Befehl wird sofort fehlschlagen.
+</Note>
+
+---
+
+## Funktionsbefehle — `loco drive fn`
+
+Die Befehlsgruppe `loco drive fn` steuert DCC-Funktionen (F0–F28) auf einer Lokomotive, die bereits auf dem Hauptgleis fährt.
+
+### Aktive Funktionen auflisten
+
+```bash
+# Alle Funktionen anzeigen, die derzeit für Lok 3 EIN sind
+loco drive fn list -l 3
+```
+
+### Funktionen ein- und ausschalten
+
+```bash
+# F0 einschalten (Licht ein)
+loco drive fn set 0 -l 3
+
+# F5 einschalten (Soundeffekt)
+loco drive fn set 5 -l 3
+
+# F5 ausschalten
+loco drive fn set 5 -l 3 --off
+```
+
+---
+
+## Fahrbefehle — `loco drive speed`
+
+```bash
+# Aktuelle Geschwindigkeit und Richtung lesen
+loco drive speed get -l 3
+
+# Geschwindigkeit auf 50 setzen (128-Schritt-Modus), vorwärts fahrend
+loco drive speed set 50 -l 3 --forward
+
+# Lokomotive stoppen
+loco drive speed set 0 -l 3
+
+# Nothalt (Geschwindigkeitsschritt 1)
+loco drive speed set 1 -l 3
+```
+
+| Schritte | Bereich | Hinweise |
+| --- | --- | --- |
+| 14 | 0–15 | 0 = Halt, 1 = Nothalt, 2–15 = Schritte 1–14 |
+| 28 | 0–28 | 0 = Halt, 1 = Nothalt, 2–28 = Schritte 1–27 |
+| 128 | 0–127 | 0 = Halt, 1 = Nothalt, 2–127 = Schritte 1–126 |
+
+<Warning>
+  `--loco` ist für `speed set` und `speed get` erforderlich.
+</Warning>
+
+---
+
+## Programmier-Befehle — `loco prog`
+
+### Dekoder-Erkennung
+
+```bash
+loco prog detect-decoder
+```
+
+### Adressprogrammierung
+
+```bash
+# Aktuelle Adresse lesen
+loco prog addr get
+
+# Eine lange Adresse programmieren (128–9999)
+loco prog addr set 1234
+
+# Programmieren und geschriebene Werte verifizieren
+loco prog addr set 1234 --verify
+```
+
+### Lautstärke — nur Sound-Dekoder
+
+```bash
+# Master-Lautstärke als Prozent lesen (0–100)
+loco prog volume get
+
+# Master-Lautstärke auf 50 % setzen
+loco prog volume set 50
+```
+
+### Helligkeit — pro-Ausgang-Beleuchtungspegel
+
+```bash
+# Helligkeit für alle adressierbaren Beleuchtungsausgänge auflisten
+loco prog brightness list
+
+# O1 auf 50 % und O2 auf 10 % in einem Befehl setzen
+loco prog brightness set O1=50,O2=10
+```
+
+#### Identifizierung, welcher Ausgang welches Licht steuert — `brightness test`
+
+```bash
+loco prog brightness test
+```
+
+### Funktionszuordnung
+
+```bash
+# F0 auf Ausgänge O1 und O2 zuordnen, F1 auf O4 und O6
+loco prog mapping set F0=O1,O2 F1=O4,O6
+```
+
+### Werkseinstellung
+
+```bash
+# Vollständige Werkseinstellung
+loco prog factory-reset
+
+# Zurücksetzen, aber die bestehende DCC-Adresse danach wiederherstellen
+loco prog factory-reset --preserve-addr
+```
+
+<Warning>
+  Eine Werkseinstellung überschreibt **alle** CV-Werte. Sichern Sie Ihre CVs zuerst mit `loco prog cv get cv1-cv255 > backup.txt`.
+</Warning>
+
+---
+
+## Allgemeine Flags
+
+| Flag | Kurz | Standard | Beschreibung |
+| --- | --- | --- | --- |
+| `--debug` | `-v` | false | Ausführliche Ausgabe |
+| `--loco` | `-l` | `0` | Lokomotiv-DCC-Adresse. `0` = Programmiergleis; ungleich Null = PoM auf Hauptgleis |
+| `--timeout` |  | `10` | Zentralen-Antwort-Timeout in Sekunden |
+| `--track` | `-t` | _(auto)_ | Gleistyp erzwingen: `prog` oder `pom` |
+| `--verify` |  | false | Nach dem Schreiben zurückliesen zur Bestätigung |
+| `--retry` |  | `0` | Leseanfrage bei Fehler diese Anzahl zusätzlicher Male wiederholen |

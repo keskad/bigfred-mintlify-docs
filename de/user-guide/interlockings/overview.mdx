@@ -1,0 +1,88 @@
+---
+title: "Verwendung von Stellwerken zur Koordination an beschäftigten Gleisabschnitten"
+sidebarTitle: "Übersicht"
+description: "Besetzen Sie ein BigFred-Stellwerk, um mit Fahrern zu koordinieren, Funkchat zu verwenden, Bahnhofsansagen abzuspielen und Bewegungen durch beschäftigte Knoten sicher zu verwalten."
+---
+
+Ein Stellwerk in BigFred ist eine virtuelle Koordinationszone, die einen realen Abschnitt gesteuerter Gleise darstellt — einen Bahnhofsknoten, eine Weichenverbindung, einen Übergang oder jeden anderen Bereich, in dem mehrere Bewegungen sicher verwaltet werden müssen. Ihr Anlagenadministrator erstellt und benennt jedes Stellwerk; sobald sie konfiguriert sind, kann jeder Bediener auf der Anlage sie vom Home-Dashboard sehen und, wenn er die Stellwerker-Rolle innehat, eines beanspruchen, um den Verkehr durch es zu verwalten.
+
+## Warum ein Stellwerk verwenden?
+
+Beschäftigte Weichenverbindungen und Bahnhofszufahrtsgleise sind, wo Kollisionen auf einer Modelleisenbahn passieren. Ein Stellwerk gibt dem Bediener, der diesen Bereich kontrolliert — dem Stellwerker — einen einzigen Ort, um zu sehen, wer sich nähert, mit Fahrern über Funkchat zu sprechen, strukturierte Ansagen (Einfahrt erlaubt, Ausfahrt freigegeben, sofort halten) auszugeben und Bewegungen zu koordinieren, bevor sich etwas durch die Gefahrenzone bewegt.
+
+## Einem Stellwerk beitreten
+
+Nur Bediener mit der **Stellwerker**-Rolle können ein Stellwerk besetzen. Wenn Ihr Administrator Ihnen diese Rolle gewährt hat, sehen Sie eine **Besetzen**-Taste auf der Seite des Stellwerks. Wenn Sie die Rolle noch nicht haben, kontaktieren Sie Ihren Anlagenadministrator.
+
+<Steps>
+  <Step title="Finden Sie das Stellwerk auf dem Dashboard">
+    Öffnen Sie BigFred und gehen Sie zur **Home**-Seite. Der untere Abschnitt des Dashboards zeigt eine Tabelle aller für Ihre Anlage konfigurierten Stellwerke zusammen mit ihrem Standort und dem aktuellen Besetzer (falls vorhanden).
+  </Step>
+  <Step title="Öffnen Sie die Stellwerksseite">
+    Klicken Sie auf eine beliebige Zeile in der Stellwerkstabelle, um die Seite dieses Stellwerks zu öffnen. Der Seitenkopf zeigt den Namen des Stellwerks, seinen optionalen Streckenstandort und ein Abzeichen, das anzeigt, ob es derzeit unbesetzt oder besetzt ist.
+  </Step>
+  <Step title="Klicken Sie auf Besetzen">
+    Wenn das Stellwerk unbesetzt ist und Sie die Stellwerker-Rolle innehaben, klicken Sie auf die Taste **Besetzen**. Sie sind nun der Besetzer — das Abzeichen aktualisiert sich, um Ihren Namen zu zeigen, und die drei Arbeitspanels erscheinen unter dem Kopf.
+  </Step>
+  <Step title="Arbeiten Sie im Stellwerk">
+    Verwenden Sie die Chat-, Listen- und Ansagen-Panels, um Bewegungen zu koordinieren. Siehe die Panel-Beschreibungen unten für Details zu jedem.
+  </Step>
+  <Step title="Klicken Sie auf Verlassen, wenn fertig">
+    Wenn der Verkehr durch den Bereich klar ist und Sie bereit sind, ihn zurückzugeben, klicken Sie auf die Taste **Verlassen**. Das Stellwerk kehrt in einen unbesetzten Zustand zurück und andere Stellwerker können es besetzen.
+  </Step>
+</Steps>
+
+<Note>
+  Wenn Sie versuchen, von der Stellwerksseite wegzunavigieren, während Sie sie noch besetzen, fängt BigFred die Navigation ab und bittet um Bestätigung. Das Bestätigen ruft automatisch Verlassen auf, bevor fortgefahren wird. Dies verhindert das versehentliche Verlassen eines Stellwerks „offen“ ohne Besetzung.
+</Note>
+
+Wenn ein anderer Stellwerker das Stellwerk bereits besetzt, wenn Sie auf Besetzen klicken, bittet BigFred Sie um Bestätigung, bevor Sie ihn verdrängen. Tun Sie dies nur, wenn Sie sich mit diesem Bediener im Voraus abgestimmt haben — jemanden mitten in der Sitzung zu verdrängen, unterbricht seine Arbeit.
+
+## Die drei Arbeitspanels
+
+Sobald Sie ein Stellwerk besetzen, erscheinen drei Panels auf der Seite. Auf einem breiten Bildschirm werden sie nebeneinander angezeigt; auf einem schmalen Bildschirm (Telefon) sind sie als Tabs angeordnet, zwischen denen Sie wechseln können.
+
+<CardGroup cols={3}>
+  <Card title="Chat" icon="radio">
+    **Funkchat** — ein scrollbarer Log aller Funknachrichten, die zwischen Fahrern und dem Stellwerk gesendet werden. Neue Nachrichten lösen einen Audioton und ein Alarmbanner aus, damit Sie nichts verpassen, auch wenn das Panel außer Sicht ist. Ein Ungelesen-Zähler erscheint auf dem Chat-Tab, wenn neue Nachrichten ankommen, während Sie ein anderes Panel betrachten.
+  </Card>
+
+  <Card title="Liste" icon="list">
+    **Liste** — eine Live-Tabelle aller auf der Anlage registrierten Fahrzeuge und Züge, die ihren Eigentümer und ob sie derzeit in Bewegung sind, zeigt. Verwenden Sie das Suchfeld, um nach Name oder Bediener zu filtern. Von jeder Zeile aus können Sie Funkchat an den Bediener dieses Fahrzeugs richten, einen Nothalt ausgeben oder eine Fahrpultübernahme anfordern.
+  </Card>
+
+  <Card title="Ansagen" icon="volume-high">
+    **Zugansagen** — ein Satz vorgefertigter Lautsprecher-Audioclips. Klicken Sie auf einen beliebigen Eintrag, um den Ton lokal auf Ihrem Gerät abzuspielen. Ein Lautsprechersymbol leuchtet neben dem Clip auf, der gerade abgespielt wird.
+  </Card>
+</CardGroup>
+
+## Eine Zugansage machen
+
+Zugansagen unterscheiden sich vom Funkchat: Sie sind vorgefertigte Audioclips, die lokal auf Ihrem Gerät abgespielt werden, um Bahnhofs-PA-Nachrichten zu simulieren. Die verfügbaren Clips sind in BigFred eingebaut und umfassen Bahnhofsansagen wie **Gleis 1 Güter**, **Abfahrt Głuszyca**, **Abfahrt Wrocław** und **Abfahrt Warszawa Centralna**. Um eine Ansage abzuspielen:
+
+1. Öffnen Sie das Panel **Ansagen** (oder Tab auf schmalen Bildschirmen).
+2. Klicken Sie auf die Ansage, die Sie abspielen möchten. BigFred spielt den Audioclip sofort auf Ihrem Gerät ab.
+3. Das Klicken auf denselben Eintrag, während er bereits abspielt, stoppt und startet ihn neu. Das Klicken auf einen anderen Eintrag stoppt den aktuellen Clip und startet den neuen.
+
+## Verwendung des Funkchats
+
+Das **Chat**-Panel zeigt die Historie funkartiger Phrasen-Nachrichten, die an oder von diesem Stellwerk gesendet wurden. Nachrichten verblassen leicht mit der Zeit, damit Sie sich auf den aktuellen Verkehr konzentrieren können.
+
+Um eine Nachricht zu senden, klicken Sie auf die **Antworten**-Taste (↩) auf einer beliebigen Nachrichtenzeile von einem anderen Bediener. Ein Phrasen-Picker-Dialog öffnet sich — wählen Sie die passende Funkphrase, fügen Sie optional eine kurze Freitextnotiz hinzu und senden Sie. Ihre Antwort ist direkt an diesen Bediener adressiert und auch für alle im Stellwerkschat sichtbar.
+
+BigFred spielt einen Funkton ab, wann immer eine neue eingehende Nachricht für Ihr Stellwerk ankommt. Wenn das Chat-Panel nicht sichtbar ist (Sie sind auf einem anderen Tab), akkumuliert sich ein Ungelesen-Nachrichten-Zähler, bis Sie zurückwechseln.
+
+## Ton-Benachrichtigungen
+
+BigFred spielt Audiofeedback für Stellwerksereignisse:
+
+| Ereignis | Ton |
+| --- | --- |
+| Eingehende Funknachricht empfangen | Funkton |
+| Zugansageclip abspielend | Der Clip selbst |
+
+Ihr Browser muss die Audiowiedergabe auf der BigFred-Seite zulassen, damit Töne funktionieren. Wenn Sie nichts hören, prüfen Sie, dass Ihr Browser Autoplay für diese Seite nicht blockiert hat.
+
+## Ein Stellwerk verlassen
+
+Klicken Sie jederzeit auf **Verlassen** im Stellwerkskopf, um die Besetzung freizugeben. Wenn Sie wegnavigieren, ohne auf Verlassen zu klicken — durch Drücken der Zurück-Taste, Schließen des Tabs oder Klicken eines Navigationslinks — wird BigFreds Navigations-Schutzdialog Sie um Bestätigung bitten. Das Bestätigen ruft sowohl Verlassen auf und schließt dann die Navigation ab. Das Abbrechen bringt Sie zur Stellwerksseite mit intakter Sitzung zurück.

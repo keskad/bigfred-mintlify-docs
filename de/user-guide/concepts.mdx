@@ -1,0 +1,95 @@
+---
+title: "BigFred Kernkonzepte: Anlagen, Fahrzeuge, Züge und mehr"
+sidebarTitle: "Konzepte"
+description: "Verstehen Sie Anlagen, Fahrzeuge, Züge, Zentralen, Stellwerke, Ausleihen und Benutzerrollen in BigFred — alles, was Sie vor Ihrer ersten Sitzung wissen müssen."
+---
+
+BigFred organisiert alles um eine kleine Anzahl von Konzepten, die eng mit dem Ablauf echter Modellbahnsitzungen übereinstimmen. Diese im Voraus zu verstehen, spart Ihnen Zeit und hilft Ihnen, das System optimal zu nutzen.
+
+<Accordion title="Anlagen">
+  Eine **Anlage** ist der Behälter der obersten Ebene für eine Modellsitzung. Sie fasst eine Reihe von Zentralen, Stellwerken und derzeit aktiven Bedienern zusammen. Sie wählen eine Anlage im Anmeldeformular, und Ihre Sitzung ist an diese Anlage gebunden, bis Sie sich abmelden.
+
+  Administratoren erstellen und verwalten Anlagen. Eine Anlage kann **gesperrt** werden, um sie aus dem Anmelde-Dropdown auszublenden — nützlich, wenn eine Anlage auf- oder abgebaut wird. Eine spezielle **System-Anlage** existiert immer als Notfall und kann nicht gelöscht werden.
+
+  Wenn Sie eine einmalige Heimsitzung fahren, verwenden Sie fast immer eine einzelne Anlage. Bei Clubveranstaltungen erstellt der Administrator typischerweise eine Anlage pro physischem Raum oder Modulgruppe.
+</Accordion>
+
+<Accordion title="Fahrzeuge">
+  Ein **Fahrzeug** ist eine einzelne Lokomotive, ein Triebwagen, ein motorisierter Wagen, ein Steuerwagen oder eine Draisine, die Sie in BigFred registrieren. Jedes Fahrzeug gehört Ihrem Konto und trägt eine **DCC-Adresse** — die Nummer, mit der die Zentrale Geschwindigkeits- und Funktionsbefehle an den Dekoder sendet.
+
+  - **Kurze Adressen** reichen von 1–127.
+  - **Lange Adressen** reichen von 128–9999.
+
+  Verwenden Sie den Bereich, der zur Programmierung Ihres Dekoders passt.
+
+  Fahrzeuge ohne DCC-Adresse heißen **Dummies** — sie können zu Verbänden und zur Anlagenliste zu Anzeigezwecken hinzugefügt werden, aber das Fahrpult sendet ihnen niemals DCC-Pakete. Ein Dummy ist nützlich für antriebslose Wagen, die als Satz mit einer Lokomotive fahren.
+
+  Ihre Fahrzeuge leben in **Meine Fahrzeuge**. Um eines auf einer Anlage zu fahren, fügen Sie es zuerst über die Seite **Flotte → Fahrzeuge** der Anlagenliste hinzu.
+</Accordion>
+
+<Accordion title="Züge (Verbände)">
+  Ein **Zug** ist eine geordnete Gruppe von zwei oder mehr Fahrzeugen, die als eine Einheit gefahren werden — was DCC einen Verband nennt. Wenn Sie den Geschwindigkeitsregler auf einem Zug bewegen, verteilt BigFred den Geschwindigkeitsbefehl an jedes Mitgliedsfahrzeug.
+
+  Jedes Mitglied im Verband kann individuell konfiguriert werden:
+
+  | Einstellung | Effekt |
+  | --- | --- |
+  | **Geschwindigkeits-Multiplikator** | Skaliert die Sollgeschwindigkeit für dieses Mitglied und kompensiert Dekoderunterschiede. |
+  | **Umgekehrt** | Fährt dieses Mitglied in der entgegengesetzten DCC-Richtung, für Rücken-an-Rücken-Kupplung. |
+  | **Startverzögerung** | Staffelt den Geschwindigkeitsbefehl, damit lange Verbände gleichmäßig beschleunigen. |
+
+  Erstellen und verwalten Sie Züge unter **Meine Züge**. Wie einzelne Fahrzeuge müssen Züge zur Anlagenliste hinzugefügt werden, bevor Sie sie fahren können.
+</Accordion>
+
+<Accordion title="Zentralen">
+  Eine **Zentrale** ist die physische DCC-Hardware, die Pakete auf das Gleis sendet. BigFred unterstützt drei Familien:
+
+  | Typ | Wie sie sich verbindet |
+  | --- | --- |
+  | **Roco / Fleischmann Z21** | UDP über WLAN oder kabelgebundenes LAN |
+  | **LocoNet (seriell)** | USB-zu-seriell-Adapter (z.B. Digitrax PR3, MS100) |
+  | **LocoNet (TCP)** | Netzwerk-Gateway wie JMRI oder lbserver-Brücke |
+
+  Eine Anlage kann mehrere Zentralen gleichzeitig angeschlossen haben — zum Beispiel eine Z21 für eine Modulgruppe und eine LocoNet-Brücke für eine andere. Wenn Sie das Fahrpult öffnen, wählen Sie, über welche Zentrale Sie fahren.
+
+  Jede Zentrale kann auch für **eingehende externe Fahrpultverbindungen** konfiguriert werden: Physische Z21-Handregler können sich über UDP verbinden, und WiThrottle-kompatible Apps können sich über TCP verbinden. Ihr Administrator aktiviert und konfiguriert diese eingehenden Server pro Zentrale.
+
+  Zentralen werden von Administratoren unter **Admin → Zentralen** konfiguriert.
+</Accordion>
+
+<Accordion title="Stellwerke">
+  Ein **Stellwerk** repräsentiert ein logisches Stellwerk — einen Bahnhofsknoten, eine Weichenverbindung oder jeden Einfahrtspunkt, an dem Zugbewegungen koordiniert werden müssen. Höchstens ein Bediener besetzt ein Stellwerk zur gleichen Zeit.
+
+  Wenn Sie einem Stellwerk **beitreten**, werden Sie sein Stellwerker für diese Sitzung. Fahrer, die in Ihren Block einfahren wollen, funken Sie über den Chat-Kanal des Stellwerks an, und Sie überwachen ihre Bewegungen. Wenn Sie das Stellwerk verlassen, wird die Besetzung freigegeben und ein anderer Bediener kann übernehmen.
+
+  Sie können alle Stellwerke und ihre aktuellen Besetzer auf der **Dashboard-Startseite** sehen. Klicken Sie auf eine beliebige Stellwerkszeile, um es zu betreten.
+</Accordion>
+
+<Accordion title="Ausleihen">
+  Eine **Ausleihe** lässt Sie vorübergehend Fahrrechte für eines Ihrer Fahrzeuge oder Züge an einen anderen Bediener — den Ausleiher — abtreten. Das Fahrzeug bleibt in Ihrem Besitz, aber das Fahrpult des anderen Bedieners kann es für die Dauer der Ausleihe steuern.
+
+  Wenn Sie eine Ausleihe erstellen, können Sie optional eine **Geschwindigkeitsbegrenzung** (als Prozentsatz der Maximalgeschwindigkeit) setzen, um den Ausleiher davon abzuhalten, Ihr Modell zu überdrehen.
+
+  Ausleihen erscheinen unter **Ausleihen** in der Navigation. Sie können eine Ausleihe jederzeit widerrufen.
+</Accordion>
+
+<Accordion title="Rollen">
+  BigFred hat zwei dauerhafte Kontenrollen:
+
+  | Rolle | Was sie tun können |
+  | --- | --- |
+  | **Fahrer** | Fahrzeuge registrieren, auf Anlagen fahren, Stellwerken beitreten, Ausleihen erstellen. |
+  | **Admin** | Alles, was ein Fahrer tun kann, plus Anlagen, Benutzer, Zentralen und Stellwerke verwalten. |
+
+  Es gibt auch eine anlagenbezogene **Stellwerker**-Rolle. Administratoren können die Stellwerker-Rolle bestimmten Benutzern auf einer Anlage dauerhaft gewähren. Benutzer können sich auch selbst innerhalb einer Anlage zum Stellwerker befördern, indem sie die Admin-PIN der Anlage eingeben — dies ist eine dauerhafte Gewährung für diese Anlage, kein zeitliches Fenster.
+
+  **Temporäre Admin-Erhöhung (sudo)** erlaubt einem Fahrer, eine einmalige Admin-Aktion ohne dauerhafte Rolleänderung durchzuführen. Sie geben die Admin-PIN der Anlage ein, und BigFred erhöht Sie für **2 Minuten** zum Admin. Nach Ablauf des Fensters kehrt Ihre Rolle automatisch zu Fahrer zurück. Verwenden Sie dies, um zum Beispiel mitten in der Sitzung eine Zentrale hinzuzufügen, ohne eine separate Admin-Anmeldung zu benötigen.
+</Accordion>
+
+<Accordion title="DCC-Adresspool">
+  Jedes Benutzerkonto hat einen **DCC-Adresspool** — einen oder mehrere Adressbereiche, die der Administrator Ihnen zuteilt. Wenn Sie ein Fahrzeug registrieren, prüft BigFred, dass die eingegebene DCC-Adresse innerhalb Ihres Pools liegt. Wenn nicht, wird die Registrierung abgelehnt.
+
+  Dies verhindert Adresskonflikte zwischen Bedienern auf geteilten Anlagen. Administratoren setzen und passen Pools über die Benutzerverwaltung an (**Admin → Benutzer**). Sie können Ihre eigene Poolzuteilung unter **Konto → Profil** sehen.
+
+  Dummy-Fahrzeuge (ohne DCC-Adresse) umgehen die Poolüberprüfung vollständig.
+</Accordion>

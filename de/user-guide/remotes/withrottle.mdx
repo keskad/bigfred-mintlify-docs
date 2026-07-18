@@ -1,0 +1,89 @@
+---
+title: "Kopplung einer WiThrottle- oder Engine Driver-App mit BigFred"
+sidebarTitle: "WiThrottle"
+description: "Verbinden Sie WiThrottle, Engine Driver oder jede WiThrottle-kompatible App über TCP mit BigFred und koppeln Sie sie mit Fahrzeugen in Ihrer BigFred-Liste."
+---
+
+Wenn Sie es vorziehen, von Ihrem Telefon aus mit einer dedizierten Fahrpult-App zu fahren, ist BigFreds WiThrottle-Server für Sie da. Richten Sie eine beliebige WiThrottle-kompatible App auf BigFred, wählen Sie die Kopplungs-Wachposten-Lokomotive, und Ihre App-Sitzung wird mit Ihrem BigFred-Konto verknüpft — was Ihnen Zugriff auf Ihre gesamte Liste über eine berührungsoptimierte Oberfläche gibt.
+
+## Kompatible Apps
+
+Jede App, die das WiThrottle-TCP-Protokoll implementiert, funktioniert, einschließlich:
+
+- **WiThrottle** (iOS)
+- **Engine Driver** (Android)
+- Andere iOS- und Android-Apps, die WiThrottle-Protokollunterstützung bewerben
+
+## Bevor Sie beginnen
+
+- Ihr Telefon oder Tablet muss im **gleichen WLAN-Netzwerk** wie der BigFred-Server sein.
+- Ihr Administrator muss den **WiThrottle-Server** auf der Zentrale, die Sie verwenden möchten, aktiviert haben. Wenn die Zentrale nicht im Dropdown Externe Handregler erscheint, bitten Sie ihn, sie unter **Admin → Zentralen** einzuschalten.
+
+## Wie die Kopplung funktioniert
+
+BigFred verwendet eine **Wachposten-Lokomotive** als Kopplungsauslöser. Bis Ihre App-Sitzung mit einem BigFred-Konto gekoppelt ist, präsentiert BigFred einen einzelnen Eintrag in der Lokliste der App — einen Platzhalter namens **"Mit BigFred koppeln"** an der konfigurierten Wachposten-DCC-Adresse (Standard: Adresse **3**). Wenn Sie diese Adresse in Ihrer App wählen, erkennt BigFred die Auswahl als Kopplungsabsicht und verknüpft die TCP-Sitzung mit Ihrem Konto.
+
+Nach der Kopplung ersetzt BigFred den Wachposten durch Ihre tatsächliche Liste, und Sie können jedes Fahrzeug fahren, auf das Sie Zugriff haben.
+
+## Ihre App koppeln
+
+<Steps>
+  <Step title="Öffnen Sie die Seite Externe Handregler und starten Sie die Kopplung">
+    Navigieren Sie in BigFred zu **Externe Handregler** im oberen Menü. Wählen Sie die Zentrale, die Sie verwenden möchten, aus dem Dropdown. Wenn die Zentrale sowohl Z21 als auch WiThrottle aktiviert hat, klicken Sie auf den Tab **WiThrottle**.
+
+    Wählen Sie optional, welche Fahrzeuge die App steuern darf:
+
+    - Schalten Sie **Alle Fahrzeuge zulassen** ein, um der App Zugriff auf Ihre gesamte Liste zu geben, oder
+    - Geben Sie Fahrzeugnamen im Feld **Fahrzeuge** ein, um den Zugriff auf einen bestimmten Satz zu beschränken.
+
+    Setzen Sie den Wert **Handregler-Bremssekunden**, wenn Sie einen längeren oder kürzeren Leerlauf-Timeout wünschen (6–60 Sekunden).
+
+    Klicken Sie auf **Kopplung generieren**.
+  </Step>
+  <Step title="Notieren Sie die Serverdetails und Kopplungsadresse">
+    BigFred tritt in den Kopplungsmodus und zeigt an:
+
+    - Die **Server-IP-Adresse** und **Port** zur Eingabe in Ihrer App (Standardport: `12090`)
+    - Die **Wachposten-DCC-Adresse** zur Auswahl, wenn gefragt (Standard: `3`)
+    - Einen Countdown, der zeigt, wie lange das Kopplungsfenster geöffnet bleibt (fünf Minuten)
+
+    Halten Sie diesen Bildschirm sichtbar, während Sie Ihre App konfigurieren.
+  </Step>
+  <Step title="Verbinden Sie Ihre App mit BigFred">
+    Öffnen Sie Ihre WiThrottle-kompatible App und navigieren Sie zu ihrem Server-Verbindungsbildschirm. Geben Sie ein:
+
+    - **Serveradresse** — die auf der BigFred-Seite Externe Handregler angezeigte IP-Adresse
+    - **Port** — `12090` (oder der benutzerdefinierte Port, den Ihr Administrator konfiguriert hat)
+
+    Verbinden. Die App stellt eine TCP-Verbindung zu BigFred her und präsentiert Ihnen den Lok-Auswahlbildschirm.
+  </Step>
+  <Step title="Wählen Sie die Kopplungs-Wachposten-Lokomotive">
+    In der Lokliste Ihrer App sehen Sie einen einzelnen Eintrag: **"Mit BigFred koppeln"**. Wählen Sie ihn (die Adresse entspricht der in BigFred angezeigten Wachposten-Adresse, zum Beispiel `3`).
+
+    BigFred erkennt die Auswahl und koppelt die Sitzung sofort mit Ihrem Konto. Der Status-Chip auf der Seite Externe Handregler wechselt zu **Gekoppelt**.
+  </Step>
+  <Step title="Fahren Sie Ihre gelisteten Fahrzeuge">
+    Ihre App ist nun gekoppelt. BigFred aktualisiert die Lokliste in Ihrer App, um die Fahrzeuge in Ihrer Liste anzuzeigen. Wählen Sie ein beliebiges Fahrzeug, um mit dem Fahren zu beginnen — Geschwindigkeits-, Richtungs- und Funktionsbefehle fließen durch BigFred zum DCC-Bus.
+  </Step>
+</Steps>
+
+## Puls und Leerlaufbremse
+
+WiThrottle-Clients müssen einen periodischen Puls senden, um die Sitzung am Leben zu halten. BigFred bewirbt standardmäßig ein Pulsfenster von **10 Sekunden** — die meisten Apps senden ihren Puls automatisch, und Sie müssen nichts tun. Wenn die App aufhört, Pulse zu senden (zum Beispiel, weil sie im Hintergrund ist oder WLAN ausfällt), bremst BigFred die Lokomotive und markiert die Sitzung als Leerlauf-gebremst nach dem konfigurierten Timeout.
+
+<Warning>
+  Das Hintergrundlassen Ihrer Fahrpult-App kann ihre Netzwerkaktivität suspendieren, was die Leerlaufbremse auslöst. Halten Sie die App während des Fahrens im Vordergrund.
+</Warning>
+
+## Entkoppeln
+
+Um Ihre WiThrottle-Sitzung zu beenden:
+
+- **Von BigFred**: Navigieren Sie zu **Externe Handregler**, suchen Sie Ihre Sitzung und klicken Sie auf **Entkoppeln**, **oder**
+- **Von der App**: Trennen Sie sich in den Einstellungen Ihrer WiThrottle-App vom Server.
+
+Beide Aktionen geben den Fahrpult-Slot frei und die Lokomotive erhält keine Befehle mehr von der App.
+
+<Tip>
+  Nach der Kopplung können Sie direkt aus der Lokliste Ihrer App zu einem beliebigen Fahrzeug in Ihrer BigFred-Liste wechseln — Sie müssen nicht zurück zur Web-UI von BigFred gehen. BigFred hält die Liste synchron mit dem, was die App sieht.
+</Tip>

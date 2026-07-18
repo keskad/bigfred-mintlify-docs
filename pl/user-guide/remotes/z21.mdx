@@ -1,0 +1,87 @@
+---
+title: "Parowanie multi-myszy Roco Z21 lub WLANmaus z BigFred"
+sidebarTitle: "Pulpity Z21"
+description: "Podłącz multi-mysz Roco Z21, WLANmaus lub zgodny pulpit Z21 UDP do BigFreda po UDP i sparuj go z pojazdem z listy."
+---
+
+Jeżeli masz fizyczny pulpit Roco lub Fleischmann, możesz skierować go na BigFreda zamiast na sprzętową bazę Z21. BigFred działa jako centrala Z21 przez UDP, a po sparowaniu Twój pulpit steruje lokomotywą z Twojej listy BigFred — z pełną ochroną hamulca bezczynności.
+
+## Zgodny sprzęt
+
+Działa każdy pulpit mówiący protokołem Roco Z21 LAN po UDP, w tym:
+
+- Roco Z21 multi-mouse
+- Roco WLANmaus
+- pulpit Roco Z21 start
+- aplikacje i oprogramowanie firm trzecich implementujące protokół Z21 UDP
+
+## Zanim zaczniesz
+
+- Twój pulpit i serwer BigFred muszą być w **tej samej sieci Wi-Fi**.
+- Administrator musi włączyć **serwer Z21** na centrali, której chcesz użyć. Jeśli centrala nie pojawia się na liście Zdalne pulpity, poproś administratora o włączenie jej w **Admin → Centrale sterujące**.
+
+## Parowanie pulpitu
+
+<Steps>
+  <Step title="Otwórz stronę Zdalne pulpity i rozpocznij parowanie">
+    W BigFredzie przejdź do **Zdalne pulpity** w górnym menu. Wybierz centralę, której chcesz użyć, z listy rozwijanej. Jeśli centrala ma włączone zarówno Z21, jak i WiThrottle, kliknij zakładkę **Z21**.
+
+    Opcjonalnie wybierz, które pojazdy może sterować pulpit:
+
+    - Przełącz **Zezwalaj na wszystkie pojazdy**, aby dać pulpitowi dostęp do całej listy, lub
+    - Wpisz nazwy pojazdów w polu **Pojazdy**, aby ograniczyć dostęp do konkretnego zestawu.
+
+    Ustaw wartość **Sekundy hamowania pulpitu**, jeśli chcesz dłuższy lub krótszy limit bezczynności (6–60 sekund).
+
+    Kliknij **Generuj parowanie**.
+  </Step>
+  <Step title="Zapisz kod parowania">
+    BigFred wchodzi w tryb parowania i wyświetla kod parowania w formacie:
+
+    ```text
+    CV3=122 + CV4=145
+    or  F1 F2 F2 F1 F4 F5
+    ```
+
+    Kod jest pokazany zarówno jako para CV3/CV4, jak i równoważna sekwencja klawiszy funkcyjnych. Masz **pięć minut** zanim okno parowania wygaśnie.
+
+    <Note>
+      Jeśli administrator włączył **przyklejanie IP** na tej centrali, każde połączenie z Twojego adresu IP jest automatycznie parowane bez wymagania wprowadzenia kodu. W takim przypadku BigFred potwierdza parowanie, gdy tylko pulpit się połączy.
+    </Note>
+  </Step>
+  <Step title="Skonfiguruj ustawienia sieciowe pulpitu">
+    Na pulpicie Z21 przejdź do jego ustawień sieciowych lub centrali i wprowadź:
+
+    - **Adres IP** — adres IP serwera BigFred w Twojej sieci lokalnej
+    - **Port** — `21105` (lub własny port skonfigurowany przez administratora)
+
+    Zapisz ustawienia. Dokładna ścieżka menu zależy od modelu pulpitu — sprawdź instrukcję pulpitu, jeśli nie jesteś pewien, gdzie ją znaleźć.
+  </Step>
+  <Step title="Wprowadź kod parowania na pulpicie">
+    Po połączeniu pulpitu z BigFredem, pulpit poprosi Cię o kod parowania. Wprowadź wartości **CV3** i **CV4** pokazane w BigFredzie lub użyj równoważnej sekwencji klawiszy funkcyjnych wyświetlonej na ekranie.
+
+    BigFred rozpoznaje kod i wiąże sesję pulpitu z Twoim kontem. Znacznik statusu na stronie Zdalne pulpity zmienia się na **Sparowany**.
+  </Step>
+  <Step title="Wybierz lokomotywę i jedź">
+    Twój pulpit jest teraz sparowany. Wybierz dowolną lokomotywę z listy adresów pulpitu — BigFred skieruje ją do odpowiedniego pojazdu na Twojej liście. Polecenia prędkości, kierunku i funkcji przepływają przez BigFreda do magistrali DCC.
+  </Step>
+</Steps>
+
+## Wygasanie sesji i hamulec bezczynności
+
+Twoja sesja pulpitu jest ważna tak długo, jak pulpit wysyła ruch UDP. Jeżeli pulpit pozostaje bezczynny dłużej niż skonfigurowane **sekundy hamowania pulpitu**, BigFred hamuje lokomotywę i oznacza sesję jako zahamowaną z powodu bezczynności. Aby wznowić, połącz ponownie swój pulpit i powtórz proces parowania.
+
+<Warning>
+  Wyjście poza zasięg Wi-Fi lub przełączenie na inną sieć uruchomi hamulec bezczynności. BigFred doprowadza lokomotywę do kontrolowanego zatrzymania.
+</Warning>
+
+Jeśli włączone jest przyklejanie IP, BigFred pokazuje przybliżony czas wygaśnięcia sesji w tabeli Połączeni klienci. Gdy ten czas minie, sesja jest czyszczona i będziesz musiał sparować ponownie.
+
+## Rozparowywanie
+
+Aby zakończyć sesję pulpitu ręcznie:
+
+- Na stronie **Zdalne pulpity** kliknij **Rozpar** w trakcie aktywnej sesji, **lub**
+- Znajdź swój wpis w tabeli **Połączeni klienci** i kliknij **Rozpar** obok niego.
+
+BigFred natychmiast zwalnia slot sterownika pulpitu, a lokomotywa przestaje odbierać polecenia od tego pulpitu.

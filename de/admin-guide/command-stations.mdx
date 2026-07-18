@@ -1,0 +1,152 @@
+---
+title: "Hinzufügen und Konfigurieren von DCC-Zentralen in BigFred"
+sidebarTitle: "Zentralen"
+description: "Verbinden Sie BigFred mit einer Z21-, LocoNet-Seriell- oder LocoNet-TCP-Zentrale. Setzen Sie die Verbindungs-URI, Geschwindigkeitsschritte, Totmann-Timing und Handregler-Server."
+---
+
+Eine **Zentrale** in BigFred repräsentiert eine physische DCC-Zentrale — das Gerät, das tatsächlich Strom und Signale auf die Schienen bringt. BigFred verbindet sich mit jeder Zentrale über eine typisierte Verbindungs-URI und führt einen dedizierten Hintergrundprozess dafür aus. Bevor Bediener Lokomotiven fahren können, müssen Sie mindestens eine Zentrale hinzufügen und sie einer Anlage zuweisen.
+
+Gehen Sie zu **Admin → Zentralen**, um alle Zentralen im Katalog zu sehen. Die Tabelle zeigt den Namen, Typ, Verbindungs-URI, Geschwindigkeitsschritte, Timing-Einstellungen jeder Station und ob der Z21-Handregler-Server aktiviert ist.
+
+## Eine Zentrale hinzufügen
+
+Navigieren Sie zu **Admin → Zentralen** und klicken Sie auf **Neue Zentrale**. Füllen Sie die unten beschriebenen Felder aus und klicken Sie dann auf **Erstellen**.
+
+Weisen Sie die Zentrale nach dem Erstellen einer oder mehreren Anlagen unter **Admin → Anlagen → bearbeiten → Zentralen** zu.
+
+## Unterstützte Typen und Verbindungs-URIs
+
+BigFred unterstützt drei Arten von Zentralen. Wählen Sie die Art, die Ihrer Hardware entspricht, und geben Sie die entsprechende Verbindungs-URI ein.
+
+### Z21 (Roco / Fleischmann)
+
+Wählen Sie **Z21** für jede Roco- oder Fleischmann-Z21-Zentrale, die über Ihr lokales Netzwerk verbunden ist.
+
+**URI-Format:** `udp://<host>:<port>`
+
+Der Port ist standardmäßig **21105**, wenn Ihre Z21 die Werkseinstellung verwendet.
+
+```text
+udp://192.168.0.111:21105
+```
+
+Finden Sie die Host-Adresse auf dem Z21-Aufkleber oder in der DHCP-Tabelle Ihres Routers. Kopieren Sie sie in das URI-Feld und speichern Sie.
+
+### LocoNet Seriell
+
+Wählen Sie **LocoNet Seriell**, um über einen USB- oder seriellen Adapter zu verbinden (zum Beispiel einen Digitrax PR3 oder MS100).
+
+**URI-Format:** `serial://<device>:<baud>`
+
+```text
+serial:///dev/ttyUSB0:57600
+```
+
+Verwenden Sie `autodetect` als Gerätenamen, wenn BigFred den ersten verfügbaren seriellen Port automatisch wählen soll:
+
+```text
+serial://autodetect:57600
+```
+
+Die Baudrate ist für LocoNet-Adapter fast immer `57600` — prüfen Sie die Dokumentation Ihres Adapters, wenn Sie unsicher sind.
+
+### LocoNet TCP
+
+Wählen Sie **LocoNet TCP**, um mit einem LocoNet-Gateway über das Netzwerk zu verbinden (zum Beispiel JMRI oder ein lbserver).
+
+Zwei Wire-Formate werden unterstützt:
+
+| URI-Schema | Protokoll |
+| --- | --- |
+| `tcp://<host>:<port>` | Rohes binäres LocoNet über TCP |
+| `lbserver://<host>:<port>` | ASCII LoconetOverTcp / LbServer |
+
+```text
+tcp://192.168.0.50:1234
+lbserver://192.168.0.50:1235
+```
+
+Verwenden Sie `tcp://` bei Verbindung zu einem rohen binären Gateway und `lbserver://` bei Verbindung zu einem JMRI-LocoNet-over-TCP-Server oder einer eigenständigen lbserver-Instanz.
+
+## Konfigurationsreferenz
+
+### Kerneinstellungen
+
+| Feld | Standard | Beschreibung |
+| --- | --- | --- |
+| **Name** | — | Ein menschenlesbares Label, das im Katalog und in Anlagen angezeigt wird. Erforderlich. |
+| **Art** | — | Der Zentralentyp: `Z21`, `LocoNet Seriell` oder `LocoNet TCP`. Erforderlich. |
+| **Verbindungs-URI** | — | Die oben beschriebene typspezifische URI. |
+| **Geschwindigkeitsschritte** | 128 | Die an Dekoder gesendete DCC-Geschwindigkeitsschrittzahl: `14`, `28` oder `128`. |
+
+<Note>
+  Verwenden Sie **128 Geschwindigkeitsschritte** für alle modernen Dekoder. Wählen Sie 28 oder 14 nur, wenn Sie sehr alte Dekoder betreiben, die den 128-Schritt-Modus nicht unterstützen.
+</Note>
+
+### Timing / Totmann-Einstellungen
+
+Diese Einstellungen kontrollieren, wie BigFred Client-Verbindungen überwacht und Nothalts anwendet. Die Standards sind für die meisten Installationen angemessen — ändern Sie sie nur, wenn Sie einen bestimmten Grund haben.
+
+| Feld | Standard | Beschreibung |
+| --- | --- | --- |
+| **Puls-Intervall (s)** | 2 | Wie oft BigFred einen Keep-Alive-Ping an verbundene Bediener-Clients sendet. |
+| **Totmann-Timeout (s)** | 6 | Wenn die Verbindung eines Clients so lange still ist, wendet BigFred einen Nothalt auf die Lokomotiven dieses Clients an. Muss größer als das Puls-Intervall sein. |
+| **Abfrageintervall (ms)** | 0 (Daemon-Standard) | Wie oft BigFred die Zentrale nach Status-Updates abfragt, für Treiber, die keine Push-Benachrichtigungen senden. `0` verwendet den eingebauten Standard des Daemons (~750 ms). |
+
+### Leerlauf-Timeout
+
+| Feld | Standard | Beschreibung |
+| --- | --- | --- |
+| **Leerlauf-Timeout (s)** | 60 | Wie lange eine Ferngesteuerte-Handregler-Sitzung im Leerlauf sein darf, bevor BigFred ihren Slot automatisch freigibt. Auf `0` setzen, um automatische Leerlauffreigabe zu deaktivieren. |
+
+### Boot-Halt
+
+| Feld | Standard | Beschreibung |
+| --- | --- | --- |
+| **Boot-Halt** | Aus | Wenn aktiviert, sendet BigFred nach dem Start einmal Geschwindigkeit 0 an jede Lokomotive in der Liste. Nützlich zur Wiederherstellung von einem unsauberen Herunterfahren. |
+
+### LocoNet-Slot-Budget (nur LocoNet-Stationen)
+
+| Feld | Standard | Beschreibung |
+| --- | --- | --- |
+| **Max. LocoNet-Slots** | 80 | Die maximale Anzahl von LocoNet-Hardware-Slots, die BigFred auf dieser Station leasen darf. Die physikalische Obergrenze ist 117 Slots; niedriger einstellen, um Puffer für Nicht-BigFred-Geräte zu lassen, die den Bus teilen. |
+
+## Z21-Handregler-Server (optional)
+
+Aktivieren Sie dies, wenn Sie möchten, dass Z21-kompatible physische Handregler (wie die Roco multiMaus oder Z21-App) sich direkt mit BigFred verbinden und Lokomotiven aus der Anlagenliste steuern.
+
+| Feld | Standard | Beschreibung |
+| --- | --- | --- |
+| **Z21-Handregler-Server** | Aus | Aktiviert einen eingehenden Z21-UDP-Server auf dieser Zentrale. Handregler verbinden sich mit der IP von BigFred auf Port **21105**. |
+| **IP-Klebrigkeit** | Aus | Wenn aktiviert, werden Handregler-Sitzungen nur nach Client-IP-Adresse verschlüsselt, sodass eine UDP-Portänderung beim erneuten Verbinden die gekoppelte Sitzung nicht trennt. |
+
+<Note>
+  Der Z21-Handregler-Server hört auf dem Standardport 21105. Stellen Sie sicher, dass kein anderer Dienst auf der gleichen Maschine diesen Port verwendet, bevor Sie ihn aktivieren.
+</Note>
+
+## WiThrottle-Server (optional)
+
+Aktivieren Sie dies, wenn Sie möchten, dass WiThrottle-kompatible Apps (wie Engine Driver auf Android oder WiThrottle auf iOS) sich über TCP mit BigFred verbinden.
+
+| Feld | Standard | Beschreibung |
+| --- | --- | --- |
+| **WiThrottle-Server** | Aus | Aktiviert einen eingehenden WiThrottle-TCP-Server auf dieser Zentrale. Clients verbinden sich mit der IP von BigFred auf Port **12090**. |
+
+<Note>
+  Wenn Sie einen Handregler-Server (Z21 oder WiThrottle) auf einer Zentrale deaktivieren, die ihn zuvor aktiviert hatte, werden alle derzeit verbundenen Handregler getrennt. BigFred zeigt eine Warnung im Bearbeitungsdialog an, wenn diese Situation zutrifft.
+</Note>
+
+## Zuweisung einer Zentrale zu einer Anlage
+
+Das Erstellen einer Zentrale fügt sie dem globalen Katalog hinzu, treibt aber nicht automatisch eine Anlage an. Sie müssen sie explizit zuweisen:
+
+1. Gehen Sie zu **Admin → Anlagen**.
+2. Klicken Sie auf das Bearbeitungssymbol der Zielanlage.
+3. Fügen Sie die Zentrale aus der Mehrfachauswahl **Zentralen** hinzu.
+4. Klicken Sie auf **Speichern**.
+
+Eine Zentrale kann mehreren Anlagen zugewiesen werden, und eine Anlage kann mehrere Zentralen verwenden.
+
+## Eine Zentrale löschen
+
+Klicken Sie auf das **rote Mülleimersymbol** auf der Zeile einer Zentrale und bestätigen Sie. Dies entfernt die Zentrale aus dem Katalog und stoppt ihren Hintergrundprozess. Alle Bediener-Sitzungen, die diese Station verwenden, werden getrennt. Entfernen Sie die Zentrale aus allen Anlagen, bevor Sie sie löschen.

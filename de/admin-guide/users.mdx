@@ -1,0 +1,96 @@
+---
+title: "Verwaltung von Benutzerkonten in der BigFred Admin-Konsole"
+sidebarTitle: "Benutzer"
+description: "Erstellen, bearbeiten und deaktivieren Sie BigFred-Benutzerkonten. Weisen Sie Rollen zu, setzen Sie numerische PINs und konfigurieren Sie DCC-Adresspools für jeden Bediener."
+---
+
+Die Seite **Admin → Benutzer** ist Ihre zentrale Anlaufstelle, um zu steuern, wer sich bei BigFred anmelden kann und welche DCC-Adressen sie zum Registrieren von Fahrzeugen verwenden dürfen. Jedes Konto, das Sie hier sehen, entspricht einem einzelnen Bediener — Sie können Konten aus einer Tabelle erstellen, bearbeiten, deaktivieren und löschen, ohne die Seite zu verlassen.
+
+## Die Benutzertabelle
+
+Öffnen Sie **Admin → Benutzer**, um alle Konten zu sehen. Jede Zeile zeigt:
+
+| Spalte | Bedeutung |
+| --- | --- |
+| **Login / Organisation** | Der Login-Name (für die Anmeldung verwendet) plus der optionale Organisationsname. Ihre eigene Zeile ist mit **Sie** markiert. |
+| **Rolle** | `Fahrer` für reguläre Bediener, `Admin` für Administratoren. |
+| **DCC-Pool** | Eine Zusammenfassung der diesem Benutzer zugewiesenen Adressbereiche (z.B. `50–99, 3001–3010`). Ein Bindestrich (`—`) bedeutet, dass kein Pool gesetzt ist und der Benutzer keine DCC-Fahrzeuge registrieren kann. |
+| **Status** | `Aktiv` (grün) oder `Inaktiv` (bernstein). |
+
+## Einen Benutzer erstellen
+
+<Steps>
+  <Step title="Öffnen Sie den Erstellungsdialog">
+    Klicken Sie auf **Neuer Benutzer** (die blaue Taste oben rechts auf der Benutzerseite).
+  </Step>
+  <Step title="Setzen Sie den Login-Namen">
+    Geben Sie ein **Login** ein — dies ist die Kennung, die der Bediener bei der Anmeldung eingibt. Es muss 1–32 Zeichen enthalten und darf nur Buchstaben, Ziffern, Punkte, Unterstriche und Bindestriche enthalten (`A–Z a–z 0–9 . _ -`).
+  </Step>
+  <Step title="Setzen Sie optional einen Organisationsnamen">
+    Das Feld **Organisation** ist ein optionaler Club- oder Organisationsname (maximal 128 Zeichen). Wenn gesetzt, zeigt BigFred ihn zusammen mit dem Login-Namen überall in der Oberfläche an. Leer lassen, wenn der Login-Name allein ausreicht.
+  </Step>
+  <Step title="Wählen Sie eine Rolle">
+    Wählen Sie **Fahrer** für einen regulären Bediener oder **Admin**, um vollen Zugriff auf die Admin-Panels zu gewähren. Siehe [Rollen](#rollen) unten für Details.
+  </Step>
+  <Step title="Setzen Sie eine initiale PIN">
+    Geben Sie eine numerische PIN ein (4–12 Ziffern). Dies ist das Passwort des Bedieners für die Anmeldung. Sie können diese PIN dem Bediener mitteilen — er kann sie später unter **Konto → Passwort ändern** ändern.
+  </Step>
+  <Step title="Konfigurieren Sie den DCC-Adresspool">
+    Fügen Sie mindestens einen Adressbereich unter **DCC-Adresspool** hinzu. Geben Sie eine **Von**- und **Bis**-Adresse ein (beide inklusive, gültiger Bereich 1–9999). Zum Beispiel gewährt `50` bis `99` dem Bediener die Adressen 50 bis 99. Sie können mehrere Bereiche mit **\+ Bereich hinzufügen** hinzufügen.
+
+    Ein Benutzer ohne konfigurierten Pool kann sich anmelden, aber keine DCC-adressierten Fahrzeuge registrieren.
+  </Step>
+  <Step title="Speichern">
+    Klicken Sie auf **Erstellen**. Das neue Konto erscheint sofort in der Tabelle.
+  </Step>
+</Steps>
+
+## Einen Benutzer bearbeiten
+
+Klicken Sie auf das **Bleistiftsymbol** auf einer beliebigen Zeile, um den Bearbeitungsdialog zu öffnen. Sie können Login-Namen, Organisationsnamen, Rolle und DCC-Pool jederzeit ändern.
+
+**PIN-Rotation:** Das PIN-Feld im Bearbeitungsdialog ist standardmäßig leer. Lassen Sie es leer, um die aktuelle PIN des Benutzers unverändert zu lassen. Geben Sie nur dann eine neue PIN ein, wenn Sie seine Zugangsdaten zurücksetzen müssen — zum Beispiel, wenn er ausgesperrt ist. Erinnern Sie den Bediener daran, dass nur er selbst seine eigene PIN über **Konto → Passwort ändern** ändern kann; Sie als Admin können seine aktuelle PIN nicht sehen.
+
+## DCC-Adresspools
+
+Jeder Benutzer benötigt einen oder mehrere Adressbereiche, die definieren, welche DCC-Adressen er zum Registrieren von Fahrzeugen verwenden darf. Bereiche werden im Erstellungs- oder Bearbeitungsdialog unter **DCC-Adresspool** gesetzt.
+
+- Bereiche sind inklusive: `Von 100, Bis 199` deckt Adressen 100, 101, …, 199 ab.
+- Sie können mehrere nicht zusammenhängende Bereiche einem einzelnen Benutzer gewähren (z.B. `50–99` und `3001–3010`).
+- Der gültige Adressraum ist 1–9999.
+- Fahrzeuge ohne DCC-Adresse (Nicht-DCC-Dummy-Einträge) sind von Pool-Prüfungen befreit.
+
+Wenn der Pool eines Benutzers eine Adresse nicht abdeckt, die er zu registrieren versucht, lehnt BigFred die Registrierung ab.
+
+## Benutzer deaktivieren und reaktivieren
+
+Deaktivierung ist der empfohlene Weg, um den Zugriff vorübergehend zu suspendieren, ohne Fahrzeuge und Züge des Benutzers zu verlieren.
+
+- Klicken Sie auf das **Schlosssymbol** auf der Zeile eines aktiven Benutzers und bestätigen Sie den Dialog. Der Status wechselt zu **Inaktiv** (bernstein).
+- Ein deaktiviertes Konto kann sich nicht anmelden. Bestehende Sitzungen, die bereits im Gange waren, laufen weiter, bis sie natürlich ablaufen.
+- Um den Zugriff wiederherzustellen, klicken Sie auf das **Entsperrsymbol** auf der Zeile eines inaktiven Benutzers und bestätigen Sie. Das Konto kehrt sofort zu **Aktiv** zurück.
+
+<Note>
+  Sie können Ihr eigenes Konto nicht deaktivieren oder löschen, während Sie angemeldet sind. BigFred verhindert Selbst-Aussperrung — die relevanten Tasten sind auf Ihrer eigenen Zeile deaktiviert.
+</Note>
+
+## Benutzer löschen
+
+<Warning>
+  **Löschung ist permanent.** Das Löschen eines Benutzers entfernt sein Konto und alle seine registrierten Fahrzeuge und Züge. Dies kann nicht rückgängig gemacht werden. Wenn Sie nicht sicher sind, dass der Bediener und seine Daten nicht mehr benötigt werden, **deaktivieren Sie stattdessen das Konto**.
+
+  BigFred lehnt die Löschung ab, wenn der Benutzer noch Fahrzeuge oder Züge in aktiver Nutzung besitzt — der Fehler erscheint inline im Bestätigungsdialog.
+</Warning>
+
+Um einen Benutzer zu löschen, klicken Sie auf das **rote Mülleimersymbol** auf seiner Zeile und bestätigen Sie. Die Lösch-Taste Ihrer eigenen Zeile ist deaktiviert, um versehentliche Selbstentfernung zu verhindern.
+
+## Rollen
+
+BigFred hat zwei zuweisbare Rollen:
+
+| Rolle | Zugriff |
+| --- | --- |
+| **Fahrer** | Regulärer Bediener. Kann sich anmelden, eine Anlage wählen und Lokomotiven in seinem DCC-Pool fahren. Hat keinen Zugriff auf Admin-Seiten. |
+| **Admin** | Voller Zugriff auf alle Admin-Seiten — Benutzer, Anlagen, Zentralen, Stellwerke. Kann alle Konten erstellen und verwalten. |
+
+Weisen Sie die Admin-Rolle nur Personen zu, die die Installation verwalten sollen. Sie können einen Admin zum Fahrer herabstufen, indem Sie sein Konto bearbeiten und die Fahrer-Rolle auswählen, solange Sie nicht Ihr eigenes Konto bearbeiten.

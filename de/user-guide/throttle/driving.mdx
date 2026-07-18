@@ -1,0 +1,90 @@
+---
+title: "Fahren Sie Ihre Lokomotiven mit dem BigFred-Fahrpult"
+sidebarTitle: "Fahren"
+description: "Verwenden Sie die BigFred-Fahrpult-UI, um Lokomotivgeschwindigkeit und -richtung zu steuern, Nothalts auszulösen und zwischen Fahrzeugen und Zentralen zu wechseln."
+---
+
+Das BigFred-Fahrpult gibt Ihnen die volle Kontrolle über jede DCC-Lokomotive in Ihrer Anlagenliste direkt aus Ihrem Browser. Sie können die Geschwindigkeit ruckelfrei mit einem vertikalen Regler anpassen, die Richtung umkehren, mit einem Tippen einen Nothalt auslösen und zwischen Fahrzeugen oder Zentralen umschalten — alles ohne die Seite zu verlassen.
+
+## Bevor Sie beginnen
+
+Ihre Lokomotive muss bereits in der Anlagenliste existieren, bevor Sie sie fahren können. Wenn Sie sie noch nicht hinzugefügt haben, gehen Sie zu **Verfügbare Fahrzeuge** in der Hauptnavigation, finden oder erstellen Sie den Fahrzeugeintrag und fügen Sie ihn der Anlage hinzu. Sobald es mit einer zugewiesenen DCC-Adresse in der Liste erscheint, wird es im Fahrzeugwähler des Fahrpults angezeigt.
+
+## Öffnen des Fahrpults
+
+Wählen Sie **Fahrpult** aus der Hauptnavigationsleiste. BigFred öffnet das Fahrpult-Cockpit, das aus Folgendem besteht:
+
+- Einer **Kopfzeile** mit dem Fahrzeugwähler, dem Gamepad-Button und dem Einstellungssymbol
+- Einem **Funktionsraster** links, in dem die DCC-Funktionen des aktiven Fahrzeugs angezeigt werden
+- Einem **vertikalen Geschwindigkeitsregler** rechts
+- Einer **Fußzeile** mit den Richtungstasten und der aktuellen Geschwindigkeitsanzeige
+
+## Fahrpult-Setup: Auswahl eines Fahrzeugs und einer Zentrale
+
+Wenn Sie zum ersten Mal auf der Fahrpultseite ankommen oder wann immer Sie auf das **Einstellungen**-Symbol (⚙️) in der Kopfzeile tippen, öffnet sich das **Fahrpult-Setup**-Dialogfeld. Verwenden Sie es, um zu wählen, welches Fahrzeug oder welchen Verband Sie fahren möchten und welche Zentrale verwendet werden soll.
+
+<Steps>
+  <Step title="Wählen Sie eine Zentrale">
+    Wählen Sie im **Zentrale**-Wähler die Zentrale aus, die mit dem Gleis verbunden ist, auf dem Ihre Lokomotive steht. Der Status-Chip zeigt an, ob BigFreds Steuerebene **Online** oder **Offline** ist. Warten Sie, bis der Datenebenen-Chip auf grün (Online) wechselt, bevor Sie fahren.
+  </Step>
+  <Step title="Wählen Sie ein Fahrzeug oder einen Zug">
+    Schließen Sie das Setup-Dialogfeld. Im Fahrzeugwähler der Kopfzeile (das zentrierte Dropdown) wählen Sie Ihre Lokomotive nach Name und DCC-Adresse oder wählen Sie einen gespeicherten Zugverband aus dem Abschnitt **Züge** desselben Dropdowns.
+  </Step>
+  <Step title="Beginnen Sie zu fahren">
+    Der Geschwindigkeitsregler und die Richtungstasten werden aktiv, sobald ein Fahrzeug ausgewählt ist und die Zentrale verbunden ist. Ziehen Sie den Regler nach oben, um zu beschleunigen.
+  </Step>
+</Steps>
+
+## Geschwindigkeitssteuerung
+
+Der **Geschwindigkeitsregler** verläuft vertikal entlang der rechten Seite des Cockpits. Ziehen Sie ihn nach oben, um zu beschleunigen, und nach unten, um zu verlangsamen. Die Geschwindigkeit wird intern im **128-Schritt-Modus** ausgedrückt (Werte 0–127), was die Standardeinstellung für alle verbundenen Zentralen ist. Die Fußzeile zeigt die aktuelle Geschwindigkeit als Prozentsatz des konfigurierten Maximums an.
+
+Wenn Sie ein **ausgeliehenes Fahrzeug** fahren — eines, das ein anderes Anlagenmitglied Ihnen geliehen hat — ist der Regler auf die Geschwindigkeitsbegrenzung des Eigentümers gedeckelt. Sie können diese Grenze nicht überschreiten, während die Ausleihe aktiv ist; das Fahrpult-Maximum passt sich automatisch an.
+
+## Richtungswechsel
+
+Die **Richtungstasten** sitzen unten links (◀◀ Rückwärts) und unten rechts (▶▶ Vorwärts) der Fußzeile. Die aktuell aktive Richtung ist hervorgehoben. Tippen Sie auf die gegenüberliegende Taste, um die Richtung umzukehren.
+
+<Warning>
+  Ein Richtungswechsel während der Fahrt sendet einen neuen Richtungsbefehl bei aktueller Geschwindigkeit. Die meisten Dekoder halten kurz an und bewegen sich dann in die neue Richtung — dies ist normales DCC-Verhalten und wird von den Massenträgheits-Einstellungen des Dekoders gesteuert, nicht von BigFred.
+</Warning>
+
+## Nothalt
+
+Die **E-STOP**-Taste ist auf jedem Fahrpultbildschirm als **Stopp**-Taste am unteren Rand des Geschwindigkeitspanels verfügbar. Durch Drücken wird ein sofortiger Stoppbefehl an die Lokomotive gesendet und bringt sie unabhängig von der aktuellen Geschwindigkeitseinstellung zum Stillstand.
+
+<Warning>
+  Nothalt umgeht jede im Dekoder konfigurierte Massenträgheit oder Bremsrampe. Die Lokomotive stoppt so abrupt, wie der Dekoder es zulässt. Verwenden Sie ihn für echte Notfälle; für normale Verzögerung ziehen Sie stattdessen den Geschwindigkeitsregler nach unten.
+</Warning>
+
+## Totmann-Sicherheit
+
+BigFred verwendet eine WebSocket-Verbindung, um Geschwindigkeitsbefehle in Echtzeit an den Fahrpultserver zu senden. Wenn diese Verbindung unterbrochen wird — z.B. wenn Ihr Gerät WLAN verliert oder der Browsertab zu lange im Hintergrund ist — wird der Fahrpultserver automatisch nach etwa **6 Sekunden Stille** einen **Nothalt** auslösen.
+
+<Note>
+  Der Totmann-Timer wird vom Fahrpultserver erzwungen, gilt also auch, wenn Ihr Browser abstürzt oder Sie den Tab versehentlich schließen. Ihre Lokomotive wird immer sicher stoppen, wenn BigFred den Kontakt verliert.
+</Note>
+
+## Zentralen wechseln
+
+Sie können jederzeit zu einer anderen Zentrale wechseln, ohne die Fahrpultseite zu verlassen:
+
+<Steps>
+  <Step title="Öffnen Sie Fahrpult-Setup">
+    Tippen Sie auf das **Einstellungen**-Symbol (⚙️) in der Fahrpult-Kopfzeile.
+  </Step>
+  <Step title="Wählen Sie eine neue Zentrale">
+    Wählen Sie die gewünschte Zentrale aus dem **Zentrale**-Wähler. BigFred baut die bestehende Datenebenen-Verbindung ab und stellt eine neue zur gewählten Zentrale her.
+  </Step>
+  <Step title="Warten Sie auf die Wiederverbindung">
+    Während die neue Verbindung aufgebaut wird, zeigt das Einstellungssymbol einen Spinner an. Sobald der Datenebenen-Chip auf grün wechselt, können Sie wieder fahren.
+  </Step>
+</Steps>
+
+## Navigations-Schutz
+
+Wenn Sie versuchen, von der Fahrpultseite wegzunavigieren, während eine Lokomotive fährt, zeigt BigFred ein **Bestätigungsdialog** an, der fragt, ob Sie wirklich gehen möchten. Wenn Sie bestätigen, sendet BigFred einen Stoppbefehl an die Lokomotive, bevor es wegnavigiert, damit Ihr Zug nicht unkontrolliert davonläuft.
+
+<Note>
+  Der Navigations-Schutz wird nur aktiv, wenn die aktuelle Geschwindigkeit größer als Null ist. Wenn die Lokomotive bereits stillsteht, können Sie frei navigieren, ohne eine Aufforderung.
+</Note>

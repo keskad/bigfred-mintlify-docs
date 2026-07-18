@@ -1,0 +1,87 @@
+---
+title: "Kopplung einer Roco Z21 Multi-Maus oder WLANmaus mit BigFred"
+sidebarTitle: "Z21-Handregler"
+description: "Verbinden Sie eine Roco Z21 Multi-Maus, WLANmaus oder kompatiblen Z21-UDP-Handregler über UDP mit BigFred und koppeln Sie ihn mit einem Fahrzeug in Ihrer Liste."
+---
+
+Wenn Sie einen physischen Roco- oder Fleischmann-Handregler haben, können Sie ihn auf BigFred richten statt auf eine Hardware-Z21-Basisstation. BigFred fungiert als Z21-Zentrale über UDP, und nach der Kopplung steuert Ihr Handregler eine Lokomotive in Ihrer BigFred-Liste — mit voller Leerlaufbremsen-Absicherung.
+
+## Kompatible Hardware
+
+Jeder Handregler, der das Roco-Z21-LAN-Protokoll über UDP spricht, funktioniert, einschließlich:
+
+- Roco Z21 Multi-Maus
+- Roco WLANmaus
+- Roco Z21 Start-Handregler
+- Drittanbieter-Apps und Software, die das Z21-UDP-Protokoll implementieren
+
+## Bevor Sie beginnen
+
+- Ihr Handregler und der BigFred-Server müssen im **gleichen WLAN-Netzwerk** sein.
+- Ihr Administrator muss den **Z21-Server** auf der Zentrale, die Sie verwenden möchten, aktiviert haben. Wenn die Zentrale nicht im Dropdown Externe Handregler erscheint, bitten Sie ihn, sie unter **Admin → Zentralen** einzuschalten.
+
+## Ihren Handregler koppeln
+
+<Steps>
+  <Step title="Öffnen Sie die Seite Externe Handregler und starten Sie die Kopplung">
+    Navigieren Sie in BigFred zu **Externe Handregler** im oberen Menü. Wählen Sie die Zentrale, die Sie verwenden möchten, aus dem Dropdown. Wenn die Zentrale sowohl Z21 als auch WiThrottle aktiviert hat, klicken Sie auf den Tab **Z21**.
+
+    Wählen Sie optional, welche Fahrzeuge der Handregler steuern darf:
+
+    - Schalten Sie **Alle Fahrzeuge zulassen** ein, um dem Handregler Zugriff auf Ihre gesamte Liste zu geben, oder
+    - Geben Sie Fahrzeugnamen im Feld **Fahrzeuge** ein, um den Zugriff auf einen bestimmten Satz zu beschränken.
+
+    Setzen Sie den Wert **Handregler-Bremssekunden**, wenn Sie einen längeren oder kürzeren Leerlauf-Timeout wünschen (6–60 Sekunden).
+
+    Klicken Sie auf **Kopplung generieren**.
+  </Step>
+  <Step title="Notieren Sie den Kopplungscode">
+    BigFred tritt in den Kopplungsmodus und zeigt einen Kopplungscode im Format:
+
+    ```text
+    CV3=122 + CV4=145
+    oder  F1 F2 F2 F1 F4 F5
+    ```
+
+    Der Code wird sowohl als CV3/CV4-Paar als auch als äquivalente Funktionstasten-Sequenz angezeigt. Sie haben **fünf Minuten**, bevor das Kopplungsfenster abläuft.
+
+    <Note>
+      Wenn Ihr Administrator **IP-Klebrigkeit** auf dieser Zentrale aktiviert hat, wird jede Verbindung von Ihrer IP-Adresse automatisch gekoppelt, ohne dass Sie einen Code eingeben müssen. In diesem Fall bestätigt BigFred die Kopplung, sobald sich Ihr Handregler verbindet.
+    </Note>
+  </Step>
+  <Step title="Konfigurieren Sie die Netzwerkeinstellungen des Handreglers">
+    Gehen Sie auf Ihrem Z21-Handregler zu seinen Netzwerk- oder Zentraleneinstellungen und geben Sie ein:
+
+    - **IP-Adresse** — die IP-Adresse des BigFred-Servers in Ihrem lokalen Netzwerk
+    - **Port** — `21105` (oder der benutzerdefinierte Port, den Ihr Administrator konfiguriert hat)
+
+    Speichern Sie die Einstellungen. Der genaue Menüpfad variiert je nach Handreglermodell — konsultieren Sie das Handbuch Ihres Handreglers, wenn Sie unsicher sind, wo Sie es finden.
+  </Step>
+  <Step title="Geben Sie den Kopplungscode auf dem Handregler ein">
+    Nachdem der Handregler sich mit BigFred verbunden hat, wird er Sie zur Eingabe eines Kopplungscodes auffordern. Geben Sie die in BigFred angezeigten **CV3**- und **CV4**-Werte ein oder verwenden Sie die äquivalente Funktionstasten-Sequenz, die auf dem Bildschirm angezeigt wird.
+
+    BigFred erkennt den Code und verknüpft die Handregler-Sitzung mit Ihrem Konto. Der Status-Chip auf der Seite Externe Handregler wechselt zu **Gekoppelt**.
+  </Step>
+  <Step title="Wählen Sie eine Lokomotive und fahren Sie">
+    Ihr Handregler ist nun gekoppelt. Wählen Sie eine beliebige Lokomotive aus der Adressliste des Handreglers — BigFred leitet sie zum entsprechenden Fahrzeug in Ihrer Liste. Geschwindigkeits-, Richtungs- und Funktionsbefehle fließen durch BigFred zum DCC-Bus.
+  </Step>
+</Steps>
+
+## Sitzungsablauf und Leerlaufbremse
+
+Ihre Handregler-Sitzung ist gültig, solange der Handregler UDP-Verkehr sendet. Wenn der Handregler länger als die konfigurierten **Handregler-Bremssekunden** im Leerlauf ist, bremst BigFred die Lokomotive und markiert die Sitzung als Leerlauf-gebremst. Um fortzusetzen, verbinden Sie Ihren Handregler erneut und wiederholen Sie den Kopplungsprozess.
+
+<Warning>
+  Das Bewegen außerhalb der WLAN-Reichweite oder der Wechsel zu einem anderen Netzwerk löst die Leerlaufbremse aus. BigFred bringt die Lokomotive zu einem kontrollierten Halt.
+</Warning>
+
+Wenn IP-Klebrigkeit aktiviert ist, zeigt BigFred eine ungefähre Sitzungsablaufzeit in der Tabelle Verbundene Clients. Wenn diese Zeit vergeht, wird die Sitzung gelöscht und Sie müssen neu koppeln.
+
+## Entkoppeln
+
+Um eine Handregler-Sitzung manuell zu beenden:
+
+- Klicken Sie auf der Seite **Externe Handregler** auf **Entkoppeln**, während die Sitzung aktiv ist, **oder**
+- Suchen Sie Ihren Eintrag in der Tabelle **Verbundene Clients** und klicken Sie neben ihm auf **Entkoppeln**.
+
+BigFred gibt sofort den Fahrpult-Slot des Handreglers frei und die Lokomotive erhält keine Befehle mehr von diesem Handregler.

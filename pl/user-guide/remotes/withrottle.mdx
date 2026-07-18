@@ -1,0 +1,89 @@
+---
+title: "Parowanie aplikacji WiThrottle lub Engine Driver z BigFred"
+sidebarTitle: "WiThrottle"
+description: "Podłącz WiThrottle, Engine Driver lub dowolną aplikację zgodną z WiThrottle do BigFreda po TCP i sparuj ją z pojazdami z Twojej listy BigFred."
+---
+
+Jeżeli wolisz prowadzić z telefonu za pomocą dedykowanej aplikacji sterownika, serwer WiThrottle w BigFredzie Cię obsłuży. Skieruj dowolną aplikację zgodną z WiThrottle na BigFreda, wybierz lokomotywę-strego i Twoja sesja aplikacji jest powiązana z Twoim kontem BigFred — dając dostęp do pełnej listy z interfejsu dotykowego.
+
+## Zgodne aplikacje
+
+Działa każda aplikacja implementująca protokół WiThrottle TCP, w tym:
+
+- **WiThrottle** (iOS)
+- **Engine Driver** (Android)
+- Inne aplikacje iOS i Android reklamujące wsparcie protokołu WiThrottle
+
+## Zanim zaczniesz
+
+- Twój telefon lub tablet muszą być w **tej samej sieci Wi-Fi** co serwer BigFred.
+- Administrator musi włączyć **serwer WiThrottle** na centrali, której chcesz użyć. Jeśli centrala nie pojawia się na liście Zdalne pulpity, poproś administratora o włączenie jej w **Admin → Centrale sterujące**.
+
+## Jak działa parowanie
+
+BigFred używa **lokomotywy-strego** jako wyzwalacza parowania. Dopóki sesja Twojej aplikacji nie jest sparowana z kontem BigFred, BigFred prezentuje w liście lokomotyw aplikacji jeden wpis — zastępczy element **„Par z BigFred”** pod skonfigurowanym adresem DCC strego (domyślnie: adres **3**). Gdy wybierzesz ten adres w aplikacji, BigFred rozpoznaje wybór jako intencję parowania i wiąże sesję TCP z Twoim kontem.
+
+Po sparowaniu BigFred zastępuje strego Twoją rzeczywistą listą i możesz prowadzić dowolny pojazd, do którego masz dostęp.
+
+## Parowanie aplikacji
+
+<Steps>
+  <Step title="Otwórz stronę Zdalne pulpity i rozpocznij parowanie">
+    W BigFredzie przejdź do **Zdalne pulpity** w górnym menu. Wybierz centralę, której chcesz użyć, z listy rozwijanej. Jeśli centrala ma włączone zarówno Z21, jak i WiThrottle, kliknij zakładkę **WiThrottle**.
+
+    Opcjonalnie wybierz, które pojazdy może sterować aplikacja:
+
+    - Przełącz **Zezwalaj na wszystkie pojazdy**, aby dać aplikacji dostęp do całej listy, lub
+    - Wpisz nazwy pojazdów w polu **Pojazdy**, aby ograniczyć dostęp do konkretnego zestawu.
+
+    Ustaw wartość **Sekundy hamowania pulpitu**, jeśli chcesz dłuższy lub krótszy limit bezczynności (6–60 sekund).
+
+    Kliknij **Generuj parowanie**.
+  </Step>
+  <Step title="Zapisz szczegóły serwera i adres parowania">
+    BigFred wchodzi w tryb parowania i wyświetla:
+
+    - **adres IP serwera** i **port** do wprowadzenia w aplikacji (domyślny port: `12090`),
+    - **adres DCC strego** do wybrania po zapytaniu (domyślnie: `3`),
+    - odliczanie pokazujące, jak długo okno parowania pozostaje otwarte (pięć minut).
+
+    Miej ten ekran widoczny podczas konfigurowania aplikacji.
+  </Step>
+  <Step title="Połącz aplikację z BigFred">
+    Otwórz aplikację zgodną z WiThrottle i przejdź do jej ekranu połączenia z serwerem. Wprowadź:
+
+    - **Adres serwera** — adres IP pokazany na stronie Zdalne pulpity BigFred
+    - **Port** — `12090` (lub własny port skonfigurowany przez administratora)
+
+    Połącz. Aplikacja nawiąże połączenie TCP z BigFredem i przedstawi Ci ekran wyboru lokomotywy.
+  </Step>
+  <Step title="Wybierz lokomotywę-strego parowania">
+    Na liście lokomotyw aplikacji zobaczysz jeden wpis: **„Par z BigFred”**. Wybierz go (adres będzie odpowiadał adresowi strego pokazanemu w BigFredzie, na przykład `3`).
+
+    BigFred wykrywa wybór i natychmiast paruje sesję z Twoim kontem. Znacznik statusu na stronie Zdalne pulpity zmienia się na **Sparowany**.
+  </Step>
+  <Step title="Prowadź swoje pojazdy z listy">
+    Twoja aplikacja jest teraz sparowana. BigFred aktualizuje listę lokomotyw w aplikacji, aby pokazać pojazdy z Twojej listy. Wybierz dowolny pojazd, aby zacząć prowadzić — polecenia prędkości, kierunku i funkcji przepływają przez BigFreda do magistrali DCC.
+  </Step>
+</Steps>
+
+## Puls i hamulec bezczynności
+
+Klienci WiThrottle muszą wysyłać okresowy puls, aby utrzymać sesję aktywną. BigFred domyślnie ogłasza okno pulsu **10 sekund** — większość aplikacji wysyła puls automatycznie i nie musisz nic robić. Jeżeli aplikacja przestanie wysyłać pulsy (na przykład z powodu przejścia w tło lub rozerwania Wi-Fi), BigFred hamuje lokomotywę i oznacza sesję jako zahamowaną z powodu bezczynności po skonfigurowanym limicie czasu.
+
+<Warning>
+  Przejście aplikacji sterownika w tło może zawiesić jej aktywność sieciową, co wyzwala hamulec bezczynności. Trzymaj aplikację na pierwszym planie podczas prowadzenia.
+</Warning>
+
+## Rozparowywanie
+
+Aby zakończyć sesję WiThrottle:
+
+- **Z BigFred**: przejdź do **Zdalne pulpity**, znajdź swoją sesję i kliknij **Rozpar**, **lub**
+- **Z aplikacji**: rozłącz się z serwerem w ustawieniach aplikacji WiThrottle.
+
+Każda z tych akcji zwalnia slot sterownika, a lokomotywa przestaje odbierać polecenia od aplikacji.
+
+<Tip>
+  Po sparowaniu możesz przełączać się na dowolny pojazd z listy BigFred bezpośrednio z listy lokomotyw aplikacji — nie musisz wracać do webowego UI BigFreda. BigFred utrzymuje listę zsynchronizowaną z tym, co widzi aplikacja.
+</Tip>

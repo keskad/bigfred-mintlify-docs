@@ -1,0 +1,71 @@
+---
+title: "Szybki start BigFred: zaloguj się i przejedź pierwszą lokomotywą"
+sidebarTitle: "Szybki start"
+description: "Zaloguj się do BigFreda, zarejestruj pierwszą lokomotywę i prowadź ją za pomocą sterownika webowego. Kompletny przewodnik od pierwszego logowania po ruszenie pociągu."
+---
+
+Ten przewodnik przeprowadzi Cię przez wszystko — od pierwszego uruchomienia BigFreda po sterowanie pierwszą lokomotywą. Będziesz potrzebować adresu serwera BigFred w swojej sieci lokalnej — poproś administratora makiety, jeśli go nie znasz.
+
+<Note>
+  **Domyślne dane administratora — natychmiast je zmień.** Na świeżej instalacji BigFred tworzy jedno konto administratora z loginem `admin` i PIN-em `123456`. To konto jest powszechnie znane i musi zostać zmienione zanim makieta wejdzie do użytku. Zaloguj się jako `admin`, a następnie od razu przejdź do **Konto → Zmień PIN**.
+</Note>
+
+<Steps>
+  <Step title="Otwórz BigFreda w przeglądarce">
+    Na telefonie, tablecie lub komputerze wpisz adres serwera BigFred w swojej sieci lokalnej. Będzie wyglądał mniej więcej tak:
+
+    ```text
+    http://192.168.1.50:8080
+    ```
+
+    Powinieneś zobaczyć stronę logowania BigFreda. Jeżeli przeglądarka ostrzega o niezaufanym certyfikacie na adresie `https://`, jest to normalne dla serwera w sieci lokalnej — zaakceptuj wyjątek i kontynuuj.
+  </Step>
+  <Step title="Zaloguj się loginem i PIN-em">
+    Wprowadź swój **login** i **PIN** w odpowiednich polach. Administrator poda Ci te dane, gdy utworzy Twoje konto.
+
+    Formularz logowania zawiera też listę **Makieta**. Wybierz makietę, do której dołączasz w tej sesji — administrator konfiguruje, które makiety się tu pojawią. Jeśli jest tylko jedna makieta, będzie już wybrana.
+
+    Dotknij lub kliknij **Zaloguj się**, aby kontynuować.
+  </Step>
+  <Step title="Dodaj lokomotywę do swojej listy pojazdów">
+    Zanim pojedziesz, musisz zarejestrować lokomotywę. Przejdź do **Moje pojazdy** w menu i wybierz **Dodaj pojazd**.
+
+    Wypełnij formularz:
+
+    | Pole | Co wprowadzić |
+    | --- | --- |
+    | **Nazwa** | Czytelna nazwa, np. `ET22-1175` |
+    | **Adres DCC** | Adres zaprogramowany w dekoderze (1–9999) |
+    | **Rodzaj** | Wybierz `Lokomotywa`, `EZT`, `Wagon sterowniczy`, `Drezyna` lub `Wagon` |
+    | **Szablon dekodera**_(opcjonalnie)_ | Wybierz szablon, jeśli pasuje do modelu dekodera — wstępnie wypełnia etykiety funkcji |
+
+    Adresy DCC 1–127 to **adresy krótkie**; 128–9999 to **adresy długie**. Użyj tego, który zaprogramowano w Twoim dekoderze. Administrator przydziela Ci pulę adresów, które możesz rejestrować — jeśli adres zostanie odrzucony, skontaktuj się z administratorem.
+
+    Zapisz pojazd. Znajduje się teraz na Twojej osobistej liście pojazdów.
+  </Step>
+  <Step title="Dodaj pojazd do listy makiety">
+    Pojazd jest zarejestrowany, ale nie jest jeszcze widoczny na makiecie. Przejdź do **Flota → Pojazdy** (lista makiety) i znajdź swój pojazd w liście **Dostępne pojazdy**. Kliknij **Dodaj do listy**, aby aktywować go na bieżącej makiecie.
+
+    Po dodaniu Twoja lokomotywa pojawi się we wspólnej liście makiety i będzie dostępna do prowadzenia — lub do wypożyczenia innemu operatorowi.
+  </Step>
+  <Step title="Otwórz sterownik i jedź">
+    Przejdź do **Sterownik** w menu.
+
+    1. Wybierz swój pojazd z listy rozwijanej na górze strony sterownika.
+    2. Wybierz **centralę sterującą**, której chcesz użyć — administrator konfiguruje, które centrale są dostępne na Twojej makiecie.
+    3. Użyj suwaka prędkości do przyspieszania, przełącznika kierunku do cofania i przycisków funkcji (F0, F1, …) do sterowania światłami i dźwiękami.
+
+    Sterownik utrzymuje **blokadę wybudzenia** na urządzeniach mobilnych, aby ekran nie gasł podczas jazdy.
+  </Step>
+  <Step title="Zmień PIN">
+    Gdy już wszystko działa, zmień PIN na taki, który znasz tylko Ty. Przejdź do **Konto → Zmień PIN**, wprowadź obecny PIN, następnie wybierz i potwierdź nowy.
+
+    Chroń swój PIN — to jedyne poświadczenie zabezpieczające Twoje konto i lokomotywy.
+  </Step>
+</Steps>
+
+## Co dalej?
+
+- Przeczytaj [Kluczowe pojęcia](/pl/user-guide/concepts), aby dokładniej zrozumieć makiety, składy, nastawnie i wypożyczenia.
+- Aby zgrupować kilka lokomotyw w skład, przejdź do **Moje pociągi** i utwórz skład z pojazdami jako członkami.
+- Aby dołączyć do nastawni jako nastawniczy, kliknij dowolny wiersz nastawni na stronie głównej.

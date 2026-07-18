@@ -1,0 +1,44 @@
+---
+title: "BigFred: przeglądarkowy sterownik DCC do makiet kolejowych"
+sidebarTitle: "Wprowadzenie"
+description: "BigFred to przeglądarkowy system sterowania DCC do makiet kolejowych. Otwórz go na telefonie, tablecie lub komputerze — bez instalowania aplikacji."
+---
+
+BigFred to internetowy system sterowania DCC przeznaczony do makiet kolejowych. Otwierasz go w dowolnej przeglądarce — na telefonie, tablecie lub komputerze — i sterujesz lokomotywami bezpośrednio z sieci lokalnej, bez instalowania czegokolwiek. Niezależnie od tego, czy prowadzisz pociągi na spotkaniu klubowym, na makiecie domowej, czy podczas wydarzenia fremo/fredi, BigFred daje każdemu operatorowi pełnowartościowy sterownik w kieszeni.
+
+## Dla kogo jest BigFred?
+
+BigFred sprawdza się zarówno u modelarzy pracujących w pojedynkę w domu, jak i na dużych klubowych makietach z wieloma operatorami. Podczas sesji klubowej każdy prowadzący loguje się na własne konto, wybiera aktywną makietę i otrzymuje własną listę pojazdów do prowadzenia. Podczas wydarzeń fremo lub fredi BigFred obsługuje warstwę koordynacji — nastawnie, wypożyczenia, komunikację radiową — dzięki czemu operatorzy rozproszeni po długiej makiecie mogą współpracować bez konieczności krzyczenia do siebie.
+
+## Wspierane centrale sterujące
+
+BigFred komunikuje się ze sprzętem, który już posiadasz:
+
+| Centrala sterująca | Połączenie |
+| --- | --- |
+| Roco / Fleischmann Z21 | UDP (Wi-Fi lub przewodowo) |
+| LocoNet (Digitrax, JMRI itp.) | port szeregowy / USB |
+| LocoNet po TCP (lbserver / JMRI) | sieć TCP |
+
+Jedna makieta może mieć podłączonych jednocześnie kilka central. Fizyczne pulpity Z21 oraz aplikacje zgodne z WiThrottle mogą również łączyć się _przychodząco_ do BigFreda jako zdalne sterowniki — konfiguruje to administrator w ustawieniach danej centrali.
+
+## Kluczowe możliwości
+
+- **Wielouczestnikowe sesje makiety** — każdy operator loguje się niezależnie; kokpit pokazuje, kto jest online i co prowadzi.
+- **Lista pojazdów** — rejestruj swoje lokomotywy i zmotoryzowane wagony według adresu DCC; twoja lista pojazdów podąża za twoim kontem pomiędzy sesjami.
+- **Składy pociągów** — grupuj kilka pojazdów w skład i prowadź je jako jedną jednostkę, z mnożnikami prędkości dla poszczególnych członków dopasowującymi realne różnice pomiędzy dekoderami.
+- **Nastawnie** — wirtualne posterunki, w których operatorzy kolejkują ruch, koordynują przejazdy i rozmawiają z nastawniczym.
+- **System wypożyczeń** — tymczasowo przekaż prawa jazdy do pojazdu lub składu innemu operatorowi, opcjonalnie z limitem prędkości.
+- **Parowanie zdalnych pulpitów** — sparuj fizyczny pulpit Z21 lub aplikację WiThrottle bezpośrednio z centralą poprzez BigFreda.
+
+## Gotowy, aby zacząć?
+
+<CardGroup cols={2}>
+  <Card title="Szybki start" icon="play" href="/pl/user-guide/quickstart">
+    Zaloguj się, dodaj pierwszą lokomotywę i przejedź nią w pięć minut.
+  </Card>
+
+  <Card title="Kluczowe pojęcia" icon="book-open" href="/pl/user-guide/concepts">
+    Poznaj makiety, pojazdy, składy, nastawnie i inne pojęcia zanim zaczniesz.
+  </Card>
+</CardGroup>

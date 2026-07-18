@@ -1,0 +1,101 @@
+---
+title: "Gewährung temporärer Fahrrechte mit BigFred-Ausleihen"
+sidebarTitle: "Ausleihen"
+description: "Leihen Sie die Kontrolle über Ihr Fahrzeug oder Ihren Zug einem anderen BigFred-Benutzer mit dem Leihsystem. Setzen Sie eine Ablaufzeit und optionale Geschwindigkeitsbegrenzung und fordern Sie jederzeit zurück."
+---
+
+Das BigFred-Leihsystem lässt Sie temporäre Fahrrechte für eines Ihrer Fahrzeuge oder Züge an einen anderen Benutzer in derselben Anlagensitzung abtreten. Der Besitz ändert sich nie — Sie können die Lokomotive jederzeit zurückfordern, und die Ausleihe läuft automatisch ab, wenn der Timer abläuft. Ausleihen sind der empfohlene Weg, einen Clubgast Ihre Lok probefahren zu lassen, ohne Ihre Kontodaten aufzugeben oder Ihre Registrierung zu übertragen.
+
+## Wie Ausleihen funktionieren
+
+Wenn Sie eine Ausleihe gewähren:
+
+- Der **Empfänger (Ausleiher)** erhält die Fähigkeit, das Zielfahrzeug oder den Zielzug von seinem Fahrpult zu wählen und zu fahren.
+- Sie (der **Eigentümer**) behalten den vollen Besitz — Sie können das Fahrzeug weiterhin bearbeiten, von der Anlage entfernen oder die Ausleihe jederzeit widerrufen.
+- Eine optionale **Geschwindigkeitsbegrenzung** deckelt, wie schnell der Ausleiher fahren kann: Wenn er den Regler über die Grenze schiebt, klemmt BigFred den Befehl stumm auf den Grenzwert.
+- Eine **Ablaufzeit** zählt vom Moment der Erstellung der Ausleihe herunter. Wenn sie Null erreicht, kehren die Fahrrechte automatisch zu Ihnen zurück und der Fahrpult-Slot des Ausleihers wird freigegeben.
+
+Eine Ausleihe deckt genau ein Ziel ab — entweder ein einzelnes Fahrzeug oder einen ganzen Zugverband. Sie können mehrere Ausleihen gleichzeitig halten (eine pro Fahrzeug oder Zug, den Sie besitzen).
+
+## Ausleihe gewähren
+
+<Steps>
+  <Step title="Gehen Sie zur Seite Ausleihen">
+    Navigieren Sie zu **Ausleihen** aus dem Hauptmenü und klicken Sie dann auf den Tab **Gewährt**. Alternativ öffnen Sie eine beliebige Fahrzeug- oder Zugkarte und klicken Sie auf die Taste **Ausleihen** — dies füllt das Ziel für Sie voraus.
+  </Step>
+  <Step title="Öffnen Sie den Ausleih-Dialog">
+    Klicken Sie auf die Taste **Ausleihen** (Handschlag-Symbol) oben rechts im Tab Gewährt. Der Ausleiherstellungs-Dialog öffnet sich.
+  </Step>
+  <Step title="Wählen Sie das Fahrzeug oder den Zug zum Ausleihen">
+    Verwenden Sie das Dropdown **Ziel**, um das Fahrzeug oder den Zug zu wählen, den Sie ausleihen möchten. Das Dropdown listet jedes Fahrzeug und jeden Zug, den Sie besitzen und die derzeit auf der aktiven Anlage sind. Wenn Sie den Dialog aus einer Fahrzeug- oder Zugkarte geöffnet haben, ist das Ziel bereits ausgewählt.
+  </Step>
+  <Step title="Wählen Sie den Empfänger">
+    Beginnen Sie einen Benutzernamen in das Feld **Benutzer** einzugeben und wählen Sie den Empfänger aus der Autocomplete-Liste. Nur Benutzer, die derzeit an derselben Anlagensitzung teilnehmen, werden angezeigt.
+  </Step>
+  <Step title="Setzen Sie eine Geschwindigkeitsbegrenzung (optional)">
+    Geben Sie einen Wert im Feld **Geschwindigkeitsbegrenzung** ein. Dies ist ein DCC-Geschwindigkeitsschrittwert im Bereich **0–127**. Ein Wert von `0` bedeutet keine Begrenzung — der Ausleiher kann mit voller Geschwindigkeit fahren. Jeder Wert von `1` bis `127` deckelt den Ausleiher auf diesen DCC-Geschwindigkeitsschritt; zum Beispiel begrenzt `64` ihn auf etwa die Hälfte des Geschwindigkeitsbereichs des Dekoders.
+
+    <Note>
+      Die Geschwindigkeitsbegrenzung wird im BigFred-Server erzwungen, nicht nur in der App. Wenn der Ausleiher einen Geschwindigkeitsbefehl über der Begrenzung sendet — zum Beispiel durch Verwendung eines externen DCC-Controllers — ersetzt der Server den gedeckelten Wert, bevor er die Zentrale erreicht.
+    </Note>
+  </Step>
+  <Step title="Setzen Sie die Dauer">
+    Geben Sie die Ausleihdauer in **Stunden** und **Minuten** ein. Das Minimum ist 1 Minute; es gibt kein hartes Maximum, aber bedenken Sie, dass der Ausleiher für die volle Dauer Fahrrechte hält, es sei denn, Sie widerrufen die Ausleihe frühzeitig. Eine typische Clubsitzungsübergabe sind 30 Minuten.
+  </Step>
+  <Step title="Bestätigen">
+    Klicken Sie auf **Ausleihen**. Die Ausleihe wird sofort erstellt. Der Empfänger sieht das Fahrzeug oder den Zug in seiner Liste Ausleihen → Erhalten erscheinen und kann es sofort vom Fahrpult aus fahren.
+  </Step>
+</Steps>
+
+## Erhaltene Ausleihen anzeigen
+
+Gehen Sie zu **Ausleihen → Erhalten**, um jedes Fahrzeug und jeden Zug zu sehen, den andere Benutzer Ihnen geliehen haben. Jede Zeile zeigt:
+
+- Den Namen des Fahrzeugs oder Zuges.
+- Das Login des Benutzers, der es Ihnen geliehen hat.
+- Einen Countdown-Timer, der zeigt, wie viel Zeit Ihnen bleibt.
+
+Während Sie eine aktive Ausleihe haben, erscheint das Ziel in Ihrem Fahrpult-Setup-Dialog neben Ihren eigenen Fahrzeugen und Zügen. Es gibt keinen visuellen Unterschied am Fahrpultregler — Sie fahren es genau wie Ihre eigene Lokomotive.
+
+### Eine Ausleihe frühzeitig zurückgeben
+
+Wenn Sie mit dem Fahren fertig sind, bevor der Timer abläuft, können Sie die Ausleihe an den Eigentümer zurückgeben:
+
+1. Gehen Sie zu **Ausleihen → Erhalten**.
+2. Klicken Sie auf die Taste **Zurückgeben** (Antwortpfeil) auf der Ausleihzeile.
+3. Bestätigen Sie die Abfrage. Die Ausleihe wird sofort widerrufen und die Fahrrechte kehren zum Eigentümer zurück.
+
+## Anzeige und Verwaltung gewährter Ausleihen
+
+Gehen Sie zu **Ausleihen → Gewährt**, um jede Ausleihe zu sehen, die Sie ausgestellt haben. Jede Zeile zeigt den Zielnamen, das Login des Ausleihers und die verbleibende Zeit. Klicken Sie auf eine beliebige Zeile, um den **Ausleih-Steuerungs**-Dialog zu öffnen, wo Sie können:
+
+- **Dauer verlängern oder verkürzen** durch Aktualisieren der verbleibenden Zeit.
+- **Geschwindigkeitsbegrenzung ändern**, ohne die Ausleihe zu widerrufen.
+- **Ausleihe sofort widerrufen**, um das Fahrzeug oder den Zug zurückzufordern.
+
+### Ausleihe widerrufen
+
+Um ein Fahrzeug oder einen Zug zurückzufordern, bevor seine Ausleihe abläuft:
+
+1. Gehen Sie zu **Ausleihen → Gewährt**.
+2. Klicken Sie auf die Ausleihzeile für das Ziel, das Sie zurückfordern möchten.
+3. Klicken Sie im Ausleih-Steuerungs-Dialog auf **Widerrufen**.
+4. Die Ausleihe wird sofort storniert. Der Fahrpult-Slot des Ausleihers wird gelöscht und er kann das Fahrzeug oder den Zug nicht mehr wählen.
+
+## Der Ausleih-Countdown-Timer
+
+Wenn Sie ein ausgeliehenes Fahrzeug fahren, erscheint ein Countdown-Timer in der Fahrpult-UI. Der Timer wird bernsteinfarben, wenn weniger als fünf Minuten verbleiben, und rot in der letzten Minute. Wenn der Timer Null erreicht:
+
+- Das Fahrpult setzt automatisch die Geschwindigkeit auf 0 für diesen Slot.
+- Der Slot wird gelöscht — das Fahrzeug oder der Zug wird abgewählt.
+- Die Fahrrechte kehren zum Eigentümer zurück.
+
+Stellen Sie sicher, dass Sie sich in einer sicheren Halteposition befinden, bevor eine Ausleihe, von der Sie abhängen, abläuft.
+
+## Ausleih-Übernahme
+
+In einer Stellwerkssitzung kann der Anlagen-Stellwerker eine kurze Fahrpult-**Übernahme** aus Sicherheitsgründen anfordern — zum Beispiel, um ein Fahrzeug zu stoppen, das gerade ein geschlossenes Signal passieren will. Eine Übernahme erstellt eine kurze automatische Ausleihe (bis zu 5 Minuten) von Ihnen an den Stellwerker. Sie sehen eine Benachrichtigung auf Ihrem Fahrpult; Sie haben ein 15-Sekunden-Fenster, um die Anfrage zu akzeptieren oder abzulehnen. Wenn Sie nicht reagieren, wird die Übernahme automatisch gewährt.
+
+<Warning>
+  Eine Übernahme ist ein Sicherheitsmechanismus, keine manuelle Ausleihe. Sie können selbst keine Übernahme von der Ausleih-Seite erstellen. Übernahme-Ausleihen werden neben regulären Ausleihen unter Ausleihen → Erhalten für den Stellwerker und unter Ausleihen → Gewährt für den Fahrer aufgelistet.
+</Warning>

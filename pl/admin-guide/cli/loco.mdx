@@ -1,0 +1,326 @@
+---
+title: "loco CLI: narzędzie programowania i sterowania dekoderami DCC"
+sidebarTitle: "loco CLI"
+description: "Użyj loco CLI do odczytu i zapisu CV, programowania adresów, regulacji głośności i jasności, sterowania funkcjami i resetowania dekoderów — wszystko z terminala."
+---
+
+Plik binarny `loco` to samodzielne narzędzie wiersza poleceń do pracy z lokomotywami wyposażonymi w DCC. Używasz go do odczytu i zapisu zmiennych konfiguracyjnych (CV), programowania adresów dekoderów, dostosowywania głośności dźwięku i jasności oświetlenia, mapowania klawiszy funkcyjnych do wyjść oraz wysyłania bezpośrednich poleceń sterownika — wszystko z terminala, bez webowego UI BigFreda. Ponieważ `loco` pisze do stdout i czyta z stdin, dobrze pasuje do skryptów i przepływów kopii zapasowych.
+
+## Konfiguracja
+
+Przed uruchomieniem jakiegokolwiek polecenia `loco` utwórz plik konfiguracyjny w `~/.loco.yaml`, który mówi narzędziu, jak dotrzeć do Twojej centrali.
+
+<Steps>
+</Steps>
+
+<Note>
+  Plik konfiguracyjny jest czytany z `~/.loco.yaml` lub z `.loco.yaml` w bieżącym katalogu roboczym, w zależności od tego, który zostanie znaleziony pierwszy. Flagi CLI zawsze mają pierwszeństwo przed plikiem.
+</Note>
+
+---
+
+## Polecenia CV — `loco prog cv`
+
+Zmienne konfiguracyjne (CV) przechowują wszystkie ustawienia dekodera — adres, krzywe prędkości, kontrola silnika, zachowanie oświetlenia i więcej. Grupa poleceń `loco prog cv` pozwala odczytać i zapisać je pojedynczo, na listach rozdzielonych przecinkami lub jako zakresy.
+
+### Odczyt CV
+
+```bash
+# Odczytaj pojedyncze CV — wyjście to sama wartość (np. "17")
+loco prog cv get cv1
+
+# Odczytaj wiele CV po nazwie
+loco prog cv get cv1,cv2,cv5
+
+# Odczytaj ciągły zakres
+loco prog cv get cv1-cv10
+
+# Odczytaj z domyślną wartością zapasową, gdy CV nie jest odczytywalne
+loco prog cv get cv52-53=0,cv1,cv5
+```
+
+Domyślnie `loco` używa **toru programującego**, gdy adres lokomotywy nie jest podany. Aby odczytać CV z lokomotywy siedzącej na **torze głównym** (Programming on Main, PoM), przekaż `-t pom` i podaj adres DCC przez `-l`:
+
+```bash
+# Odczyt PoM — lokomotywa musi być na torze głównym, adres 17
+loco prog cv get cv2 -t pom -l 17
+```
+
+<Note>
+  Odczyty PoM nie są potwierdzane przez wszystkie dekodery. Jeżeli `cv get` zwraca `ERROR` na torze głównym, wróć do toru programującego.
+</Note>
+
+### Zapis CV
+
+```bash
+# Zapisz pojedyncze CV
+loco prog cv set cv29=5
+
+# Zapisz wiele CV w jednym poleceniu
+loco prog cv set cv1=17,cv29=5
+
+# Zapisz i odczytaj z powrotem, aby zweryfikować wynik
+loco prog cv set cv29=5 --verify
+```
+
+Flaga `--settle` (domyślnie `300` ms) kontroluje pauzę między kolejnymi zapisami. Zwiększ ją, jeżeli Twój dekoder potrzebuje więcej czasu na odzysk między operacjami programowania.
+
+### Zapisy na poziomie bitu — `cv set-bit`
+
+Gdy potrzebujesz tylko przełączyć jeden lub dwa bity wewnątrz CV bez zaburzania reszty, użyj `set-bit`. Każde przypisanie to `CVnbn=<0|1>`, gdzie `b0` to najmniej znaczący bit.
+
+```bash
+# Ustaw bit 5 CV29 (włącz długi adres) bez ruszania innych bitów
+loco prog cv set-bit cv29b5=1
+
+# Wyczyść bit 2 i ustaw bit 5 w jednym przejściu
+loco prog cv set-bit cv29b5=1,cv29b2=0
+
+# Zastosuj na torze głównym dla lokomotywy 3
+loco prog cv set-bit cv29b5=1 -l 3
+```
+
+### Kopia zapasowa i przywracanie
+
+Ponieważ `loco` drukuje wyniki do stdout i przyjmuje wejście z stdin, możesz budować kompletne przepływy kopii zapasowej i przywracania standardowymi narzędziami powłoki.
+
+```bash
+# Wykonaj kopię CV 1 do 10 do pliku
+loco prog cv get cv1-cv10 > backup.txt
+
+# Przywróć te CV z pliku kopii zapasowej
+cat backup.txt | loco prog cv set -- -
+```
+
+Możesz również utrzymywać ręcznie skomponowaną listę CV do zrobienia migawki:
+
+```bash
+# cv-list.txt zawiera jedno CV lub zakres na linię, np.:
+#   cv1
+#   cv2
+#   cv3-cv4
+cat cv-list.txt | loco prog cv get -- -
+```
+
+<Tip>
+  Trzymaj kopię zapasową przed eksperymentowaniem z ustawieniami dźwięku lub tuningu silnika. Jeżeli wyniki są niesatysfakcjonujące, przywróć oryginalne wartości jednym poleceniem `cat backup.txt | loco prog cv set -- -`.
+</Tip>
+
+### Szczegółowość CV i limity czasu
+
+Wszystkie podpolecenia `cv` akceptują `-v` / `--debug` do drukowania surowych bajtów pakietu do stderr (przydatne przy diagnozowaniu problemów komunikacji z centralą):
+
+```bash
+loco prog cv get -v cv1,cv5
+```
+
+Możesz również podnieść lub obniżyć limit czasu odpowiedzi:
+
+```bash
+# Czekaj do 30 sekund na CV (przydatne przez wolne połączenie szeregowe)
+loco prog cv get cv1-cv10 --timeout 30
+```
+
+<Note>
+  `--timeout 0` oznacza **zero sekund**, nie „brak limitu”. Każde polecenie zawiedzie natychmiast z `no response or unrecognized response`. Zawsze używaj wartości co najmniej `1`.
+</Note>
+
+---
+
+## Polecenia funkcji — `loco drive fn`
+
+Grupa poleceń `loco drive fn` kontroluje funkcje DCC (F0–F28) na lokomotywie, która już jedzie na torze głównym. Stan funkcji jest zarządzany przez centralę.
+
+### Wypisanie aktywnych funkcji
+
+```bash
+# Pokaż wszystkie funkcje aktualnie WŁ dla lokomotywy 3
+loco drive fn list -l 3
+```
+
+Przykładowe wyjście, gdy dwie funkcje są aktywne:
+
+```text
+F0 = On
+F5 = On
+```
+
+### Włączanie i wyłączanie funkcji
+
+```bash
+# Włącz F0 (światła wł)
+loco drive fn set 0 -l 3
+
+# Włącz F5 (efekt dźwiękowy)
+loco drive fn set 5 -l 3
+
+# Wyłącz F5
+loco drive fn set 5 -l 3 --off
+```
+
+---
+
+## Polecenia jazdy — `loco drive speed`
+
+Polecenie `loco drive speed` ustawia lub odczytuje prędkość i kierunek lokomotywy na torze głównym.
+
+```bash
+# Odczytaj bieżącą prędkość i kierunek
+loco drive speed get -l 3
+
+# Ustaw prędkość na 50 (tryb 128 kroków), do przodu
+loco drive speed set 50 -l 3 --forward
+
+# Zatrzymaj lokomotywę
+loco drive speed set 0 -l 3
+
+# Hamowanie awaryjne (krok prędkości 1)
+loco drive speed set 1 -l 3
+
+# Użyj trybu 28 kroków
+loco drive speed set 20 -l 5 --steps 28
+```
+
+Wartości prędkości zależą od używanego trybu kroków:
+
+| Kroki | Zakres | Uwagi |
+| --- | --- | --- |
+| 14 | 0–15 | 0 = stop, 1 = hamowanie awaryjne, 2–15 = kroki 1–14 |
+| 28 | 0–28 | 0 = stop, 1 = hamowanie awaryjne, 2–28 = kroki 1–27 |
+| 128 | 0–127 | 0 = stop, 1 = hamowanie awaryjne, 2–127 = kroki 1–126 |
+
+<Warning>
+  `--loco` jest wymagany dla `speed set` i `speed get`. Polecenie odmówi uruchomienia bez niego.
+</Warning>
+
+---
+
+## Polecenia programowania — `loco prog`
+
+Grupa poleceń `loco prog` zapewnia operacje dekodera wyższego poziomu, które działają na bazie odczytów i zapisów CV: programowanie adresów, wykrywanie dekodera, głośność, jasność, mapowanie funkcji i reset fabryczny.
+
+Wszystkie podpolecenia `prog` domyślnie używają **toru programującego** (gdy `-l 0` lub brak flagi `-l`). Przekazanie niezerowego adresu lokomotywy przez `-l` przełącza na **PoM**.
+
+### Wykrywanie dekodera
+
+Zidentyfikuj dekoder zamontowany w lokomotywie, odczytując CV7 (wersja) i CV8 (producent):
+
+```bash
+loco prog detect-decoder
+```
+
+### Programowanie adresu
+
+```bash
+# Odczytaj bieżący adres (odczytuje CV1, CV17, CV18 i CV29)
+loco prog addr get
+
+# Zaprogramuj długi adres (128–9999)
+loco prog addr set 1234
+
+# Zaprogramuj i zweryfikuj zapisane wartości
+loco prog addr set 1234 --verify
+```
+
+### Głośność — tylko dekodery dźwiękowe
+
+```bash
+# Odczytaj głośność główną jako procent (0–100)
+loco prog volume get
+
+# Ustaw głośność główną na 50%
+loco prog volume set 50
+```
+
+<Note>
+  Polecenia `volume` nie mają wpływu na dekodery, które nie obsługują dźwięku. `detect-decoder` może pomóc potwierdzić, czy Twój dekoder to wariant dźwiękowy.
+</Note>
+
+### Jasność — poziomy oświetlenia per wyjście
+
+```bash
+# Wypisz jasność dla wszystkich adresowalnych wyjść oświetlenia
+loco prog brightness list
+
+# Ustaw O1 na 50% i O2 na 10% w jednym poleceniu
+loco prog brightness set O1=50,O2=10
+
+# Ustaw wiele wyjść z przypisaniami rozdzielonymi spacjami
+loco prog brightness set O1=10 O6=50
+
+# Odczytaj bieżącą jasność dla wyjścia 1 (przekaż numer wyjścia)
+loco prog brightness get 1
+```
+
+#### Identyfikacja, które wyjście kontroluje które światło — `brightness test`
+
+Zanim możesz ustawić sensowne poziomy jasności, musisz wiedzieć, które fizyczne światło na modelu odpowiada każdemu wyjściu dekodera. Interaktywne polecenie `test` świeci jednym wyjściem naraz, gdy obserwujesz model i naciskasz Enter, aby przejść dalej.
+
+```bash
+# Uruchom interaktywną sekwencję identyfikacji (domyślnie 5-sekundowy wstęp)
+loco prog brightness test
+```
+
+Włącz wszystkie funkcje oświetlenia na pojedździe przed rozpoczęciem testu. Narzędzie:
+
+1. Wyłączy wszystkie wyjścia.
+2. Zaświeci każde wyjście po kolei przy 50% jasności (konfigurowalne przez `--brightness`).
+3. Zatrzyma się i czeka, aż naciśniesz Enter po odnotowaniu, które światło jest włączone.
+4. Przywróci wszystkie oryginalne wartości jasności po zakończeniu.
+
+Użyj numerów wyjść zgłoszonych przez test przy uruchamianiu `loco prog mapping set`.
+
+### Mapowanie funkcji
+
+Mapuj klawisze funkcji DCC do fizycznych wyjść dekodera. Każde przypisanie to `FUNCTION=OUTPUTS`; wiele wyjść dla tej samej funkcji jest rozdzielonych przecinkami.
+
+```bash
+# Mapuj F0 do wyjść O1 i O2, F1 do O4 i O6
+loco prog mapping set F0=O1,O2 F1=O4,O6
+
+# Mapuj tylko przedni reflektor F0
+loco prog mapping set F0=F0_F --forward
+
+# Mapuj tylko tylny reflektor F0
+loco prog mapping set F0=F0_R --reverse
+
+# Mapuj F2 do wyjść AUX, PoM na lokomotywie 3
+loco prog mapping set F2=AUX3,AUX5 -l 3
+```
+
+Wspierane tokeny wyjść: `O<n>`, `FO<n>`, `AUX<n>`, `F0_F` (F0 do przodu), `F0_R` (F0 do tyłu). Na RailBOX RB 2112/2110 użyj `F0_F` i `F0_R` zamiast `O1` dla wyjść reflektorów.
+
+### Reset fabryczny
+
+Zresetuj dekoder do domyślnych ustawień fabrycznych zapisując do CV8. Dokładna wartość resetu zależy od dekodera (RailBOX RB23xx: `1`; ESU LokSound 5 i ZIMO MS/MN: `8`). BigFred wykrywa typ dekodera automatycznie.
+
+```bash
+# Pełny reset fabryczny
+loco prog factory-reset
+
+# Reset, ale przywróć istniejący adres DCC po nim
+loco prog factory-reset --preserve-addr
+```
+
+<Warning>
+  Reset fabryczny nadpisuje **wszystkie** wartości CV, w tym każdy tuning silnika, konfigurację dźwięku i mapowania funkcji, które ustawiłeś. Najpierw wykonaj kopię CV z `loco prog cv get cv1-cv255 > backup.txt`.
+</Warning>
+
+---
+
+## Wspólne flagi
+
+Te flagi są akceptowane przez większość podpoleceń `loco`:
+
+| Flaga | Krótka | Domyślnie | Opis |
+| --- | --- | --- | --- |
+| `--debug` | `-v` | false | Szczegółowe wyjście: drukuje surowe bajty pakietu do stderr |
+| `--loco` | `-l` | `0` | Adres DCC lokomotywy. `0` = tor programujący; niezerowy = PoM na głównym |
+| `--timeout` |  | `10` | Limit czasu odpowiedzi centrali w sekundach |
+| `--track` | `-t` | _(auto)_ | Wymuś typ toru: `prog` dla toru programującego, `pom` dla toru głównego |
+| `--verify` |  | false | Odczytaj z powrotem po zapisie, aby potwierdzić, że wartość została przyjęta |
+| `--retry` |  | `0` | Powtórz żądanie odczytu tyle dodatkowych razy przy awarii |
+
+<Note>
+  Gdy `--loco` to `0` i `--track` nie jest ustawione, `loco` automatycznie wybiera tor programujący. Gdy `--loco` to niezerowy adres i `--track` nie jest ustawione, automatycznie wybiera PoM. Możesz to nadpisać jawną flagą `--track`.
+</Note>

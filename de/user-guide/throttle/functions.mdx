@@ -1,0 +1,102 @@
+---
+title: "Konfigurieren und Verwenden von Lokomotivfunktionen in BigFred"
+sidebarTitle: "Funktionen"
+description: "Weisen Sie DCC-Funktionen F0–F28 Beschriftungen und Symbole zu, lösen Sie sie über die Fahrpult-UI aus und konfigurieren Sie fahrzeugspezifische Funktionssätze auf der Seite Meine Fahrzeuge."
+---
+
+DCC-Funktionen lassen Sie Dekoderausgänge steuern, die von Geschwindigkeit und Richtung unabhängig sind — wie Scheinwerfer, Horn, Glocke, Rauchgeneratoren und Kupplungsgeräusche. BigFred lässt Sie jede Funktion beschriften, ein Symbol zuweisen und sie direkt vom Fahrpult mit einem einzigen Tippen auslösen. Sie konfigurieren Funktionen einmal pro Fahrzeug, und sie erscheinen automatisch auf dem Fahrpult, jedes Mal wenn Sie diese Lokomotive auswählen.
+
+## Was sind DCC-Funktionen?
+
+BigFred unterstützt Funktionsausgänge F0 bis F28. Konventionell:
+
+- **F0** ist der Scheinwerfer (Vorder- und/oder Rückleuchten)
+- **F1–F28** werden vom Dekoderhersteller Geräuschen, Lichteffekten und physischen Ausgängen zugewiesen
+
+Das exakte Verhalten jeder Funktionsnummer hängt von Ihrem Dekoder ab. BigFred diktiert nicht, was eine Funktion tut — es sendet einfach den Ein/Aus-Umschalter an den Dekoder. Ihre Beschriftungen und Symbole erinnern Sie daran, was jede Nummer steuert.
+
+## Das Funktionsraster auf der Fahrpultseite
+
+Wenn Sie ein Fahrzeug auf der Fahrpultseite auswählen, zeigt BigFred alle konfigurierten Funktionen dieses Fahrzeugs als **Raster von Tasten** im linken Panel an. Jede Taste zeigt:
+
+- Die Funktionsnummer (F0, F1, F2 …) in der Ecke
+- Ein Symbol, das den Funktionstyp darstellt
+- Eine kurze Beschriftung unter dem Symbol
+
+Tippen Sie auf eine Taste, um die Funktion ein- oder auszuschalten. Eine Taste, die derzeit **ein** ist, erscheint heller und hervorgehoben; eine, die **aus** ist, ist gedämpft. BigFred spiegelt den Live-Status von der Zentrale wider — wenn ein anderes Fahrpult (oder ein Skript) eine Funktion ändert, aktualisiert sich Ihr Raster automatisch.
+
+## Funktionen für Zugverbände
+
+Wenn Sie einen **Zugverband** anstelle eines einzelnen Fahrzeugs auswählen, wechselt das Funktionspanel von einem flachen Raster in die Ansicht **Zug-Funktions-Akkordeons**. Jede Mitglieds-Lokomotive erhält einen eigenen einklappbaren Abschnitt, der ihren Namen, die aktuelle Geschwindigkeit und ihr eigenes Funktionsraster zeigt.
+
+<Accordion title="Wie das Akkordeon funktioniert">
+  Jede Zeile im Akkordeon entspricht einem Mitglied des Verbands. Tippen Sie auf den Zeilenkopf, um die Funktionstasten dieses Mitglieds zu erweitern oder einzuklappen. Sie können mehrere Mitglieder gleichzeitig erweitert haben.
+
+  - **Führende** Mitglieder sind mit einem „Führend“-Abzeichen gekennzeichnet — dies sind die Lokomotiven, deren Geschwindigkeitsanzeige als Referenz für den ganzen Zug verwendet wird.
+  - **Dummy**-Mitglieder (Fahrzeuge ohne DCC-Adresse) erscheinen als einfache Zeilen mit einem „Dummy“-Abzeichen und ohne Funktionstasten, da sie keinen Dekoder tragen.
+  - Das Tippen einer Funktionstaste im Abschnitt eines Mitglieds sendet den Befehl nur an die DCC-Adresse dieser spezifischen Lokomotive.
+</Accordion>
+
+## Zuweisung von Funktionen zu einem Fahrzeug
+
+Sie konfigurieren den Funktionssatz eines Fahrzeugs auf der Seite **Meine Fahrzeuge**. Änderungen werden sofort im Fahrpult-Raster wirksam.
+
+<Steps>
+  <Step title="Gehen Sie zu Meine Fahrzeuge">
+    Wählen Sie **Meine Fahrzeuge** aus der Hauptnavigation. Suchen Sie das Fahrzeug, das Sie konfigurieren möchten, und öffnen Sie seine Detailansicht.
+  </Step>
+  <Step title="Öffnen Sie den Funktionseditor">
+    Klicken Sie auf den Tab **Funktionen** (oder das Tune-Symbol) auf der Fahrzeugdetailseite. Sie sehen eine Liste aller derzeit konfigurierten Funktionen für dieses Fahrzeug.
+  </Step>
+  <Step title="Fügen Sie eine Funktion hinzu oder bearbeiten Sie sie">
+    Klicken Sie auf **Funktion hinzufügen**, um einen neuen Eintrag zu erstellen, oder klicken Sie auf eine bestehende Funktion, um sie zu bearbeiten. Für jede Funktion legen Sie fest:
+
+    - **Funktionsnummer** — der DCC-Funktionsindex (0–28), den dieser Eintrag steuert
+    - **Beschriftung** — ein kurzer Anzeigename auf der Fahrpulttaste (zum Beispiel „Horn“ oder „Scheinwerfer“)
+    - **Symbol** — wählen Sie aus BigFreds Symbolkatalog (siehe unten)
+    - **Typ** — **Umschalter** (die Funktion bleibt ein, bis Sie erneut drücken) oder **Moment** (die Funktion ist nur ein, während die Taste gehalten wird)
+  </Step>
+  <Step title="Speichern Sie Ihre Änderungen">
+    Klicken Sie auf **Speichern**. Die Fahrpultseite übernimmt den neuen Funktionssatz beim nächsten Auswählen dieses Fahrzeugs — oder sofort, wenn es bereits das aktive Fahrzeug ist.
+  </Step>
+</Steps>
+
+<Note>
+  Sie können den Funktionseditor auch direkt von der Fahrpultseite erreichen. Während das Fahrzeug ausgewählt ist, tippen Sie auf das **Tune-Symbol** (Schieberegler) in der Fahrpult-Kopfzeile. BigFred navigiert Sie direkt zum Funktionseditor dieses Fahrzeugs und bringt Sie zurück zum Fahrpult, wenn Sie fertig sind.
+</Note>
+
+## Funktionssymbole
+
+BigFred enthält einen Katalog von Symbolen, der die häufigsten Dekoderausgänge abdeckt. Wenn Sie den Symbolwähler im Funktionseditor öffnen, können Sie das gesamte Set durchsuchen. Gängige Symbole umfassen:
+
+| Kategorie | Beispiele |
+| --- | --- |
+| Lichter | Scheinwerfer, Führerhausbeleuchtung, Grabenlichter, Mars-Licht, Blitzlicht |
+| Geräusche | Horn, Glocke, Pfeife, Bremsquietschen, Prime Mover |
+| Effekte | Rauch, Lüfter, Stromabnehmer |
+| Mechanisch | Kupplung, Entkuppler, Stromabnehmer heben/senken |
+| Generisch | Ein/Aus, Umschalter, Stern |
+
+Wenn Sie kein Symbol zuweisen, zeigt BigFred einen generischen Platzhalter auf der Funktionstaste. Die Zuweisung eines erkennbaren Symbols macht es viel einfacher, die richtige Taste beim Betrieb schnell zu finden.
+
+## Vorlagen: vorkonfigurierte Funktionssätze
+
+Funktionsdefinitionen manuell für jede Lokomotive einzugeben wäre mühsam. BigFred enthält **Fahrzeugvorlagen**, die einen vollständigen Funktionssatz für gängige Dekoderfamilien und Modelltypen vorkonfigurieren. Die Anwendung einer Vorlage füllt alle Funktionsnummern, Beschriftungen, Symbole und Typen in einem Schritt aus.
+
+<Note>
+  Vorlagen sind ein Ausgangspunkt — Sie können eine anwenden und dann einzelne Funktionen anpassen, um der spezifischen Programmierung Ihres Dekoders zu entsprechen. Änderungen, die Sie nach dem Anwenden einer Vorlage machen, beeinflussen die Vorlage selbst nicht.
+</Note>
+
+### Anwenden einer Vorlage
+
+<Steps>
+  <Step title="Erstellen oder bearbeiten Sie ein Fahrzeug">
+    Klicken Sie auf der Seite **Meine Fahrzeuge** auf **Fahrzeug hinzufügen**, um einen neuen Eintrag zu erstellen, oder öffnen Sie ein bestehendes Fahrzeug.
+  </Step>
+  <Step title="Wählen Sie eine Vorlage">
+    Suchen Sie im Fahrzeugformular das Feld **Vorlage** und wählen Sie die Vorlage, die am besten zu Ihrer Dekoderfamilie oder Ihrem Lokomotivtyp passt. BigFred füllt die Funktionsfelder automatisch aus.
+  </Step>
+  <Step title="Überprüfen und speichern">
+    Vergleichen Sie die vorausgefüllten Funktionen mit der Dokumentation Ihres Dekoders und passen Sie unterschiedliche an. Speichern Sie dann das Fahrzeug. Alle konfigurierten Funktionen erscheinen sofort im Fahrpult-Raster, wenn Sie diese Lokomotive auswählen.
+  </Step>
+</Steps>

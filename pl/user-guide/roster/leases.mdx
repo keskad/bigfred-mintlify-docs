@@ -1,0 +1,101 @@
+---
+title: "Przekazywanie tymczasowych praw jazdy przez wypożyczenia BigFred"
+sidebarTitle: "Wypożyczenia"
+description: "Wypożycz kontrolę nad pojazdem lub pociągiem innemu użytkownikowi BigFred. Ustaw czas ważności i opcjonalny limit prędkości, po czym odzyskaj w dowolnym momencie."
+---
+
+System wypożyczeń BigFred pozwala tymczasowo przekazać prawo prowadzenia jednego z Twoich pojazdów lub pociągów innemu użytkownikowi tej samej sesji makiety. Własność nigdy się nie zmienia — możesz w dowolnym momencie odzyskać lokomotywę, a wypożyczenie wygasa automatycznie, gdy skończy się czas. Wypożyczenia to zalecany sposób, aby pozwolić gościowi klubowemu wypróbować Twoją maszynę bez oddawania poświadczeń konta ani przenoszenia rejestracji.
+
+## Jak działają wypożyczenia
+
+Gdy udzielasz wypożyczenia:
+
+- **Odbiorca (pożyczający)** zyskuje możliwość wyboru i prowadzenia docelowego pojazdu lub pociągu ze swojego sterownika.
+- Ty (**właściciel**) zachowujesz pełną własność — nadal możesz edytować pojazd, usunąć go z makiety lub odwołać wypożyczenie w dowolnym momencie.
+- Opcjonalny **limit prędkości** ogranicza, jak szybko pożyczający może prowadzić: jeśli pchnie suwak powyżej limitu, BigFred po cichu przycina polecenie do wartości limitu.
+- **Czas ważności** odlicza się od momentu utworzenia wypożyczenia. Gdy osiągnie zero, prawa jazdy wracają do Ciebie automatycznie, a slot sterownika pożyczającego zostaje zwolniony.
+
+Wypożyczenie obejmuje dokładnie jeden cel — pojedynczy pojazd lub cały skład pociągowy. Możesz mieć wiele wypożyczeń jednocześnie (po jednym na pojazd lub pociąg, który posiadasz).
+
+## Udzielanie wypożyczenia
+
+<Steps>
+  <Step title="Przejdź do strony Wypożyczenia">
+    Przejdź do **Wypożyczenia** z głównego menu, następnie kliknij zakładkę **Udzielone**. Alternatywnie otwórz dowolną kartę pojazdu lub pociągu i kliknij przycisk **Wypożycz** — wypełni to cel za Ciebie.
+  </Step>
+  <Step title="Otwórz okno Wypożycz">
+    Kliknij przycisk **Wypożycz** (ikona uścisku dłoni) w prawym górnym rogu zakładki Udzielone. Okno tworzenia wypożyczenia się otwiera.
+  </Step>
+  <Step title="Wybierz pojazd lub pociąg do wypożyczenia">
+    Użyj listy rozwijanej **Cel**, aby wybrać pojazd lub pociąg, który chcesz wypożyczyć. Lista rozwijana pokazuje każdy Twój pojazd i pociąg, który jest obecnie na aktywnej makiecie. Jeśli otworzyłeś okno z karty pojazdu lub pociągu, cel jest już wybrany.
+  </Step>
+  <Step title="Wybierz odbiorcę">
+    Zacznij wpisywać nazwę użytkownika w polu **Użytkownik** i wybierz odbiorcę z listy autouzupełniania. Pokazywani są tylko użytkownicy uczestniczący obecnie w tej samej sesji makiety.
+  </Step>
+  <Step title="Ustaw limit prędkości (opcjonalnie)">
+    Wprowadź wartość w polu **Limit prędkości**. To wartość kroku prędkości DCC w zakresie **0–127**. Wartość `0` oznacza brak limitu — pożyczający może jechać z pełną prędkością. Dowolna wartość od `1` do `127` ogranicza pożyczającego do tego kroku prędkości DCC; na przykład `64` ogranicza go do mniej więcej połowy zakresu prędkości dekodera.
+
+    <Note>
+      Limit prędkości jest wymuszany na serwerze BigFred, nie tylko w aplikacji. Jeśli pożyczający wyśle polecenie prędkości powyżej limitu — na przykład używając zewnętrznego kontrolera DCC — serwer podmieni wartość na ograniczoną, zanim dotrze ona do centrali.
+    </Note>
+  </Step>
+  <Step title="Ustaw czas trwania">
+    Wprowadź czas trwania wypożyczenia w **godzinach** i **minutach**. Minimum to 1 minuta; nie ma sztywnego maksimum, ale pamiętaj, że pożyczający zachowuje prawa jazdy przez pełny czas trwania, chyba że odwołasz wypożyczenie wcześniej. Typowe przekazanie na sesji klubowej trwa 30 minut.
+  </Step>
+  <Step title="Potwierdź">
+    Kliknij **Wypożycz**. Wypożyczenie jest tworzone natychmiast. Odbiorca zobaczy pojazd lub pociąg na liście Wypożyczenia → Otrzymane i może zacząć prowadzić go ze sterownika od razu.
+  </Step>
+</Steps>
+
+## Przeglądanie otrzymanych wypożyczeń
+
+Przejdź do **Wypożyczenia → Otrzymane**, aby zobaczyć każdy pojazd i pociąg, które inni użytkownicy Ci wypożyczyli. Każdy wiersz pokazuje:
+
+- nazwę pojazdu lub pociągu,
+- login użytkownika, który Ci go wypożyczył,
+- odliczający zegar pokazujący pozostały czas.
+
+Gdy masz aktywne wypożyczenie, cel pojawia się w oknie konfiguracji sterownika obok Twoich własnych pojazdów i pociągów. Nie ma wizualnej różnicy na suwaku sterownika — prowadzisz go dokładnie tak, jak własną lokomotywę.
+
+### Wcześniejsze zwrócenie wypożyczenia
+
+Jeśli skończysz prowadzić przed wygaśnięciem zegara, możesz zwrócić wypożyczenie właścicielowi:
+
+1. Przejdź do **Wypożyczenia → Otrzymane**.
+2. Kliknij przycisk **Zwróć** (strzałka odpowiedzi) w wierszu wypożyczenia.
+3. Potwierdź. Wypożyczenie jest natychmiast odwołane, a prawa jazdy wracają do właściciela.
+
+## Przeglądanie i zarządzanie udzielonymi wypożyczeniami
+
+Przejdź do **Wypożyczenia → Udzielone**, aby zobaczyć każde wypożyczenie, jakie wydałeś. Każdy wiersz pokazuje nazwę celu, login pożyczającego i pozostały czas. Kliknij dowolny wiersz, aby otworzyć okno **Kontrola wypożyczenia**, w którym możesz:
+
+- **Wydłużyć lub skrócić czas trwania** aktualizując pozostały czas,
+- **Zmienić limit prędkości** bez odwoływania wypożyczenia,
+- **Odwołać wypożyczenie** natychmiast, aby odzyskać pojazd lub pociąg.
+
+### Odwoływanie wypożyczenia
+
+Aby odzyskać pojazd lub pociąg przed wygaśnięciem wypożyczenia:
+
+1. Przejdź do **Wypożyczenia → Udzielone**.
+2. Kliknij wiersz wypożyczenia dla celu, który chcesz odzyskać.
+3. W oknie Kontrola wypożyczenia kliknij **Odwołaj**.
+4. Wypożyczenie jest anulowane natychmiast. Slot sterownika pożyczającego jest czyszczony i nie może już wybrać pojazdu ani pociągu.
+
+## Zegar wypożyczenia
+
+Gdy prowadzisz wypożyczony pojazd, w UI sterownika pojawia się zegar odliczający. Zegar zmienia się na pomarańczowy, gdy pozostaje mniej niż pięć minut, i na czerwony w ostatniej minucie. Gdy zegar osiągnie zero:
+
+- Sterownik automatycznie ustawia prędkość na 0 dla tego slotu.
+- Slot jest czyszczony — pojazd lub pociąg jest odznaczany.
+- Prawa jazdy wracają do właściciela.
+
+Upewnij się, że jesteś w bezpiecznej pozycji do zatrzymania, zanim wygasi wypożyczenie, na którym polegasz.
+
+## Przejęcie sterowania (takeover)
+
+W sesji nastawni nastawniczy może z powodów bezpieczeństwa zażądać krótkiego **przejęcia** sterownika — na przykład, aby zatrzymać pojazd, który ma za chwilę minąć zamknięty sygnalizator. Przejęcie tworzy krótkie automatyczne wypożyczenie (trwające do 5 minut) od Ciebie do nastawniczego. Zobaczysz powiadomienie na swoim sterowniku; masz 15-sekundowe okno na przyjęcie lub odrzucenie żądania. Jeśli nie odpowiesz, przejęcie jest udzielane automatycznie.
+
+<Warning>
+  Przejęcie to mechanizm bezpieczeństwa, nie ręczne wypożyczenie. Nie możesz sam utworzyć przejęcia ze strony Wypożyczenia. Wypożyczenia przejęcia są wyświetlane obok zwykłych wypożyczeń w Wypożyczenia → Otrzymane dla nastawniczego i w Wypożyczenia → Udzielone dla prowadzącego.
+</Warning>

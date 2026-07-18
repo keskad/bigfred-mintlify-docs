@@ -1,0 +1,77 @@
+---
+title: "Erstellung und Verwaltung von BigFred-Anlagen und -Sitzungen"
+sidebarTitle: "Anlagen"
+description: "Erstellen und verwalten Sie BigFred-Anlagen. Weisen Sie Zentralen und Stellwerke zu, setzen Sie Fahrzeugbegrenzungen pro Benutzer und sperren Sie Anlagen zwischen Sitzungen."
+---
+
+Eine **Anlage** ist der oberste Container, den Bediener bei der Anmeldung bei BigFred auswählen. Jede Anlage hat ihre eigene Fahrzeugliste, ihre eigenen Zentralen und ihre eigene Sammlung von Stellwerken. Denken Sie an eine Anlage als benannte Fahrsitzung oder physischen Standort — Sie könnten eine für die Clubwerkbank haben, eine für die Ausstellungshalle und eine für die Heimanlage eines Mitglieds.
+
+## Die System-Anlage
+
+<Note>
+  BigFred erstellt beim ersten Start automatisch eine **System-Anlage** (angezeigt als _Standard (Werkstatt)_). Diese Anlage ist immer als Notlösungs-Anmeldeziel verfügbar — auch wenn jede andere Anlage gesperrt ist, können Bediener am Anmeldebildschirm immer noch die System-Anlage wählen.
+
+  Der Name der System-Anlage ist fest und kann nicht geändert oder gelöscht werden.
+</Note>
+
+## Die Anlagen-Tabelle
+
+Öffnen Sie **Admin → Anlagen**, um alle Anlagen zu sehen. Jede Zeile zeigt den Anlagennamen, seinen Typ (System oder Benutzerdefiniert) und seinen aktuellen Status (Aktiv oder Gesperrt).
+
+## Eine Anlage erstellen
+
+<Steps>
+  <Step title="Öffnen Sie den Erstellungsdialog">
+    Navigieren Sie zu **Admin → Anlagen** und klicken Sie auf **Neue Anlage**.
+  </Step>
+  <Step title="Benennen Sie die Anlage">
+    Geben Sie einen beschreibenden **Namen** ein — zum Beispiel `Ausstellungshalle 2025`.
+  </Step>
+  <Step title="Weisen Sie Zentralen zu">
+    Verwenden Sie die Mehrfachauswahl **Zentralen**. Mindestens eine Zentrale ist erforderlich.
+  </Step>
+  <Step title="Weisen Sie Stellwerke zu (optional)">
+    Verwenden Sie die Mehrfachauswahl **Stellwerke**, um Signalhäuser an diese Anlage anzuhängen.
+  </Step>
+  <Step title="Zusätzliche Optionen setzen (optional)">
+    - **Max. Fahrzeuge pro Benutzer** — deckelt, wie viele Fahrzeuge jeder Bediener gleichzeitig fahren kann. Standardmäßig 8.
+    - **Funkchat** — schaltet die Phrasenchat-Funktion zwischen Fahrern und Stellwerkern um. Standardmäßig aktiviert.
+    - **Admin-PIN** — setzt eine numerische PIN für temporäre Admin/Stellwerker-Erhöhung.
+  </Step>
+  <Step title="Speichern">
+    Klicken Sie auf **Erstellen**.
+  </Step>
+</Steps>
+
+## Eine Anlage bearbeiten
+
+Klicken Sie auf das **Bleistiftsymbol** auf einer beliebigen Anlagenzeile. Sie können umbenennen, Zentralen und Stellwerke hinzufügen/entfernen, Fahrzeugbegrenzung anpassen, Funkchat umschalten und Admin-PIN rotieren.
+
+## Eine Anlage sperren und entsperren
+
+- **Zum Sperren:** Klicken Sie auf das **Schlosssymbol**. Statusabzeichen wechselt zu **Gesperrt**. Bestehende Sitzungen bleiben unbeeinträchtigt.
+- **Zum Entsperren:** Klicken Sie auf das **Entsperrsymbol**. Status kehrt zu **Aktiv** zurück.
+
+<Note>
+  Wenn alle Anlagen gesperrt sind, bleibt die System-Anlage als letzte Lösung sichtbar.
+</Note>
+
+## Stellwerke verwalten
+
+<Steps>
+  <Step title="Zu Stellwerken navigieren">
+    Gehen Sie zu **Admin → Stellwerke**.
+  </Step>
+  <Step title="Ein Stellwerk erstellen">
+    Klicken Sie auf **Neues Stellwerk**. Geben Sie einen **Namen** (erforderlich) und einen optionalen **Standort** ein.
+  </Step>
+  <Step title="Einer Anlage zuweisen">
+    Gehen Sie zurück zu **Admin → Anlagen**, bearbeiten Sie die Anlage und fügen Sie das Stellwerk hinzu.
+  </Step>
+</Steps>
+
+## Eine Anlage löschen
+
+Klicken Sie auf das **rote Mülleimersymbol**. Das Löschen einer Anlage entfernt ihre Listenassoziationen, aber **nicht** die Zentralen, Benutzerfahrzeuge oder Stellwerke selbst.
+
+Die System-Anlage kann nicht gelöscht werden.

@@ -1,0 +1,111 @@
+---
+title: "Bauen und Fahren von Multi-Lokomotiv-Verbänden in BigFred"
+sidebarTitle: "Züge"
+description: "Gruppieren Sie mehrere Fahrzeuge zu einem Zugverband, setzen Sie Geschwindigkeits-Multiplikatoren pro Mitglied und fahren Sie die gesamte Formation als eine Einheit vom BigFred-Fahrpult."
+---
+
+Ein Zug in BigFred ist eine geordnete Gruppe von Fahrzeugen, die Sie als eine einzige Einheit fahren. Wenn Sie den Fahrpultregler bewegen, verteilt BigFred den Geschwindigkeitsbefehl gleichzeitig an jedes angetriebene Mitglied des Verbands und wendet Geschwindigkeits-Multiplikatoren pro Mitglied an, damit Lokomotiven mit unterschiedlichen Geschwindigkeitseigenschaften im Gleichschritt bleiben. Züge können jede Mischung aus Fahrzeugarten enthalten — einschließlich antriebsloser Wagen und reiner Geräuschdekoder — und die gesamte Formation kann wie ein einzelnes Fahrzeug auf der aktiven Anlage platziert werden.
+
+## Was einen Zug ausmacht
+
+Jeder Zug hat:
+
+- Einen **Namen**, der ihn im Fahrpult und in der Anlagenliste identifiziert.
+- Eine geordnete Liste von **Mitgliedern**, die jeweils auf eines Ihrer registrierten Fahrzeuge zeigen.
+- Einstellungen pro Mitglied, die abstimmen, wie jedes Mitglied auf Fahrpultbefehle reagiert.
+
+Das Mitglied auf **Position 1** (an der Spitze der Liste) ist das führende Fahrzeug. Seine Geschwindigkeit ist die Referenz, die am Fahrpultregler verwendet wird, und die Beschriftungen in der Fahrpult-UI zeigen standardmäßig den Namen dieses Fahrzeugs.
+
+<Note>
+  Ein Fahrzeug kann jeweils nur einem Zug angehören. BigFred verhindert, dass Sie dasselbe Fahrzeug zu zwei verschiedenen Zügen hinzufügen. Wenn Sie das Fahrzeug in einem anderen Verband benötigen, bearbeiten Sie zuerst den ursprünglichen Zug und entfernen Sie es.
+</Note>
+
+## Zug erstellen
+
+<Steps>
+  <Step title="Öffnen Sie Meine Züge">
+    Navigieren Sie zu **Meine Züge** aus dem Hauptmenü. Die Seite listet jeden Zug, den Sie gebaut haben.
+  </Step>
+  <Step title="Beginnen Sie einen neuen Zug">
+    Klicken Sie auf **Neuer Zug**. Der Zug-Dialog öffnet sich mit einer leeren Mitgliederliste.
+  </Step>
+  <Step title="Geben Sie dem Zug einen Namen">
+    Geben Sie einen Namen ein, der die Formation beschreibt — zum Beispiel `Morgenexpress` oder `Rangierlok + Wagen`. Der Name ist erforderlich.
+  </Step>
+  <Step title="Mitglieder hinzufügen">
+    Verwenden Sie das Dropdown **Mitglied hinzufügen** unten in der Mitgliederliste, um ein Fahrzeug aus Ihrer Liste zu wählen, und klicken Sie dann auf **Hinzufügen**. Wiederholen Sie für jedes Fahrzeug im Verband. Fahrzeuge, die bereits Mitglieder eines anderen Zuges sind, sind aus dem Picker ausgeschlossen.
+
+    Jedes Fahrzeug wird beim Hinzufügen ans Ende der Liste angehängt. Die DCC-Adresse des Fahrzeugs wird als schnelle Referenz neben seinem Namen angezeigt.
+  </Step>
+  <Step title="Ordnen Sie die Reihenfolge">
+    Verwenden Sie die Pfeiltasten **↑** und **↓** auf jeder Zeile, um die Mitglieder umzuordnen. Das oberste Mitglied ist Position 1 — das führende Fahrzeug.
+  </Step>
+  <Step title="Markieren Sie umgekehrte Mitglieder">
+    Wenn ein Fahrzeug in der entgegengesetzten Orientierung gekuppelt ist (seine DCC-Vorwärtsrichtung zeigt zum Ende des Zuges), schalten Sie den Schalter **Umgekehrt** auf dieser Zeile ein. BigFred invertiert das Richtungsbit für umgekehrte Mitglieder, sodass sich der ganze Verband in dieselbe physische Richtung bewegt.
+  </Step>
+  <Step title="Speichern">
+    Klicken Sie auf **Erstellen**. Der Zug wird in Ihrer Liste gespeichert. Sie können Geschwindigkeitseinstellungen pro Mitglied nach dem Speichern feinabstimmen — siehe [Mitgliedseinstellungen](#mitgliedseinstellungen) unten.
+  </Step>
+</Steps>
+
+## Mitgliedseinstellungen
+
+Nach dem Erstellen eines Zuges können Sie erweiterte Parameter pro Mitglied anpassen, indem Sie den Bearbeitungsdialog des Zuges öffnen oder, auf einigen Anlagen, über das Mitgliederpanel der Fahrpultseite. Der vollständige Satz von Einstellungen pro Mitglied ist:
+
+| Einstellung | Beschreibung | Standard |
+| --- | --- | --- |
+| **Geschwindigkeits-Multiplikator** | Skaliert den an dieses Mitglied gesendeten Geschwindigkeitsbefehl. Zum Beispiel sendet `0,9` 90 % des Fahrpultwerts. Verwenden Sie dies, um Motoren mit unterschiedlichen Höchstgeschwindigkeitseigenschaften zu korrigieren. | `1,0` |
+| **Von Geschwindigkeit ausschließen** | Wenn aktiviert, sendet BigFred niemals einen Geschwindigkeitsbefehl an dieses Mitglied. Verwenden Sie es für Wagen mit einem Geräusch- oder Lichtdekoder, die Funktionsbefehle erhalten sollen, aber sich nicht bewegen dürfen. | Aus |
+| **Umgekehrt** | Invertiert das DCC-Richtungsbit für dieses Mitglied. | Aus |
+| **Startverzögerung (ms)** | Verzögert den ersten Geschwindigkeitsbefehl an dieses Mitglied, nachdem der Verband beginnt zu fahren. Nützlich, wenn eine nachlaufende Lokomotive leicht hinter dem Führenden zurückbleiben soll. | `0` |
+| **Beschleunigungsrampe (ms)** | Zeit in Millisekunden, über die BigFred die Geschwindigkeit dieses Mitglieds bei Beschleunigungsbefehlen hochrampt. | `0` |
+| **Max. Schritte Beschleunigungsrampe** | Maximale Anzahl von DCC-Geschwindigkeitsschritten, die pro Rampen-Tick während der Beschleunigung angewendet werden. | `0` |
+| **Bremsrampe (ms)** | Zeit in Millisekunden, über die BigFred die Geschwindigkeit dieses Mitglieds bei Bremsbefehlen herabrampt. | `0` |
+| **Max. Schritte Bremsrampe** | Maximale Anzahl von DCC-Geschwindigkeitsschritten, die pro Rampen-Tick während des Bremsens angewendet werden. | `0` |
+
+<Note>
+  Das Setzen von Rampenzeit und Max-Schritten auf `0` deaktiviert das Rampen für dieses Mitglied — die eigenen Massenträgheits-Einstellungen des Dekoders übernehmen.
+</Note>
+
+## Zug bearbeiten
+
+Klicken Sie auf das **Bearbeiten**-Symbol auf einer Zugkarte in **Meine Züge**, um den Zug-Dialog wieder zu öffnen. Sie können den Zug umbenennen, Mitglieder umordnen, neue Fahrzeuge hinzufügen, das Umgekehrt-Flag umschalten oder Mitglieder entfernen. Das Speichern des Dialogs aktualisiert den Verband sofort in jeder aktiven Fahrpultsitzung.
+
+## Zug löschen
+
+Klicken Sie auf das **Löschen**-Symbol auf einer Zugkarte und bestätigen Sie. Das Löschen eines Zuges entfernt ihn aus Ihrer Liste und aus der aktiven Anlage. Die einzelnen Fahrzeuge, die Mitglieder waren, werden freigegeben — sie werden nicht gelöscht — und Sie können sie sofort einem neuen Zug hinzufügen.
+
+## Zug zur Anlage hinzufügen
+
+Das Hinzufügen eines Zuges zur aktiven Anlage funktioniert genauso wie für einzelne Fahrzeuge:
+
+1. Gehen Sie zu **Meine Züge** und suchen Sie den Zug, den Sie platzieren möchten.
+2. Klicken Sie auf **Zur Anlage hinzufügen**.
+3. Der Zug erscheint nun auf **Verfügbare Züge** und im Fahrpult-Setup-Dialog für alle Bediener.
+
+Um einen Zug von der Anlage zu entfernen, ohne ihn zu löschen, klicken Sie auf **Von Anlage entfernen** auf der Zugkarte in **Verfügbare Züge** oder **Meine Züge**.
+
+## Einen Zug fahren
+
+<Steps>
+  <Step title="Öffnen Sie den Fahrpult-Setup-Dialog">
+    Tippen Sie auf der Fahrpultseite auf das Lokomotiv-Symbol oder den aktuellen Fahrzeugnamen, um den Setup-Dialog zu öffnen.
+  </Step>
+  <Step title="Wechseln Sie zu Züge">
+    Wählen Sie im Setup-Dialog den Tab **Züge**. Die Liste zeigt jeden Zug, der derzeit auf der aktiven Anlage ist.
+  </Step>
+  <Step title="Wählen Sie Ihren Zug">
+    Tippen Sie auf Ihren Zugnamen. Das Fahrpult weist den Verband Ihrem aktiven Slot zu.
+  </Step>
+  <Step title="Fahren">
+    Bewegen Sie den Geschwindigkeitsregler wie üblich. BigFred sendet einen Geschwindigkeitsbefehl an jedes angetriebene Mitglied des Verbands, skaliert durch den Geschwindigkeits-Multiplikator jedes Mitglieds. Mitglieder mit aktiviertem **Von Geschwindigkeit ausschließen** erhalten nur Funktions- und Richtungsbefehle.
+  </Step>
+</Steps>
+
+### Funktions-Akkordeons
+
+Auf der Fahrpultseite erhält jedes Mitglied des aktiven Zuges sein eigenes einklappbares Funktionspanel, das mit dem Namen des Fahrzeugs beschriftet ist. Erweitern Sie das Panel eines Mitglieds, um Zugriff auf seine F0–F31-Funktionstasten zu erhalten. Damit können Sie zum Beispiel das Horn der Führungslokomotive tönen lassen, während der Geräuschwagen stumm bleibt, ohne zwischen separaten Fahrpult-Slots zu wechseln.
+
+<Accordion title="Warum driftet mein Verband bei Geschwindigkeit aus dem Takt?">
+  Geschwindigkeitsdrift zwischen Mitgliedern bedeutet normalerweise, dass ihre Motoren unterschiedliche Geschwindigkeitseigenschaften haben. Feinabstimmen Sie den **Geschwindigkeits-Multiplikator** am schnelleren Mitglied — versuchen Sie, ihn jeweils um `0,05` zu reduzieren, bis beide Fahrzeuge bei Ihrer typischen Betriebsposition mit der gleichen physischen Geschwindigkeit laufen. Sie können auch die Beschleunigungs- und Bremsrampen pro Mitglied aktivieren und abstimmen, um jede Verzögerung beim Geschwindigkeitswechsel zu glätten.
+</Accordion>

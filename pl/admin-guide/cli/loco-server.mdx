@@ -1,0 +1,99 @@
+---
+title: "loco-server CLI: odniesienie poleceń backendu BigFred"
+sidebarTitle: "loco-server"
+description: "Odniesienie do polecenia loco-server, które uruchamia backend BigFreda. Kluczowe flagi dla adresu HTTP, ścieżki bazy, sekretu JWT, Redis i logowania."
+---
+
+`loco-server` to plik binarny, który uruchamia backend BigFreda. Gdy go uruchomisz, wywołuje serwer HTTP i WebSocket, do którego łączy się webowe UI, zarządza sidecarem Redis/Valkey przez supervisord do stanu w czasie rzeczywistym i uruchamia demona `dcc-bus` dla każdej skonfigurowanej centrali. Dla większości wdrożeń uruchamiasz go raz na swoim hubie i zostawiasz działającego.
+
+## Podstawowe użycie
+
+```bash
+# Uruchom ze wszystkimi domyślnymi (nasłuchuje na 0.0.0.0:8080)
+./loco-server
+
+# Nasłuchuj na innym adresie lub porcie
+./loco-server --http 0.0.0.0:9090
+
+# Ustaw trwały sekret JWT, aby sesje przetrwały restarty
+./loco-server --jwt-secret "$(openssl rand -hex 32)"
+```
+
+<Note>
+  Jeżeli nie ustawisz sekretu JWT, `loco-server` generuje losowy przy starcie i loguje ostrzeżenie. Wszystkie zalogowane sesje będą unieważnione za każdym razem, gdy serwer się zrestartuje. Ustaw `--jwt-secret` (lub zmienną środowiskową `BIGFRED_JWT_SECRET`) w każdym środowisku, gdzie trwałość sesji ma znaczenie.
+</Note>
+
+---
+
+## Odniesienie do flag
+
+| Flaga | Domyślnie | Opis |
+| --- | --- | --- |
+| `--http` | `0.0.0.0:8080` | Adres i port nasłuchu HTTP |
+| `--db` | `bigfred.db` | Ścieżka do pliku bazy SQLite |
+| `--jwt-secret` | _(losowy)_ | Sekret hex lub base64 używany do podpisywania JWT sesji. Wraca do `BIGFRED_JWT_SECRET`, potem generuje losową wartość per uruchomienie |
+| `--secure-cookie` | `false` | Ustawia flagę `Secure` na ciasteczkach sesji. Włącz zawsze, gdy serwer jest dostępny przez HTTPS |
+| `--log-level` | `info` | Szczegółowość logu: `debug`, `info`, `warn` lub `error` |
+| `--redis-external` | `false` | Połącz z istniejącą instancją Redis/Valkey zamiast zarządzanego sidecara. Gdy ustawione, `loco-server` łączy się z `--redis-addr` bezpośrednio i nie uruchamia własnego demona |
+| `--redis-addr` | _(redis-bind:redis-port)_ | Adres połączenia Redis (`host:port`), używany przez `loco-server` i `dcc-bus`. Domyślnie zarządzany adres bind i port, gdy nie ustawione |
+| `--redis-no-persist` | `false` | Wyłącz snapshoty RDB dla zarządzanego demona Redis. Przydatne w efemerycznych lub niskozapisowych wdrożeniach, gdzie nie potrzebujesz stanu na dysku |
+| `--enable-telemetry` | `false` | Uruchom Grafana Alloy przez supervisord i eksportuj metryki OTLP dla `loco-server` i `dcc-bus` |
+| `--no-supervisor` | `false` | Pomiń supervisord całkowicie. Wyłącza sidecar Redis i zarządzanie procesami `dcc-bus`. Przeznaczone tylko do lokalnego developmentu |
+
+<Warning>
+  Nie używaj `--no-supervisor` na produkcji. Bez supervisord, sidecar Redis i demony `dcc-bus` nie są uruchamiane, co wyłącza polecenia sterownika w czasie rzeczywistym, wypożyczenia jazdy i żądania przejęcia.
+</Warning>
+
+---
+
+## Zmienne środowiskowe
+
+| Zmienna | Opis |
+| --- | --- |
+| `BIGFRED_JWT_SECRET` | Ustawia sekret podpisu JWT bez umieszczania go w wierszu poleceń. Ma pierwszeństwo przed `--jwt-secret`, jeżeli oba są obecne. Użyj tego w plikach jednostek systemd i środowiskach kontenerów, aby zachować sekret poza listami procesów |
+| `BIGFRED_LOG_LEVEL` | Nadpisuje flagę `--log-level`. Akceptuje te same wartości: `debug`, `info`, `warn`, `error` |
+
+Ustawianie sekretu JWT przez środowisko to zalecane podejście dla wdrożeń produkcyjnych:
+
+```bash
+export BIGFRED_JWT_SECRET="$(openssl rand -hex 32)"
+./loco-server
+```
+
+---
+
+## Plik konfiguracyjny
+
+Na obrazach hubów `loco-server` czyta ustawienia z `/data/etc/loco-server.conf` przy starcie. Plik używa prostego formatu `KEY=VALUE` (styl dotenv); komentarze zaczynają się od `#`, a puste linie są ignorowane. Flagi CLI zawsze nadpisują wartości z pliku.
+
+```text /data/etc/loco-server.conf
+HTTP=0.0.0.0:8080
+DB=/data/bigfred.db
+# JWT_SECRET=          # pusty = env BIGFRED_JWT_SECRET lub losowy sekret per uruchomienie
+SECURE_COOKIE=true
+LOG_LEVEL=info
+
+REDIS_EXTERNAL=false
+REDIS_NO_PERSIST=false
+
+ENABLE_TELEMETRY=false
+```
+
+Przy każdym starcie `loco-server` również zapisuje w pełni zakomentowany szablon referencyjny do `/data/etc/loco-server.conf.defaults`. Ten plik dokumentuje każdy wspierany klucz z jego wbudowaną wartością domyślną. Nie jest odczytywany w czasie działania — skopiuj klucze z niego do `loco-server.conf`, aby zastosować zmiany.
+
+Po pełne odniesienie kluczy konfiguracji i szczegóły trwałości zobacz stronę [Konfiguracja](/pl/admin-guide/configuration).
+
+---
+
+## Podpolecenie `dcc-bus`
+
+`loco-server` zawiera podpolecenie `dcc-bus`, które jest uruchamiane automatycznie przez supervisord — po jednym wystąpieniu na centralę skonfigurowaną w bazie. Każdy proces `dcc-bus` posiada niskopoziomową komunikację DCC dla jednej centrali i wymienia wiadomości jazdy, funkcji i CV z `loco-server` przez Redis.
+
+```bash
+# To jest uruchamiane automatycznie — nie musisz wywoływać tego ręcznie
+loco-server dcc-bus ...
+```
+
+<Note>
+  Nie powinieneś musieć uruchamiać `loco-server dcc-bus` bezpośrednio. Jeżeli demon `dcc-bus` nie uruchamia się lub nieoczekiwanie się restartuje, sprawdź pliki logów supervisord i zwiększ `--log-level` do `debug`, aby uzyskać więcej szczegółów.
+</Note>

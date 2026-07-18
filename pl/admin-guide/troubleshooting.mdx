@@ -1,0 +1,194 @@
+---
+title: "Rozwiązywanie problemów BigFred: napraw częste problemy serwera"
+sidebarTitle: "Rozwiązywanie problemów"
+description: "Diagnozuj i naprawiaj najczęstsze problemy BigFred: awarie połączeń, lokomotywy nie reagują, wyczerpanie slotów, utraty sesji i problemy z logowaniem."
+---
+
+Większość problemów BigFred należy do kilku kategorii: serwer jest nieosiągalny, centrala nie komunikuje się, sesje nie przetrwają restartów lub stała tabela slotów LocoNet jest pełna. Przejdź przez elementy akordeonu poniżej, aby uzyskać wskazówki krok po kroku dla każdego problemu. Jeżeli potrzebujesz więcej szczegółów o logach i narzędziach diagnostycznych, zobacz [Diagnostykę](/pl/admin-guide/diagnostics).
+
+<AccordionGroup>
+  <Accordion title="Nie mogę połączyć się z BigFredem w przeglądarce">
+    **Cel:** dotrzeć do webowego UI BigFreda z Twojego urządzenia.
+
+    1. **Potwierdź, że loco-server działa.** Na maszynie hosta uruchom:
+       ```bash
+       supervisorctl status loco-server
+       ```
+       Status powinien pokazać `RUNNING`. Jeżeli pokazuje `FATAL` lub `STOPPED`, sprawdź log startowy:
+       ```bash
+       supervisorctl tail loco-server stderr
+       ```
+    2. **Zweryfikuj adres i port serwera.** Domyślnie BigFred nasłuchuje na porcie **8080**. Otwórz:
+       ```text
+       http://<server-ip>:8080
+       ```
+       Zastąp rzeczywistym adresem IP swojego serwera. Jeżeli zmieniłeś port w `loco-server.conf`, użyj tego portu.
+    3. **Sprawdź reguły zapory i routera.** Port 8080 musi być osiągalny z Twojego urządzenia. Na hoście Linux:
+       ```bash
+       sudo ufw status
+       # lub
+       sudo iptables -L -n | grep 8080
+       ```
+       Dodaj regułę zezwalającą, jeżeli port jest zablokowany.
+    4. **Przetestuj endpoint zdrowia z innego urządzenia**, aby potwierdzić, że serwer działa, a problem jest po stronie sieci:
+       ```bash
+       curl http://<server-ip>:8080/healthz
+       # Oczekiwane: ok
+       ```
+       Jeżeli zwraca `ok`, ale przeglądarka nie może załadować UI, problem to prawdopodobnie rozszerzenie przeglądarki, VPN lub rozwiązywanie nazwy mDNS.
+  </Accordion>
+
+  <Accordion title="Lokomotywa nie reaguje / polecenia prędkości ignorowane">
+    **Cel:** wysyłać polecenia prędkości i kierunku, które rzeczywiście poruszą lokomotywą.
+
+    1. **Sprawdź status centrali.** Otwórz **Admin → Centrale sterujące** i potwierdź, że centrala pokazuje się jako online. Stan offline lub błędu oznacza, że BigFred nie może dosięgnąć sprzętu.
+    2. **Sprawdź logi dcc-bus.** Otwórz **Admin → Logi**, wybierz demon dcc-bus dla swojej centrali i szukaj błędów połączenia lub powtarzających się komunikatów ponawiania.
+    3. **Dla central Z21:** zweryfikuj, że adres IP Z21 jest poprawny i że port UDP **21105** jest osiągalny z serwera BigFred:
+       ```bash
+       # Potwierdź osiągalność UDP (wymaga netcat z flagą -u)
+       nc -zu <z21-ip> 21105 && echo "osiągalny"
+       ```
+       Potwierdź też, że wbudowana zapora Z21 (jeżeli jest) zezwala na połączenia z IP serwera BigFred.
+    4. **Dla połączeń szeregowych LocoNet:** zweryfikuj ścieżkę urządzenia i szybkość bodów w konfiguracji centrali. Częsty punkt startu, jeśli nie jesteś pewien ścieżki urządzenia, to:
+       ```text
+       serial://autodetect:57600
+       ```
+       To pozwala BigFredowi skanować pierwszy dostępny port szeregowy przy 57600 bodów. Ustaw jawną ścieżkę, gdy potwierdzisz, jakie urządzenie odpowiada.
+    5. **Zweryfikuj adres DCC.** Adres skonfigurowany w liście pojazdów BigFred musi pasować do adresu zaprogramowanego w dekoderze. Niezgodność powoduje wysyłanie poleceń do innej (lub nieistniejącej) lokomotywy.
+    6. **Potwierdź, że pojazd jest na liście makiety.** Otwórz listę i sprawdź, że pojazd istnieje i jest przypisany do właściwej makiety. Pojazdów spoza listy nie można wypożyczyć ani prowadzić.
+  </Accordion>
+
+  <Accordion title="Sesje wygasają natychmiast po restarcie serwera">
+    **Cel:** pozostać zalogowanym po restarcie BigFreda.
+
+    Prawie zawsze jest to spowodowane brakującym `JWT_SECRET`. Gdy żaden sekret nie jest skonfigurowany, BigFred generuje losowy przy każdym starcie. Każdy token sesji podpisany poprzednim sekretem staje się nieprawidłowy w chwili restartu serwera.
+
+    **Rozwiązanie:** ustaw stabilną, sekretną wartość w `loco-server.conf`:
+
+    ```ini
+    JWT_SECRET=<twoj-dlugi-losowy-sekret>
+    ```
+
+    Wygeneruj silny sekret za pomocą:
+
+    ```bash
+    openssl rand -base64 32
+    ```
+
+    Zrestartuj loco-server po zapisaniu zmiany:
+
+    ```bash
+    supervisorctl restart loco-server
+    ```
+
+    Od tego momentu wszystkie nowe sesje pozostaną ważne przez restarty, dopóki `JWT_SECRET` się nie zmieni.
+
+    <Warning>
+      Nie udostępniaj ani nie zapisuj `JWT_SECRET` w kontroli wersji. Każdy, kto uzyska tę wartość, może sfałszować prawidłowe tokeny sesji.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Wyczerpanie slotów LocoNet — nie można aktywować kolejnych lokomotyw">
+    **Cel:** zwolnić sloty LocoNet, aby nowe lokomotywy mogły być aktywowane.
+
+    Centrale LocoNet mają stałą tabelę slotów. BigFred rezerwuje domyślnie do **80 slotów**. Gdy tabela jest pełna, nowe lokomotywy nie mogą być aktywowane, dopóki istniejący slot nie zostanie zwolniony.
+
+    1. Otwórz **Admin → Sloty magistrali DCC** i wybierz swoją centralę LocoNet.
+    2. Sprawdź **pasek budżetu slotów** na górze. Jeżeli pokazuje `80 / 80` (lub Twoje skonfigurowane maksimum), tabela jest pełna.
+    3. Przeskanuj tabelę wypożyczeń w poszukiwaniu **nieaktywnych slotów** — wpisów, których trzymający nie jest już połączony lub których adres DCC nie był prowadzony od dłuższego czasu. Kolumna **Ostatnia jazda** i podświetlenie wiersza na bursztynowo pomagają je zidentyfikować.
+    4. Kliknij **Zwolnij** obok każdego nieaktywnego wpisu i potwierdź okno.
+    5. Aby zapobiec monopolizacji tabeli slotów przez jednego użytkownika w przyszłości, rozważ obniżenie limitu `MaxLoconetSlots` per użytkownik w konfiguracji centrali, tak by sloty były rozkładane równiej między operatorów.
+
+    <Tip>
+      Jeśli regularnie osiągasz wyczerpanie slotów z dużą listą, trzymaj stronę diagnostyki slotów otwartą na zapasowym ekranie podczas sesji operacyjnych, aby wychwytywać i zwalniać nieaktywne wpisy zanim tabela się zapełni.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Fizyczny pulpit (aplikacja Z21 / WiThrottle) nie może się połączyć">
+    **Cel:** sparować sprzętowy lub aplikacyjny sterownik z BigFredem.
+
+    1. **Potwierdź, że serwer protokołu jest włączony.** Otwórz **Admin → Centrale sterujące**, wybierz odpowiednią centralę i zweryfikuj, że serwer Z21 lub WiThrottle jest włączony.
+    2. **Sprawdź oczekiwane porty:**
+       | Protokół | Transport | Port domyślny |
+       | --- | --- | --- |
+       | Z21 | UDP | 21105 |
+       | WiThrottle | TCP | 12090 |
+       | Upewnij się, że zapora sieciowa zezwala na połączenia przychodzące na tych portach do serwera BigFred. |
+    3. **Dla aplikacji WiThrottle:** potwierdź, że adres strego parowania pasuje do tego, co widzi aplikacja. Domyślny adres strego to **3**. Jeżeli zmieniłeś to w konfiguracji centrali, wprowadź pasujący adres w aplikacji.
+    4. **Sprawdź logi dcc-bus pod kątem błędów parowania.** Otwórz **Admin → Logi** i wybierz demon dcc-bus dla dotkniętej centrali. Szukaj linii wspominających adres IP pulpitu, błędy uwierzytelniania lub „no free session”.
+    5. **Zweryfikuj, że pulpit jest w tym samym segmencie sieci** co serwer BigFred lub że routing jest na miejscu. Większość aplikacji sterownikowych wymaga multicastu lub bezpośredniego dostępu IP — nie zadziałają przez izolowane VLAN-y bez dodatkowego routingu.
+  </Accordion>
+
+  <Accordion title="Dziennik audytu jest pusty">
+    **Cel:** zobaczyć ostatnią aktywność w Dzienniku audytu.
+
+    Dziennik audytu jest oparty o Redis Stream w sidecarze Valkey. Jeżeli Valkey nie działa przy starcie BigFreda, usługa audytu jest wyłączona i dziennik zawsze będzie wyglądał na pusty — żaden błąd nie jest pokazywany użytkownikowi.
+
+    1. **Sprawdź logi Valkey.** Otwórz **Admin → Logi** i wybierz źródło logów Valkey. Szukaj błędów startowych lub statusu `FATAL`.
+    2. **Sprawdź status supervisord** dla procesu Valkey:
+       ```bash
+       supervisorctl status valkey
+       ```
+       Jeżeli jest zatrzymany lub w pętli awarii, zrestartuj:
+       ```bash
+       supervisorctl start valkey
+       ```
+       Następnie zrestartuj loco-server, aby może się podłączyć do teraz działającego Valkey:
+       ```bash
+       supervisorctl restart loco-server
+       ```
+    3. **Upewnij się, że działasz pod supervisord.** Jeżeli uruchomiłeś loco-server z `--no-supervisor`, sidecar Valkey nie jest zarządzany automatycznie. Usuń tę flagę, aby supervisord uruchamiał i monitorował wszystkie procesy razem.
+
+    <Note>
+      Nowe wpisy audytu pojawiają się dopiero po tym, jak loco-server pomyślnie połączy się z Valkey. Wpisy przeszłe sprzed awarii są zachowane w Redis Stream i pojawią się ponownie po przywróceniu połączenia.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Zapomniałem PIN-u administratora">
+    **Cel:** odzyskać dostęp administratora, gdy nie możesz się zalogować.
+
+    BigFred nie zapewnia funkcji resetowania PIN-u w UI. Ścieżka odzyskiwania to usunięcie pliku bazy danych (`bigfred.db`), tak aby loco-server ponownie zaszczepił świeże konto administratora przy następnym starcie. **To wymazuje wszystkie dane** — użytkowników, pojazdy, makiety i konfigurację central.
+
+    1. Zatrzymaj loco-server:
+       ```bash
+       supervisorctl stop loco-server
+       ```
+    2. Usuń plik bazy danych. Domyślna nazwa pliku to `bigfred.db` w katalogu roboczym loco-server; sprawdź `loco-server.conf` pod kątem niestandardowej ścieżki `DB=`:
+       ```bash
+       rm /path/to/bigfred.db
+       ```
+    3. Uruchom loco-server ponownie:
+       ```bash
+       supervisorctl start loco-server
+       ```
+    4. Zaloguj się z domyślnymi danymi: **admin / 123456**.
+    5. Zmień PIN natychmiast z ustawień swojego konta.
+
+    <Warning>
+      Usunięcie `bigfred.db` trwale usuwa wszystkich użytkowników, pojazdy, makiety i konfigurację central. Wykonaj kopię pliku najpierw, jeżeli chcesz zachować jakiekolwiek z tych danych.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Czuwak aktywuje się nieoczekiwanie">
+    **Cel:** zapobiec niezamierzonym hamowaniom awaryjnym podczas sesji operacyjnej.
+
+    Funkcja bezpieczeństwa czuwaka dcc-bus stosuje hamowanie awaryjne do wszystkich aktywnych lokomotyw, gdy serwer przestaje otrzymywać wiadomości pulsu WebSocket od klienta sterownika. Próg to około **6 sekund** bez pulsu.
+
+    **Częste przyczyny:**
+
+    - **Utrata WiFi** — urządzenie uruchamiające sterownik BigFred krótko traci połączenie
+    - **Karta przeglądarki w tle** — na urządzeniach mobilnych przełączenie z przeglądarki lub zablokowanie ekranu zawiesza kartę i wstrzymuje WebSocket
+    - **Zatłoczenie sieci** — wysokie opóźnienie powoduje, że pulsy przychodzą za późno
+
+    **Jak temu zapobiec:**
+
+    1. **Trzymaj kartę sterownika BigFred aktywną i widoczną.** Na telefonie lub tablecie nie blokuj ekranu i nie przełączaj do innej aplikacji podczas prowadzenia lokomotyw.
+    2. **Zapobiegaj blokadzie ekranu na urządzeniu sterownika.** Na Androidzie: Ustawienia → Wyświetlacz → Wygaszanie ekranu → ustaw „Nigdy” lub długi interwał podczas pracy. Na iOS: Ustawienia → Ekran i jasność → Autoblokada → Nigdy.
+    3. **Zapewnij silny sygnał WiFi w pobliżu makiety.** Wystarczy zgubiona ramka, aby wyzwolić czuwak. Rozważ dedykowany punkt dostępu blisko obszaru operacyjnego, jeżeli sygnał jest marginalny.
+    4. **Użyj połączenia przewodowego dla serwera BigFred** zamiast WiFi, aby wyeliminować jeden potencjalny punkt awarii w ścieżce między przeglądarką a serwerem.
+
+    <Tip>
+      Czuwak to funkcja bezpieczeństwa, nie błąd. Zapewnia, że rozłączony telefon nie zostawi lokomotywy jadącej bez kontroli na makiecie. Zaprojektuj konfigurację operacyjną tak, aby urządzenie sterownika pozostawało połączone i wybudzone przez całą sesję.
+    </Tip>
+  </Accordion>
+</AccordionGroup>

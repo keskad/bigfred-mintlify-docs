@@ -1,0 +1,103 @@
+---
+title: "Stellwerker-Rolle: Verwaltung von Stellwerkssitzungen in BigFred"
+sidebarTitle: "Stellwerker"
+description: "Der Stellwerker kontrolliert Zugbewegungen durch ein BigFred-Stellwerk. Erfahren Sie, wie Sie die Rolle beanspruchen, Fahrer überwachen und Fahrpultübernahmen durchführen."
+---
+
+Der Stellwerker ist der Bediener, der für die Kontrolle der Zugbewegungen durch ein bestimmtes Stellwerk verantwortlich ist — eine Weichenverbindung, einen Bahnhofsknoten oder jeden anderen kontrollierten Bereich der Anlage. Im Gegensatz zu Fahrern, die jeweils unabhängig mit ihrer eigenen Lokomotive arbeiten, konzentriert sich ein Stellwerker auf das große Bild: wer sich nähert, wer die Freigabe zum Fahren hat und ob etwas sofort stoppen muss. Die Rolle ist optional; Anlagen ohne Stellwerker verwenden die Stellwerksseiten einfach als Koordinationshilfe ohne Torkontrolle.
+
+## Die Stellwerker-Rolle in BigFred
+
+Jedes Stellwerk kann jeweils höchstens einen Besetzer haben, und nur ein Bediener mit der **Stellwerker**-Rolle kann eines besetzen. Die Rolle ist eine Eigenschaft Ihres Benutzerkontos auf einer bestimmten Anlage — sie ist nicht pro Stellwerk. Das bedeutet, sobald Ihnen die Stellwerker-Rolle gewährt wird, können Sie jedes Stellwerk auf dieser Anlage besetzen, aber Sie können jeweils nur eines besetzen.
+
+Fahrer ohne Stellwerker-Rolle können dennoch jede Stellwerksseite anzeigen, um zu sehen, wer sie besetzt und den Besetzungsstatus zu beobachten, aber die Taste **Besetzen** erscheint für sie nicht.
+
+## Stellwerker werden
+
+Es gibt zwei Wege, wie die Stellwerker-Rolle Ihnen zugewiesen werden kann:
+
+- **Admin befördert Sie vom Dashboard** — ein Bediener mit Admin-Rechten kann auf das Beförderungssymbol neben Ihrem Namen in der Tabelle Online-Benutzer auf dem Home-Dashboard klicken. Dies gewährt Ihnen dauerhaft die Stellwerker-Rolle für diese Anlage (bis sie explizit widerrufen wird).
+- **Sie fordern die Rolle selbst vom Dashboard an** — wenn Sie noch kein Admin sind, können Sie auf dasselbe Beförderungssymbol neben dem Namen eines anderen Fahrers klicken, aber Sie werden zur Eingabe der Admin-PIN der Anlage aufgefordert, um die Änderung zu autorisieren.
+
+<Steps>
+  <Step title="Öffnen Sie das Home-Dashboard">
+    Navigieren Sie zur **Home**-Seite. Die Tabelle Online-Benutzer oben zeigt alle, die derzeit mit der Anlage verbunden sind.
+  </Step>
+  <Step title="Lokalisieren Sie den Zielbediener">
+    Suchen Sie die Zeile für den Fahrer, den Sie befördern möchten (oder Ihr eigenes Konto, wenn ein Admin dies tut). Nur Benutzer, die derzeit die **Fahrer**-Rolle innehaben, zeigen die Beförderungstaste zum Stellwerker.
+  </Step>
+  <Step title="Klicken Sie auf das Beförderungssymbol">
+    Klicken Sie in der Aktionen-Spalte für diesen Benutzer auf das Ingenieurs-/Helm-Symbol. Wenn Sie Admin sind, geschieht die Rollenänderung sofort. Wenn Sie kein Admin sind, öffnet sich ein PIN-Dialog.
+  </Step>
+  <Step title="Geben Sie die Admin-PIN ein (falls erforderlich)">
+    Geben Sie die Admin-PIN der Anlage ein und bestätigen Sie. BigFred fordert in Ihrem Namen eine temporäre zweiminütige Admin-Erhöhung (sudo) an und wendet dann die Rollenzuweisung an. Die Erhöhung läuft automatisch ab — Sie bleiben nach dieser Aktion kein Admin.
+  </Step>
+  <Step title="Besetzen Sie ein Stellwerk">
+    Mit aktiver Stellwerker-Rolle öffnen Sie ein beliebiges Stellwerk vom Dashboard und klicken auf **Besetzen**, um mit der Besetzung zu beginnen.
+  </Step>
+</Steps>
+
+## Zurücktreten von der Rolle
+
+Um die Stellwerker-Rolle abzugeben, klickt ein Admin (oder ein anderer Bediener mit PIN-Erhöhung) auf das Herabstufungssymbol — das Zug-Symbol — neben Ihrem Namen in der Tabelle Online-Benutzer. Dies bringt Ihr Konto zur Fahrer-Rolle zurück. Wenn Sie derzeit ein Stellwerk besetzen, verlassen Sie es zuerst — die Rollenentfernung beendet eine aktive Sitzung nicht automatisch.
+
+## Was der Stellwerker tun kann
+
+Sobald Sie ein Stellwerk besetzen, haben Sie vollen Zugriff auf alle drei Arbeitspanels. Ihre Schlüsselfähigkeiten sind:
+
+<Accordion title="Funkphrasen an Fahrer senden">
+  Klicken Sie im **Chat**-Panel auf die Antworttaste einer beliebigen eingehenden Nachricht, um den Phrasen-Picker zu öffnen. Wählen Sie die passende Funkphrase — wie **Einfahrt erlaubt**, **Ausfahrt freigegeben**, **Fahrstraße gesetzt** oder **Sofort halten** — und fügen Sie optional eine kurze Freitextnotiz hinzu. Die Nachricht wird direkt an diesen Fahrer gesendet und auch im Stellwerkschat für alle Besetzer sichtbar geloggt.
+
+  Sie können auch eine Nachricht direkt vom **Listen**-Panel aus initiieren: Klicken Sie auf das Funkantennen-Symbol auf der Fahrzeug- oder Zugzeile, die Sie ansprechen möchten. Dies öffnet denselben Phrasen-Picker, voradressiert an den Eigentümer dieses Fahrzeugs.
+</Accordion>
+
+<Accordion title="Liste überwachen">
+  Das **Listen**-Panel listet jedes auf der Anlage registrierte Fahrzeug und jeden Zug. Ein **In Bewegung**-Chip erscheint neben jedem Verband, der sich derzeit bewegt (Geschwindigkeit ungleich Null auf dem DCC-Bus). Verwenden Sie das Suchfeld, um nach Bedienername oder Fahrzeugname zu filtern. Dies gibt Ihnen einen Echtzeitblick auf das, was auf der Anlage geschieht, auch wenn Bediener nicht anrufen.
+</Accordion>
+
+<Accordion title="Nothalt für ein bestimmtes Fahrzeug auslösen">
+  Klicken Sie im **Listen**-Panel auf das Stopp-Symbol (🛑) auf einer beliebigen Fahrzeug- oder Zugzeile, um einen auf diesen Verband gerichteten Nothalt auszulösen. BigFred bittet Sie um Bestätigung, bevor der Befehl gesendet wird. Verwenden Sie dies nur, wenn ein Fahrzeug sofort anhalten muss und der Fahrer nicht auf Funkrufe reagiert.
+</Accordion>
+
+<Accordion title="Bahnhofsansagen abspielen">
+  Öffnen Sie das Panel **Ansagen** und klicken Sie auf einen beliebigen Eintrag, um den vorgefertigten PA-Clip auf Ihrem Gerät abzuspielen. Siehe die [Stellwerks-Übersicht](/de/user-guide/interlockings/overview#eine-zugansage-machen) für volle Details.
+</Accordion>
+
+## Fahrpultübernahme
+
+In Ausnahmesituationen — zum Beispiel, ein Fahrer reagiert nicht und seine Lokomotive bewegt sich auf einen Konflikt zu — können Sie eine kurze Übernahme seines Fahrpults anfordern, um den Zug sicher zum Halten zu bringen.
+
+<Warning>
+  Eine Fahrpultübernahme ist ein Notfall-Werkzeug. Sie unterbricht die Sitzung des Fahrers und übernimmt die Kontrolle über seine Lokomotive ohne vorherige Zustimmung. Verwenden Sie sie nur, wenn Funkrufe unbeantwortet geblieben sind und die Sicherheit es verlangt. Der Stellwerker muss die Lokomotive zum vollständigen Stillstand bringen (Geschwindigkeit 0), bevor die Übernahme freigegeben werden kann; das Übernahmefenster ist zeitlich begrenzt und die Kontrolle kehrt automatisch zum Fahrer zurück, wenn die Ausleihe abläuft.
+</Warning>
+
+<Steps>
+  <Step title="Lokalisieren Sie das Fahrzeug im Listen-Panel">
+    Suchen Sie das Fahrzeug oder den Zug des Bedieners im **Listen**-Panel. Fahrzeuge in Bewegung zeigen einen **In Bewegung**-Chip.
+  </Step>
+  <Step title="Klicken Sie auf das Übernahmesymbol">
+    Klicken Sie auf das Tausch-/Pfeile-Symbol (⇄) auf dieser Zeile. BigFred sendet sofort eine Übernahmeanfrage an die Sitzung des Fahrers und öffnet einen **Warten auf Übernahme**-Dialog auf Ihrem Bildschirm, der einen Countdown zeigt.
+  </Step>
+  <Step title="Fahrer sieht das Anfrage-Overlay">
+    Auf dem Bildschirm des Fahrers erscheint ein Übernahmeanfrage-Dialog mit einem 15-Sekunden-Countdown. Der Fahrer kann auf **Ablehnen** klicken, um die Anfrage sofort abzulehnen. Wenn er nicht ablehnt, bevor der Timer Null erreicht, wird die Übernahme automatisch gewährt.
+  </Step>
+  <Step title="Übernahme wird gewährt">
+    Sobald gewährt (durch Timer-Ablauf oder wenn der Fahrer nicht ablehnt), schließt sich Ihr Wartedialog und ein vollständiges **Fahrpult-Cockpit**-Overlay öffnet sich auf Ihrem Bildschirm. Ein Countdown-Chip im Overlay-Kopf zeigt die verbleibende Ausleihzeit.
+  </Step>
+  <Step title="Zug zum Halt bringen und freigeben">
+    Verwenden Sie das Cockpit, um die Geschwindigkeit auf Null zu reduzieren. Die Taste **Freigeben** im Overlay-Kopf wird nur aktiv, wenn die Geschwindigkeit 0 erreicht. Klicken Sie darauf, um die Übernahme zu beenden und die Kontrolle an den Fahrer zurückzugeben.
+  </Step>
+</Steps>
+
+Wenn der Fahrer die Übernahmeanfrage aktiv ablehnt, schließt sich Ihr Wartedialog und eine kurze Warnung erscheint. In diesem Fall verwenden Sie Funkchat, um mit dem Fahrer zu kommunizieren, bevor Sie es erneut versuchen.
+
+Sie können auch eine ausstehende Übernahmeanfrage selbst abbrechen (bevor sie gewährt wird), indem Sie auf **Abbrechen** in Ihrem Wartedialog klicken.
+
+## Sudo-Erhöhung und PIN-Aufforderungen
+
+Einige Aktionen in BigFred, die die Rollen anderer Benutzer betreffen, erfordern temporäre Admin-Rechte. Wenn Sie noch kein Admin sind und versuchen, einen anderen Bediener zu befördern oder herabzustufen, zeigt BigFred einen PIN-Dialog an und fordert eine **zweiminütige Sudo-Erhöhung** mit der Admin-PIN der Anlage an.
+
+- Die Erhöhung dauert genau zwei Minuten ab dem Moment, in dem sie gewährt wird.
+- Sie ist auf die spezifische Aktion beschränkt — Gewährung oder Widerruf der Stellwerker-Rolle — und läuft automatisch ab.
+- Sie behalten keinen Admin-Zugriff, nachdem das Erhöhungsfenster schließt.
+- Ihr Anlagenadministrator setzt die Admin-PIN in den Anlageneinstellungen. Fragen Sie Ihren Administrator, wenn Sie die PIN für Ihre Anlage nicht kennen.

@@ -1,0 +1,130 @@
+---
+title: "Steuern von BigFred mit einem Gamepad oder USB-Controller"
+sidebarTitle: "Gamepad"
+description: "Verbinden Sie ein USB- oder Bluetooth-Gamepad mit Ihrem Gerät und ordnen Sie seine Achsen und Tasten Fahrpultgeschwindigkeit, -richtung, Nothalt und Lokomotivfunktionen zu."
+---
+
+BigFred unterstützt jedes USB-HID-Gamepad oder Bluetooth-Controller, den Ihr Browser über die Standard-[Gamepad-API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API) sehen kann. Dazu gehören beliebte Controller wie Xbox, PlayStation und generische USB-Gamepads sowie dedizierte Modelleisenbahn-Handregler, die sich als HID-Joysticks präsentieren. Nach dem Mapping können Sie frei um Ihre Anlage laufen und fahren, ohne den Bildschirm zu berühren.
+
+## Unterstützte Hardware
+
+Jeder von der Gamepad-API Ihres Browsers erkannte Controller funktioniert. Dazu gehören:
+
+- **USB-HID-Gamepads** — einstecken und der Browser erkennt sie sofort
+- **Bluetooth-Controller** — zuerst auf Betriebssystemebene koppeln, dann die Fahrpultseite öffnen
+- **Zwei-Achsen-Joysticks** — jedes Gerät mit mindestens einer analogen Achse und einigen Tasten
+
+<Note>
+  Die Unterstützung der Browser-Gamepad-API ist in Chrome und Edge am besten. Firefox unterstützt sie ebenfalls. Die Safari-Unterstützung variiert je nach Version — wenn Ihr Controller nicht erkannt wird, versuchen Sie Chrome.
+</Note>
+
+## Aktivierung der Gamepad-Unterstützung
+
+<Steps>
+  <Step title="Verbinden Sie Ihren Controller">
+    Stecken Sie Ihr USB-Gamepad ein oder koppeln Sie Ihren Bluetooth-Controller auf Betriebssystemebene, bevor Sie BigFred öffnen. Der Browser muss das Gerät sehen, bevor die Seite lädt — oder Sie können es verbinden, während die Fahrpultseite bereits geöffnet ist, und eine beliebige Taste drücken, um es aufzuwecken.
+  </Step>
+  <Step title="Öffnen Sie die Fahrpultseite">
+    Navigieren Sie zu **Fahrpult** in der Hauptnavigation. BigFred erkennt verbundene Gamepads automatisch im Hintergrund. Kein zusätzlicher Treiber oder Plugin ist erforderlich.
+  </Step>
+  <Step title="Öffnen Sie den Gamepad-Mapping-Dialog">
+    Tippen Sie auf das **Gamepad-Symbol** (🎮) in der Fahrpult-Kopfzeile. Wenn das Symbol einen farbigen Rand hat, ist die Gamepad-Steuerung für diese Sitzung bereits aktiv.
+  </Step>
+  <Step title="Vervollständigen Sie die Sicherheitsbestätigung">
+    Beim ersten Öffnen des Dialogs zeigt BigFred eine Sicherheitswarnung an, die Sie daran erinnert, dass achsenbasierte Geschwindigkeitssteuerung unerwartete Bewegungen verursachen kann. Lesen Sie sie und tippen Sie auf **Bestätigen**, um fortzufahren.
+  </Step>
+  <Step title="Kalibrieren Sie den Ruhebereich">
+    BigFred bittet Sie, die Geschwindigkeitsachse für **10 Sekunden** in ihrer natürlichen Ruheposition zu lassen, während es den Mittelpunkt lernt. Diese Ruhekalibrierung stellt sicher, dass ein Federrückstellungs-Stick keine unbeabsichtigte Bewegung verursacht. Klicken Sie auf **Ruheposition lernen**, halten Sie den Stick still und warten Sie, bis der Countdown endet.
+  </Step>
+  <Step title="Konfigurieren Sie Ihr Mapping">
+    Der **Einstellungen**-Bildschirm öffnet sich. Weisen Sie Achsen und Tasten Fahrpult-Aktionen zu (siehe unten) und klicken Sie dann auf **Bestätigen** zum Speichern.
+  </Step>
+</Steps>
+
+## Der Mapping-Dialog
+
+Der Mapping-Dialog führt Sie in der Reihenfolge durch vier Bildschirme:
+
+| Bildschirm | Zweck |
+| --- | --- |
+| **Warnung** | Sicherheitsbestätigung — muss akzeptiert werden, bevor fortgefahren wird |
+| **Erkennen** | Wird angezeigt, wenn kein Controller verbunden ist; fordert Sie auf, einen anzuschließen |
+| **Ruhekalibrierung** | Lernt die Ruheposition der Geschwindigkeitsachse |
+| **Einstellungen** | Vollständiger Achsen- und Tastenzuweisungsbildschirm |
+
+Sobald die Kalibrierung abgeschlossen ist, springt BigFred bei nachfolgenden Öffnungen direkt zu **Einstellungen**.
+
+## Standardmapping
+
+Standardmäßig wendet BigFred die folgenden Standards an, wenn es einen neuen Controller zum ersten Mal erkennt. Sie können jede davon im Mapping-Dialog ändern.
+
+| Steuerung | Standardzuweisung | Hinweise |
+| --- | --- | --- |
+| Geschwindigkeitsachse | Achse 1 (linker Stick, vertikal) | Standardmäßig invertiert, sodass nach oben drücken die Geschwindigkeit erhöht |
+| Achsen-Invertierung | **Ein** | Umschalten, wenn Ihr Stick sich falsch herum anfühlt |
+| Achse aktiviert | **Ein** | Ausschalten, um nur Tasten zu verwenden |
+| Rückwärts-Taste | Nicht zugewiesen | Muss manuell gesetzt werden |
+| Stopp (E-STOP)-Taste | Nicht zugewiesen | Muss manuell gesetzt werden |
+| Beschleunigen-Taste | Nicht zugewiesen | Diskreter Geschwindigkeitsschritt nach oben |
+| Verzögern-Taste | Nicht zugewiesen | Diskreter Geschwindigkeitsschritt nach unten |
+| Funktionstasten | Keine | F0–F28 manuell zuweisen |
+| Gamepad aktiviert | **Aus** | Sie müssen es nach dem Mapping explizit aktivieren |
+
+<Note>
+  Die Achsenindexnummern entsprechen dem rohen Achsen-Array der Gamepad-API des Browsers. Achse 0 ist typischerweise der linke Stick horizontal, Achse 1 der linke Stick vertikal, Achse 2 der rechte Stick horizontal und Achse 3 der rechte Stick vertikal — aber dies variiert je nach Controller. Verwenden Sie die Taste **Achse lernen**, um die korrekte Achse durch Bewegen des Sticks zu erkennen.
+</Note>
+
+## Konfigurieren des Mappings
+
+### Geschwindigkeitsachse
+
+Die Geschwindigkeitsachse übersetzt eine analoge Stickposition in eine Fahrpultgeschwindigkeit von 0 bis zum aktuellen Maximum. Sie können:
+
+- **Achse lernen** — klicken Sie auf **Achse lernen** und bewegen Sie den Stick, den Sie verwenden möchten; BigFred erkennt automatisch die Achse mit der größten Auslenkung
+- **Invertieren** — schalten Sie **Achse invertieren** um, wenn ein Vorwärtsschieben des Sticks die Geschwindigkeit verringert, statt sie zu erhöhen
+- **Achse deaktivieren** — schalten Sie **Achse aktiviert** aus, wenn Sie nur Beschleunigen/Verzögern-Tasten ohne analoge Eingabe verwenden möchten
+
+**Geschwindigkeitsempfindlichkeit** kontrolliert, wie viel des Achsenbereichs auf volle Geschwindigkeit abgebildet wird. Der Divisor-Regler reicht von ÷1,25 (am reaktionsschnellsten — fast der volle Bereich fährt die Lokomotive auf Maximum) bis ÷3 (feinste Kontrolle — der Stick muss viel weiter reisen, um hohe Geschwindigkeiten zu erreichen). Wählen Sie einen niedrigeren Divisor, wenn Sie das Fahrpult zu empfindlich auf kleine Stickbewegungen finden.
+
+**Achsen-Umschalttaste** — Sie können optional eine Gamepad-Taste zuweisen, die die Achse zur Laufzeit ein- und ausschaltet. Damit können Sie eine Totmann-Taste halten, um die Achse zu aktivieren, und sie loslassen, um zur reinen Tastensteuerung zurückzukehren.
+
+### Beschleunigen- und Verzögern-Tasten
+
+Diese bieten diskrete Geschwindigkeitsschritte als Alternative (oder Ergänzung) zur analogen Achse. Jeder Druck der zugewiesenen Taste addiert oder subtrahiert einen Geschwindigkeitsschritt. Das Feld **Geschwindigkeits-Tastenschritte** (Standard 20) kontrolliert die Anzahl gleicher Schritte über den gesamten Geschwindigkeitsbereich; mit 20 Schritten ändert jeder Druck die Geschwindigkeit um etwa 5 % des Maximums.
+
+### Rückwärts- und Stopp-Tasten
+
+- **Rückwärts** — schaltet die Richtung zwischen vorwärts und rückwärts um (äquivalent zum Tippen auf den Rückwärtspfeil auf dem Bildschirm)
+- **Stopp** — löst einen sofortigen Nothalt aus (äquivalent zur Bildschirmtaste **Stopp**)
+
+### Zuweisung von Funktionstasten
+
+Jede konfigurierte DCC-Funktion für das aktive Fahrzeug erscheint im Abschnitt **Funktionen** des Mapping-Dialogs. Klicken Sie auf **Zuweisen** neben einer Funktion und drücken Sie dann die physische Taste auf Ihrem Controller. BigFred bindet diese Taste an die Funktion. Wenn die Taste bereits einer anderen Aktion zugewiesen ist, zeigt BigFred einen Konfliktfehler an und lehnt die Zuweisung ab — löschen Sie zuerst die bestehende Zuweisung.
+
+## Speichern des Mappings
+
+Wenn Sie auf **Bestätigen** klicken, speichert BigFred das Mapping im **Browser-localStorage**, indiziert nach der Hardware-ID des Controllers. Das Mapping bleibt über Sitzungen und Browser-Neustarts erhalten. Wenn Sie den gleichen Controller später wieder verbinden, lädt BigFred das gespeicherte Mapping automatisch.
+
+<Note>
+  Mappings werden pro Controller-ID gespeichert. Wenn Sie mehrere Controller verwenden (z.B. einen an jeder Bedienerstation), erhält jeder sein eigenes unabhängiges Mapping, das im gleichen Browser gespeichert wird.
+</Note>
+
+## Tipps
+
+<CardGroup cols={2}>
+  <Card title="Kabellose Freiheit" icon="bluetooth">
+    Verwenden Sie einen Bluetooth-Controller, damit Sie die volle Länge Ihrer Anlage abgehen können, ohne an einen Bildschirm gefesselt zu sein. Koppeln Sie ihn auf Betriebssystemebene, öffnen Sie die Fahrpultseite und drücken Sie eine beliebige Taste, damit der Browser ihn erkennt.
+  </Card>
+
+  <Card title="Kalibrieren Sie jeden neuen Controller" icon="sliders">
+    Sogar Controller desselben Modells können leicht unterschiedliche Mittelpunkte haben. Führen Sie immer die Ruhekalibrierung durch, wenn Sie ein neues physisches Gerät zum ersten Mal verwenden, um unbeabsichtigtes Kriechen zu vermeiden.
+  </Card>
+
+  <Card title="Achse zum Rangieren deaktivieren" icon="train">
+    Schalten Sie **Achse aktiviert** aus und verwenden Sie nur Beschleunigen/Verzögern-Tasten beim Rangieren in einem engen Bahnhof. Diskrete Schritte geben Ihnen vorhersagbarere Kontrolle bei sehr niedrigen Geschwindigkeiten.
+  </Card>
+
+  <Card title="Überprüfen Sie das Gamepad-Symbol" icon="gamepad">
+    Das Gamepad-Symbol in der Fahrpult-Kopfzeile wird hervorgehoben, wenn die Gamepad-Eingabe aktiv ist. Wenn es dünn aussieht, öffnen Sie den Mapping-Dialog und stellen Sie sicher, dass der Schalter **Gamepad aktivieren** eingeschaltet ist.
+  </Card>
+</CardGroup>

@@ -1,0 +1,111 @@
+---
+title: "Buduj i prowadź składy z wieloma lokomotywami w BigFred"
+sidebarTitle: "Pociągi"
+description: "Grupuj wiele pojazdów w skład, ustaw mnożniki prędkości per członek i prowadź cały skład jako jedną jednostkę ze sterownika BigFred."
+---
+
+Pociąg w BigFredzie to uporządkowana grupa pojazdów, które prowadzisz jako jedną jednostkę. Gdy przesuwasz suwak sterownika, BigFred rozprowadza polecenie prędkości do każdego zmotoryzowanego członka składu jednocześnie, stosując mnożniki prędkości per członek, tak aby lokomotywy o różnej charakterystyce jechały równo. Pociągi mogą zawierać dowolną mieszankę rodzajów pojazdów — w tym wagony bez napędu i dekodery samego dźwięku — a cały skład można umieścić na aktywnej makiecie tak samo jak pojedynczy pojazd.
+
+## Co tworzy pociąg
+
+Każdy pociąg ma:
+
+- **nazwę**, która identyfikuje go w sterowniku i na liście makiety,
+- uporządkowaną listę **członków**, każdy wskazujący na jeden z Twoich zarejestrowanych pojazdów,
+- ustawienia per członek dostrajające, jak każdy z nich reaguje na polecenia sterownika.
+
+Członek w **pozycji 1** (na górze listy) to pojazd prowadzący. Jego prędkość jest referencją używaną na suwaku sterownika, a etykiety w UI sterownika domyślnie pokazują nazwę tego pojazdu.
+
+<Note>
+  Pojazd może należeć do najwyżej jednego pociągu w danym momencie. BigFred nie pozwoli Ci dodać tego samego pojazdu do dwóch różnych pociągów. Jeśli potrzebujesz pojazdu w innym składzie, edytuj oryginalny pociąg i najpierw go stamtąd usuń.
+</Note>
+
+## Tworzenie pociągu
+
+<Steps>
+  <Step title="Otwórz Moje pociągi">
+    Przejdź do **Moje pociągi** z głównego menu. Strona wyświetla każdy zbudowany przez Ciebie pociąg.
+  </Step>
+  <Step title="Rozpocznij nowy pociąg">
+    Kliknij **Nowy pociąg**. Okno pociągu otwiera się z pustą listą członków.
+  </Step>
+  <Step title="Nadaj pociągowi nazwę">
+    Wpisz nazwę opisującą skład — na przykład `Ekspres poranny` lub `Manewrowa + wagony`. Nazwa jest wymagana.
+  </Step>
+  <Step title="Dodaj członków">
+    Użyj listy rozwijanej **Dodaj członka** na dole listy członków, aby wybrać pojazd ze swojej listy, następnie kliknij **Dodaj**. Powtórz dla każdego pojazdu w składzie. Pojazdy będące już członkami innego pociągu są wykluczone z wybieraka.
+
+    Każdy pojazd jest dopisywany na koniec listy w kolejności dodawania. Adres DCC pojazdu jest wyświetlany obok nazwy jako szybka referencja.
+  </Step>
+  <Step title="Ułóż kolejność">
+    Użyj przycisków strzałek **↑** i **↓** w każdym wierszu, aby zmienić kolejność członków. Członek na górze to pozycja 1 — pojazd prowadzący.
+  </Step>
+  <Step title="Oznacz odwróconych członków">
+    Jeśli pojazd jest sprzężony w przeciwnej orientacji (jego kierunek „przód” DCC wskazuje na koniec pociągu), przełącz przełącznik **Odwrócony** w tym wierszu. BigFred odwraca bit kierunku dla odwróconych członków, tak aby cały skład poruszał się w tym samym fizycznym kierunku.
+  </Step>
+  <Step title="Zapisz">
+    Kliknij **Utwórz**. Pociąg jest zapisany na Twojej liście. Po zapisaniu możesz precyzyjnie dostroić ustawienia prędkości per członek — zobacz [Ustawienia członków](#ustawienia-czlonkow) poniżej.
+  </Step>
+</Steps>
+
+## Ustawienia członków
+
+Po utworzeniu pociągu możesz dostosować zaawansowane parametry per członek, otwierając okno edycji pociągu lub, na niektórych makietach, poprzez panel członków na stronie sterownika. Pełny zestaw ustawień per członek to:
+
+| Ustawienie | Opis | Domyślnie |
+| --- | --- | --- |
+| **Mnożnik prędkości** | Skaluje polecenie prędkości wysyłane do tego członka. Na przykład `0.9` wysyła 90% wartości sterownika. Użyj do skorygowania silników o różnej charakterystyce maksymalnej prędkości. | `1.0` |
+| **Wyklucz z prędkości** | Gdy włączone, BigFred nigdy nie wysyła polecenia prędkości do tego członka. Użyj dla wagonów z dekoderem dźwięku lub oświetlenia, które powinny odbierać polecenia funkcji, ale nie mogą się poruszać. | Wył. |
+| **Odwrócony** | Odwraca bit kierunku DCC dla tego członka. | Wył. |
+| **Opóźnienie startu (ms)** | Opóźnia pierwsze polecenie prędkości do tego członka po tym, jak skład ruszy. Przydatne, gdy trafiąca w tył lokomotywa powinna nieco podążać za prowadzącą. | `0` |
+| **Rampa przyspieszenia (ms)** | Czas w milisekundach, w którym BigFred zwiększa prędkość tego członka przy poleceniach przyspieszenia. | `0` |
+| **Maks. kroków rampy przyspieszenia** | Maksymalna liczba kroków prędkości DCC stosowanych na tik rampy podczas przyspieszania. | `0` |
+| **Rampa hamowania (ms)** | Czas w milisekundach, w którym BigFred zmniejsza prędkość tego członka przy poleceniach hamowania. | `0` |
+| **Maks. kroków rampy hamowania** | Maksymalna liczba kroków prędkości DCC stosowanych na tik rampy podczas hamowania. | `0` |
+
+<Note>
+  Ustawienie zarówno czasu rampy jak i maks. kroków na `0` wyłącza rampowanie dla tego członka — przejmują kontrolę własne ustawienia bezwładności dekodera.
+</Note>
+
+## Edytowanie pociągu
+
+Kliknij ikonę **edytuj** na dowolnej karcie pociągu w **Moje pociągi**, aby ponownie otworzyć okno pociągu. Możesz zmienić nazwę pociągu, kolejność członków, dodać nowe pojazdy, przełączyć flagę odwrócony lub usunąć członków. Zapisanie okna natychmiast aktualizuje skład w każdej aktywnej sesji sterownika.
+
+## Usuwanie pociągu
+
+Kliknij ikonę **usuń** na karcie pociągu i potwierdź. Usunięcie pociągu usuwa go z Twojej listy i z aktywnej makiety. Poszczególne pojazdy, które były członkami, są zwalniane — nie są usuwane — i możesz od razu dodać je do nowego pociągu.
+
+## Dodawanie pociągu do makiety
+
+Dodawanie pociągu do aktywnej makiety działa tak samo jak dla pojedynczych pojazdów:
+
+1. Przejdź do **Moje pociągi** i znajdź pociąg, który chcesz umieścić.
+2. Kliknij **Dodaj do makiety**.
+3. Pociąg pojawia się teraz w **Dostępne pociągi** i w oknie konfiguracji sterownika dla wszystkich operatorów.
+
+Aby zdjąć pociąg z makiety bez usuwania, kliknij **Usuń z makiety** na karcie pociągu w **Dostępne pociągi** lub **Moje pociągi**.
+
+## Prowadzenie pociągu
+
+<Steps>
+  <Step title="Otwórz okno konfiguracji sterownika">
+    Na stronie sterownika dotknij ikony lokomotywy lub nazwy bieżącego pojazdu, aby otworzyć okno konfiguracji.
+  </Step>
+  <Step title="Przełącz na Pociągi">
+    Wybierz zakładkę **Pociągi** w oknie konfiguracji. Lista pokazuje każdy pociąg aktualnie na aktywnej makiecie.
+  </Step>
+  <Step title="Wybierz swój pociąg">
+    Dotknij nazwy pociągu. Sterownik przypisuje skład do Twojego aktywnego slotu.
+  </Step>
+  <Step title="Prowadź">
+    Przesuń suwak prędkości jak zwykle. BigFred wysyła polecenie prędkości do każdego zmotoryzowanego członka składu, przeskalowane mnożnikiem prędkości każdego członka. Członkowie z włączonym **Wyklucz z prędkości** otrzymują tylko polecenia funkcji i kierunku.
+  </Step>
+</Steps>
+
+### Akordeony funkcji
+
+Na stronie sterownika każdy członek aktywnego pociągu ma własny zwijany panel funkcji oznaczony nazwą pojazdu. Rozwiń panel członka, aby uzyskać dostęp do jego przycisków funkcji F0–F31. Pozwala to na przykład zatrąbić syreną na lokomotywie prowadzącej, pozostawiając wagon dźwiękowy wyciszony, bez przełączania między oddzielnymi slotami sterownika.
+
+<Accordion title="Dlaczego mój skład rozsynchronizowuje się przy prędkości?">
+  Rozsynchronizowanie prędkości między członkami zwykle oznacza, że ich silniki mają różne charakterystyki. Precyzyjnie dostrój **mnożnik prędkości** szybszego członka — spróbuj zmniejszać go o `0.05` na raz, aż oba pojazdy jadą z tą samą fizyczną prędkością przy typowej pozycji sterownika. Możesz też włączyć i dostroić rampy przyspieszenia i hamowania per członek, aby wygładzić opóźnienia przy zmianach prędkości.
+</Accordion>
